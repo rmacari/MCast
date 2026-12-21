@@ -1,0 +1,66 @@
+header.navbar {
+  background: linear-gradient(90deg, #0B1120 0%, #161F33 65%, #1E293B 100%);
+  border-bottom: 2px solid #FF5A1F;
+
+  min-height: $header-nav-height;
+  padding: 0.85rem 1.25rem;
+
+  color: $white !important;
+
+  .navbar-brand {
+    font-size: 1.85rem;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    font-weight: 500;
+    align-items: center;
+    text-shadow: none;
+    padding: 0;
+
+    .mcast-wordmark strong {
+      font-weight: 800;
+      color: #FF5A1F;
+    }
+
+    b {
+      font-weight: bold;
+    }
+
+    small {
+      padding-left: .5rem;
+      font-size: 1.1rem;
+      letter-spacing: normal;
+      opacity: 0.8;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    & {
+      position: relative;
+    }
+
+    .navbar-brand {
+      font-size: 2rem;
+
+      small {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  body:not(.has-sidebar) & #navbar-toggle {
+    display: none !important;
+  }
+
+  .navbar-toggler {
+    border: 0;
+    line-height: 1rem;
+  }
+
+  .dropdown-menu {
+    .dropdown-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+}

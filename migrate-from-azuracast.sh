@@ -1,0 +1,242 @@
+#!/usr/bin/env bash
+# AzuraCast -> MCast migration helper (local Docker host OR remote AzuraCast server via SSH).
+#
+# Usage (local AzuraCast on same host):
+#   ./migrate-from-azuracast.sh
+#
+# Usage (remote AzuraCast on another server):
+#   REMOTE_HOST=ubuntu@old-server.example.com SSH_KEY=~/.ssh/id_ed25519 ./migrate-from-azuracast.sh
+#
+# Optional env vars:
+#   SOURCE_CONTAINER=azuracast  MCAST_CONTAINER=mcast  MCAST_URL=http://127.0.0.1:8880
+#   SOURCE_STATION=short_name   TARGET_STATION=short_name  DRY_RUN=1  REMOTE_SUDO=1
+set -euo pipefail
+
+SOURCE_CONTAINER="${SOURCE_CONTAINER:-azuracast}"
+MCAST_CONTAINER="${MCAST_CONTAINER:-mcast}"
+MCAST_URL="${MCAST_URL:-http://127.0.0.1:8880}"
+TARGET_STATION="${TARGET_STATION:-}"
+SOURCE_STATION="${SOURCE_STATION:-}"
+REMOTE_HOST="${REMOTE_HOST:-}"
+SSH_KEY="${SSH_KEY:-}"
+SSH_PORT="${SSH_PORT:-22}"
+REMOTE_SUDO="${REMOTE_SUDO:-0}"
+DRY_RUN="${DRY_RUN:-0}"
+
+die() { echo "ERRO: $*" >&2; exit 1; }
+need() { command -v "$1" >/dev/null || die "comando ausente: $1"; }
+
+validate_short_name() {
+  local label="$1" val="$2"
+  [[ -n "$val" ]] || die "$label vazio."
+  [[ "$val" != /* && "$val" != *"/"* && "$val" != *"\\"* && "$val" != *".."* && "$val" != *[[:space:]]* ]] \
+    || die "$label inválido ('$val'): caracteres ou traversal não permitidos."
+  [[ "$val" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$ ]] \
+    || die "$label inválido ('$val'): use apenas letras, números, '.', '_' ou '-'."
+}
+
+assert_under_root() {
+  local root="$1" child="$2" label="$3"
+  python3 - "$root" "$child" "$label" <<'PY'
+import os, sys
+root, child, label = sys.argv[1], sys.argv[2], sys.argv[3]
+r_root = os.path.realpath(root)
+r_child = os.path.realpath(child)
+if r_child != r_root and not r_child.startswith(r_root + os.sep):
+    sys.stderr.write(f"ERRO: {label} escapa do diretório permitido ({r_child} fora de {r_root}).\n")
+    sys.exit(1)
+PY
+}
+
+[[ -n "$TARGET_STATION" ]] && validate_short_name "TARGET_STATION" "$TARGET_STATION"
+[[ -n "$SOURCE_STATION" ]] && validate_short_name "SOURCE_STATION" "$SOURCE_STATION"
+
+need docker
+need curl
+need python3
+
+SSH_OPTS=(-p "$SSH_PORT" -o BatchMode=no -o StrictHostKeyChecking=accept-new)
+if [[ -n "$SSH_KEY" ]]; then
+  SSH_OPTS+=(-i "$SSH_KEY")
+fi
+
+run_src() {
+  if [[ -n "$REMOTE_HOST" ]]; then
+    if [[ "$REMOTE_SUDO" == "1" ]]; then
+      ssh "${SSH_OPTS[@]}" "$REMOTE_HOST" "sudo $*"
+    else
+      ssh "${SSH_OPTS[@]}" "$REMOTE_HOST" "$*"
+    fi
+  else
+    "$@"
+  fi
+}
+
+run_src_docker() {
+  if [[ -n "$REMOTE_HOST" ]]; then
+    local qargs=""
+    local arg
+    for arg in "$@"; do
+      qargs+=" $(printf '%q' "$arg")"
+    done
+    if [[ "$REMOTE_SUDO" == "1" ]]; then
+      ssh "${SSH_OPTS[@]}" "$REMOTE_HOST" "sudo docker${qargs}"
+    else
+      ssh "${SSH_OPTS[@]}" "$REMOTE_HOST" "docker${qargs}"
+    fi
+  else
+    docker "$@"
+  fi
+}
+
+run_src_db_exec() {
+  if [[ -n "$REMOTE_HOST" ]]; then
+    local qargs=""
+    local arg
+    for arg in "$@"; do
+      qargs+=" $(printf '%q' "$arg")"
+    done
+    if [[ "$REMOTE_SUDO" == "1" ]]; then
+      printf '%s\n' "$DB_PASS" | ssh "${SSH_OPTS[@]}" "$REMOTE_HOST" "IFS= read -r MYSQL_PWD; export MYSQL_PWD; exec sudo --preserve-env=MYSQL_PWD docker exec -e MYSQL_PWD${qargs}"
+    else
+      printf '%s\n' "$DB_PASS" | ssh "${SSH_OPTS[@]}" "$REMOTE_HOST" "IFS= read -r MYSQL_PWD; export MYSQL_PWD; exec docker exec -e MYSQL_PWD${qargs}"
+    fi
+  else
+    MYSQL_PWD="$DB_PASS" docker exec -e MYSQL_PWD "$@"
+  fi
+}
+
+if [[ -n "$REMOTE_HOST" ]]; then
+  need ssh
+  need rsync
+  echo "Modo REMOTO ativado: puxando dados de $REMOTE_HOST (container: $SOURCE_CONTAINER)"
+else
+  echo "Modo LOCAL ativado: puxando dados do container $SOURCE_CONTAINER neste servidor"
+fi
+
+run_src_docker inspect "$SOURCE_CONTAINER" >/dev/null 2>&1 || die "container AzuraCast '$SOURCE_CONTAINER' não encontrado"
+docker inspect "$MCAST_CONTAINER" >/dev/null 2>&1 || die "container MCast '$MCAST_CONTAINER' não encontrado"
+run_src_docker inspect -f '{{.State.Running}}' "$SOURCE_CONTAINER" | grep -q true || die "AzuraCast precisa estar em execução para este modo; inicie o AzuraCast ou use o wizard web (/migrate) com dump manual."
+
+DB_PASS=$(run_src_docker inspect "$SOURCE_CONTAINER" --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^MYSQL_PASSWORD=//p' | head -1)
+DB_USER=$(run_src_docker inspect "$SOURCE_CONTAINER" --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^MYSQL_USER=//p' | head -1)
+DB_NAME=$(run_src_docker inspect "$SOURCE_CONTAINER" --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^MYSQL_DATABASE=//p' | head -1)
+[[ -n "$DB_PASS" && -n "$DB_USER" && -n "$DB_NAME" ]] || die "não foi possível ler credenciais do banco do AzuraCast"
+
+TOKEN=$(docker exec "$MCAST_CONTAINER" cat /var/azuracast/migration_token 2>/dev/null || true)
+[[ -n "$TOKEN" ]] || die "token de migração ausente em $MCAST_CONTAINER:/var/azuracast/migration_token"
+
+SRC_STATIONS_ROOT=$(run_src_docker inspect "$SOURCE_CONTAINER" --format '{{range .Mounts}}{{if eq .Destination "/var/azuracast/stations"}}{{println .Source}}{{end}}{{end}}' | head -1)
+DST_STATIONS_ROOT=$(docker inspect "$MCAST_CONTAINER" --format '{{range .Mounts}}{{if eq .Destination "/var/azuracast/stations"}}{{println .Source}}{{end}}{{end}}' | head -1)
+[[ -n "$SRC_STATIONS_ROOT" ]] || die "volume /var/azuracast/stations do AzuraCast não encontrado"
+[[ -n "$DST_STATIONS_ROOT" && -d "$DST_STATIONS_ROOT" ]] || die "volume /var/azuracast/stations do MCast não encontrado no host"
+
+if [[ -n "$SOURCE_STATION" ]]; then
+  STATIONS=("$SOURCE_STATION")
+else
+  STATIONS=()
+  while IFS= read -r _st; do
+    [[ -n "$_st" ]] && STATIONS+=("$_st")
+  done < <(run_src_db_exec "$SOURCE_CONTAINER" mariadb -u "$DB_USER" -N -e "SELECT short_name FROM \`${DB_NAME}\`.station ORDER BY id;")
+fi
+[[ ${#STATIONS[@]} -gt 0 ]] || die "nenhuma estação encontrada no AzuraCast"
+echo "Estações detectadas para migração (${#STATIONS[@]}): ${STATIONS[*]}"
+
+TMP=$(mktemp -d /tmp/mcast-migrate.XXXXXX)
+trap 'rm -rf "$TMP"' EXIT
+
+echo "Exportando banco do AzuraCast (somente SQL, leve)..."
+run_src_db_exec "$SOURCE_CONTAINER" mariadb-dump -u "$DB_USER" --single-transaction --routines --triggers "$DB_NAME" > "$TMP/dump.sql"
+
+python3 - "$TMP" <<'PY'
+import os, sys, zipfile
+root = sys.argv[1]
+with zipfile.ZipFile(os.path.join(root, 'dump-only.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+    z.write(os.path.join(root, 'dump.sql'), 'dump.sql')
+PY
+
+sync_dir() {
+  local src="$1" dst="$2"
+  mkdir -p "$dst"
+  if [[ -n "$REMOTE_HOST" ]]; then
+    local ssh_cmd="ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new"
+    [[ -n "$SSH_KEY" ]] && ssh_cmd="$ssh_cmd -i $SSH_KEY"
+    rsync -az --info=progress2 -e "$ssh_cmd" "$REMOTE_HOST:$src/" "$dst/" 2>/dev/null || true
+  else
+    [[ -d "$src" ]] || return 0
+    if command -v rsync >/dev/null 2>&1; then
+      rsync -a --info=progress2 "$src/" "$dst/"
+    else
+      cp -a "$src/." "$dst/"
+    fi
+  fi
+}
+
+for SRC_SHORT in "${STATIONS[@]}"; do
+  validate_short_name "SRC_SHORT" "$SRC_SHORT"
+  DST_SHORT="${TARGET_STATION:-$SRC_SHORT}"
+  validate_short_name "DST_SHORT" "$DST_SHORT"
+  echo "============================================================"
+  echo "Migrando estação: $SRC_SHORT -> $DST_SHORT"
+  echo "============================================================"
+
+  if [[ "$DRY_RUN" != "1" ]]; then
+    if [[ -z "$REMOTE_HOST" ]]; then
+      assert_under_root "$SRC_STATIONS_ROOT" "$SRC_STATIONS_ROOT/$SRC_SHORT" "SRC_SHORT"
+    fi
+    assert_under_root "$DST_STATIONS_ROOT" "$DST_STATIONS_ROOT/$DST_SHORT" "DST_SHORT"
+    echo "Copiando mídia, podcasts e capas..."
+    sync_dir "$SRC_STATIONS_ROOT/$SRC_SHORT/media" "$DST_STATIONS_ROOT/$DST_SHORT/media"
+    sync_dir "$SRC_STATIONS_ROOT/$SRC_SHORT/podcasts" "$DST_STATIONS_ROOT/$DST_SHORT/podcasts"
+    sync_dir "$SRC_STATIONS_ROOT/$SRC_SHORT/album_art" "$DST_STATIONS_ROOT/$DST_SHORT/album_art"
+    docker exec "$MCAST_CONTAINER" chown -R azuracast:azuracast "/var/azuracast/stations/$DST_SHORT" 2>/dev/null || true
+  else
+    echo "Dry-run: pulando cópia de arquivos para $DST_SHORT."
+  fi
+
+  AUTH_CFG="$TMP/curl-auth.cfg"
+  (umask 077 && printf 'header = "X-Migration-Token: %s"\n' "$TOKEN" > "$AUTH_CFG")
+
+  ARGS=(
+    -s -K "$AUTH_CFG" -X POST "$MCAST_URL/migrate"
+    -F "source_station=$SRC_SHORT"
+    -F "station=$DST_SHORT"
+    -F "backup=@$TMP/dump-only.zip"
+    -F "media_path=/var/azuracast/stations/$DST_SHORT/media"
+    -F "create_station=1"
+    -F "import_history=1"
+  )
+  if [[ "$DRY_RUN" == "1" ]]; then
+    echo "Dry-run: não enviarei execute."
+  else
+    ARGS+=(-F "execute=1")
+  fi
+
+  COOKIE_JAR="$TMP/cookies.txt"
+  touch "$COOKIE_JAR"
+  chmod 600 "$COOKIE_JAR"
+
+  LOCATION=$(curl -c "$COOKIE_JAR" "${ARGS[@]}" -D - -o /dev/null --max-time 7200 | tr -d '\r' | sed -n 's/^Location: //Ip' | head -1)
+  [[ -n "$LOCATION" ]] || die "o wizard não retornou um job para $SRC_SHORT"
+  JOB=$(printf '%s' "$LOCATION" | sed -E 's/.*job=([a-f0-9]+).*/\1/')
+  echo "Job criado para $SRC_SHORT: $JOB"
+
+  while true; do
+    sleep 5
+    PAGE=$(curl -s -b "$COOKIE_JAR" "$MCAST_URL/migrate?job=$JOB" --max-time 30)
+    if printf '%s' "$PAGE" | grep -q 'Status: <strong>done'; then
+      echo "Migração de $SRC_SHORT concluída."
+      printf '%s' "$PAGE" | sed -n 's/.*<pre class="out">\(.*\)<\/pre>.*/\1/p' | head -c 4000
+      echo ""
+      break
+    fi
+    if printf '%s' "$PAGE" | grep -q 'Status: <strong>failed'; then
+      echo "Migração de $SRC_SHORT falhou." >&2
+      printf '%s' "$PAGE" | sed -n 's/.*<pre class="out">\(.*\)<\/pre>.*/\1/p' | head -c 4000 >&2
+      exit 1
+    fi
+    echo "Aguardando job $JOB ($SRC_SHORT)..."
+  done
+done
+
+echo "Todas as estações (${#STATIONS[@]}) foram migradas com sucesso."

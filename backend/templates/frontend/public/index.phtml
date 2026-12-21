@@ -1,0 +1,111 @@
+<?php
+/**
+ * @var App\Entity\Station $station
+ * @var App\Customization $customization
+ * @var App\View\GlobalSections $sections
+ * @var App\Http\RouterInterface $router
+ * @var array $props
+ * @var string $nowPlayingArtUri
+ */
+
+$this->layout(
+    'minimal',
+    [
+        'page_class' => 'page-station-public-player station-' . $station->short_name,
+        'title' => $station->name,
+    ]
+);
+
+$this->fetch('frontend/public/partials/station-custom', ['station' => $station]);
+
+// Register PWA service worker
+$swJsRoute = $router->named('public:sw');
+
+$sections->appendStart('head');
+?>
+    <link rel="manifest" href="<?= $router->fromHere('public:manifest') ?>">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-title" content="<?= $this->e($station->name ?? '') ?>">
+
+    <?php
+    $publicPageUrl = $router->named(
+        routeName: 'public:index',
+        routeParams: ['station_id' => $station->short_name],
+        absolute: true
+    );
+    $stationTitle = trim((string)($station->name ?? ''));
+    $ogTitle = '' !== $stationTitle ? ($stationTitle . ' — Ao Vivo') : 'Rádio Ao Vivo';
+    $rawOgOverride = trim((string)$station->backend_config->public_og_description);
+    $rawDesc = trim((string)($station->description ?? ''));
+    $sharePreset = $station->backend_config->public_share_message_preset;
+    $ogFallback = ('now_playing' === $sharePreset)
+        ? ('' !== $stationTitle ? "Ouça {$stationTitle} ao vivo online." : 'Ouça nossa rádio ao vivo online.')
+        : ('' !== $stationTitle ? "Estou ouvindo agora na {$stationTitle}! Ouça comigo ao vivo." : 'Estou ouvindo agora! Ouça comigo ao vivo.');
+    $ogDescription = '' !== $rawOgOverride
+        ? $rawOgOverride
+        : ('' !== $rawDesc ? $rawDesc : $ogFallback);
+    $baseUrl = rtrim((string)$router->getBaseUrl(), '/');
+    $rawStationArt = trim((string)($station->default_album_art_url ?? ''));
+    if ('' !== $rawStationArt) {
+        $ogLogoUri = preg_match('#^https?://#i', $rawStationArt)
+            ? $rawStationArt
+            : ($baseUrl . '/' . ltrim($rawStationArt, '/'));
+    } elseif (!empty($nowPlayingArtUri)) {
+        $ogLogoUri = (string)$nowPlayingArtUri;
+    } else {
+        $ogLogoUri = $baseUrl . '/' . ltrim($customization->getBrowserIconUrl(512), '/');
+    }
+    ?>
+    <meta name="description" content="<?= $this->e($ogDescription) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= $this->e($stationTitle) ?>">
+    <meta property="og:title" content="<?= $this->e($ogTitle) ?>">
+    <meta property="og:description" content="<?= $this->e($ogDescription) ?>">
+    <meta property="og:url" content="<?= $this->e($publicPageUrl) ?>">
+    <meta property="og:image" content="<?= $this->e($ogLogoUri) ?>">
+    <meta property="og:image:alt" content="<?= $this->e($stationTitle) ?>">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= $this->e($ogTitle) ?>">
+    <meta name="twitter:description" content="<?= $this->e($ogDescription) ?>">
+    <meta name="twitter:image" content="<?= $this->e($ogLogoUri) ?>">
+
+    <link rel="alternate" type="application/json+oembed"
+          href="<?= $router->named(
+              routeName: 'public:oembed',
+              routeParams: ['station_id' => $station->short_name, 'format' => 'json'],
+              absolute: true
+          ) ?>"/>
+    <link rel="alternate" type="text/xml+oembed"
+          href="<?= $router->named(
+              routeName: 'public:oembed',
+              routeParams: ['station_id' => $station->short_name, 'format' => 'xml'],
+              absolute: true
+          ) ?>"/>
+<?php
+$sections->end();
+
+$sections->appendStart('bodyjs');
+?>
+    <script>
+        ready(() => {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then((regs) => {
+                    regs.forEach((reg) => reg.unregister());
+                });
+            }
+        });
+    </script>
+<?php
+$sections->end();
+
+echo $this->fetch(
+    'partials/vue_body',
+    [
+        'component' => 'Public/FullPlayer',
+        'id' => 'public-radio-player',
+        'props' => $props,
+    ]
+);

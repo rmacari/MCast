@@ -1,0 +1,188 @@
+@use "sass:math";
+
+body.page-minimal {
+  background-color: #070b14 !important;
+  background-image: var(--public-page-bg) !important;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center center;
+  color: #f8fafc;
+
+  footer {
+    color: #cbd5e1;
+    text-shadow: none;
+    opacity: 0.92;
+    font-size: 0.9rem;
+
+    a {
+      color: #ff7a45;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .public-page {
+    .card {
+      margin: auto;
+      width: 500px;
+
+      .card-body {
+        position: relative;
+
+        .card-title {
+          font-weight: normal;
+        }
+      }
+
+      @include media-breakpoint-only('xs') {
+        width: 100%;
+        margin-left: 15px;
+        margin-right: 15px;
+      }
+    }
+  }
+
+  .might-overflow {
+    @include might-overflow();
+  }
+
+  &:not(.embed) {
+    #page-wrapper {
+      @extend .container;
+    }
+
+    #main {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 1.5rem;
+    }
+
+    #footer {
+      padding-top: 0.5rem;
+    }
+
+    .public-page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .full-height-wrapper {
+      display: contents;
+
+      .card {
+        flex: 1;
+
+        .card-body {
+          flex: 0 1 auto;
+        }
+
+        // Only make the datatable scrollable if it's the only element in the card.
+        & > .datatable-wrapper {
+          .datatable-main {
+            overflow-y: auto;
+          }
+        }
+
+        & > .full-height-scrollable {
+          overflow-y: auto;
+        }
+      }
+    }
+  }
+}
+
+// MCast Modern Glassmorphism Public Player & Bottom-Right Clive Badge
+.mcast-glass-player {
+  background: rgba(11, 17, 32, 0.78) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5) !important;
+  color: #f8fafc !important;
+  max-width: 560px;
+  width: 100%;
+
+  .card-title,
+  .nowplaying-title,
+  .nowplaying-artist {
+    color: #f8fafc !important;
+  }
+}
+
+.mcast-player-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+}
+
+.mcast-player-pill-accent {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc !important;
+
+  &:hover {
+    background: rgba(56, 189, 248, 0.28);
+    color: #e0f2fe !important;
+  }
+}
+
+.mcast-public-clive-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  color: #f8fafc;
+
+  .mcast-clive-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .mcast-clive-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ffffff;
+
+    span {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+  }
+}

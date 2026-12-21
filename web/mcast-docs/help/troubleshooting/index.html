@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/production/favicon-32x32.png?v=2" />
+  <link rel="icon" href="/favicon.ico?v=2" />
+  <title>Documentação Oficial — MCast Studio</title>
+  <style>
+    :root {
+      --bg: #070b14; --surface: #131c2e; --surface-2: #1c2841;
+      --border: #2e3f5e; --text: #f8fafc; --muted: #9eb0cc;
+      --primary: #ff5a1f; --accent: #38bdf8; --live: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--primary); }
+    .layout { max-width: 1120px; margin: 0 auto; padding: 28px 20px; display: grid; grid-template-columns: 240px 1fr; gap: 28px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+    nav { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; height: fit-content; position: sticky; top: 78px; }
+    nav h4 { margin: 12px 0 6px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    nav a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.88rem; }
+    nav a:hover { background: var(--surface-2); color: var(--primary); }
+    main { display: flex; flex-direction: column; gap: 22px; }
+    section { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: var(--muted); font-size: 0.94rem; }
+    code, pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+    code { padding: 2px 6px; }
+    pre { padding: 12px 14px; overflow-x: auto; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: rgba(255,90,31,0.16); color: var(--primary); }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 32px; }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/docs/"><span>M</span>Cast · Documentação</a>
+    <a href="/" style="color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600;">← Voltar ao Painel</a>
+  </header>
+  <div class="layout">
+    <nav>
+      <h4>Primeiros Passos</h4>
+      <a href="#intro">Bem-vindo ao MCast</a>
+      <a href="#estacao">Criar e Iniciar Estação</a>
+      <h4>Estúdio & Programação</h4>
+      <a href="#midia">Músicas, Vinhetas & Fila</a>
+      <a href="#intro-outro">Intro e Outro por Playlist</a>
+      <h4>Áudio & Transmissão</h4>
+      <a href="#clive">Processador Clive (Zero-Drop)</a>
+      <a href="#djs">DJs Ao Vivo e Streamers</a>
+      <h4>Administração</h4>
+      <a href="#atualizar">Como Atualizar o MCast</a>
+      <a href="#suporte">Solução de Problemas</a>
+    </nav>
+    <main>
+      <section id="intro">
+        <span class="badge">MCast Studio Pro</span>
+        <h1>Documentação Oficial do MCast</h1>
+        <p>O <strong>MCast</strong> é uma plataforma moderna de transmissão de web rádio com AutoDJ inteligente, vinhetas automáticas de Intro/Outro por playlist, integração sem queda com o <strong>Clive Audio Processor</strong> e Icecast 2.4.0-kh23 estabilizado.</p>
+      </section>
+      <section id="estacao">
+        <h2>Criar e Iniciar uma Estação</h2>
+        <p>No assistente de criação de estação você escolhe nome, gênero, país/fuso horário e qualidade de áudio (MP3 ou AAC). As URLs curtas são geradas automaticamente sem acentos para garantir compatibilidade total com players, HTTPS e tempo real.</p>
+      </section>
+      <section id="midia">
+        <h2>Músicas, Vinhetas &amp; Fila Ao Vivo</h2>
+        <ul>
+          <li>Envie músicas e vinhetas em <strong>Estúdio › Músicas &amp; Vinhetas</strong> (ou via SFTP em lote).</li>
+          <li>No <strong>Painel Ao Vivo</strong>, você vê toda a fila de próximas músicas e pode clicar em <strong>+ Adicionar Áudio na Fila</strong> para inserir qualquer música ou vinheta na hora, navegando pelas pastas da estação.</li>
+        </ul>
+      </section>
+      <section id="intro-outro">
+        <h2>Intro e Outro por Playlist</h2>
+        <p>Em <strong>Playlists &amp; Grade › Editar Playlist › Intro / Outro</strong>, configure vinhetas automáticas antes ou depois das faixas com 3 modos independentes: <em>Toda música</em>, <em>A cada N músicas</em> ou <em>Na entrada/saída do bloco</em>. Você pode enviar um MP3 direto ou clicar em <strong>Incluir</strong> para escolher um arquivo ou pasta aleatória.</p>
+      </section>
+      <section id="clive">
+        <h2>Processador de Áudio Externo — Clive (Zero-Drop)</h2>
+        <p>Em <strong>No Ar &amp; Áudio › Processador de Áudio (CLIVE)</strong>, cada estação possui sua própria integração individual:</p>
+        <ol>
+          <li>Copie a <strong>URL do Feed Bruto</strong> (<code>/_processor_in</code>) para a entrada do seu processador Clive.</li>
+          <li>Informe a <strong>URL do Stream Processado (Retorno)</strong> e ative o interruptor.</li>
+          <li>A troca ocorre ao vivo por crossfade, preservando metadados oficiais e sem derrubar ouvintes — com fallback automático caso o retorno caia.</li>
+        </ol>
+      </section>
+      <section id="djs">
+        <h2>DJs Ao Vivo e Streamers</h2>
+        <p>Habilite <strong>Streamers/DJs</strong> no painel da estação para criar logins individuais de locutores (Icecast/Shoutcast ou WebDJ direto pelo navegador).</p>
+      </section>
+      <section id="atualizar">
+        <h2>Como Atualizar o MCast</h2>
+        <p>Você pode verificar atualizações disponíveis e atualizar o MCast diretamente pelo painel de administração online:</p>
+        <p style="margin: 12px 0 18px;">
+          <a href="/admin/updates"
+             style="display: inline-block; background: #c2410c; color: #ffffff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 10px;">
+            Abrir Atualizações do Sistema (/admin/updates) →
+          </a>
+        </p>
+        <p>Ou, se preferir atualizar manualmente via terminal Docker (sem perder estações nem músicas):</p>
+        <pre>docker compose pull &amp;&amp; docker compose up -d</pre>
+      </section>
+      <section id="suporte">
+        <h2>Suporte, Pedidos e Reportar Bugs</h2>
+        <p>Consulte os registros em tempo real em <strong>Configurações › Logs &amp; Diagnóstico</strong> dentro de cada estação ou em <strong>Administração › Registros do Sistema</strong>.</p>
+        <p>Para enviar sugestões de recursos, tirar dúvidas ou reportar um bug, acesse nossa página oficial de contato:</p>
+        <p style="margin-top: 14px;">
+          <a href="https://macari.com.br" target="_blank" rel="noopener noreferrer"
+             style="display: inline-block; background: #c2410c; color: #ffffff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px;">
+            Abrir Formulário de Suporte &amp; Bugs — macari.com.br ↗
+          </a>
+        </p>
+      </section>
+    </main>
+  </div>
+  <footer>
+    MCast Studio · Powered by <strong>Clive Audio Processor</strong> · Desenvolvido por <a href="https://macari.com.br" target="_blank" rel="noopener">Ricardo Macari</a>
+  </footer>
+</body>
+</html>

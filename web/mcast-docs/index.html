@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCast — Documentation</title>
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --surface2:#0f172a; --border:#1f2937; --text:#e2e8f0; --muted:#94a3b8; --primary:#ff5a1f; --accent:#38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; display:flex; min-height:100vh; }
+    aside { width:270px; background:var(--surface2); border-right:1px solid var(--border); padding:22px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; flex-shrink:0; }
+    .brand { font-size:20px; font-weight:800; color:#fff; display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+    .brand span { color:var(--primary); }
+    .tagline { font-size:12px; color:var(--muted); margin:0 0 12px; }
+    .langs { display:flex; gap:6px; margin-bottom:14px; }
+    .langs button { flex:1; text-align:center; padding:6px; border-radius:7px; border:1px solid var(--border); background:var(--bg); color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; }
+    .langs button.active { border-color:var(--primary); color:#fff; background:rgba(255,90,31,.16); }
+    .search { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; border-radius:8px; padding:8px 10px; font-size:13px; margin-bottom:16px; }
+    nav a { display:block; padding:8px 10px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13.5px; margin-bottom:3px; transition:all .15s; }
+    nav a:hover { background:rgba(255,90,31,.12); color:#fff; }
+    main { flex:1; padding:36px 44px; max-width:960px; }
+    section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px 26px; margin-bottom:22px; }
+    h1 { margin:0 0 8px; font-size:28px; color:#fff; }
+    h2 { margin:0 0 12px; font-size:19px; color:#fff; display:flex; align-items:center; gap:8px; }
+    p, li { font-size:14.5px; line-height:1.6; color:#cbd5e1; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    li { margin-bottom:6px; }
+    strong { color:#f8fafc; }
+    code { background:var(--bg); border:1px solid var(--border); padding:2px 6px; border-radius:6px; font-size:12.5px; color:#7dd3fc; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; font-size:13px; color:#e2e8f0; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(255,90,31,.16); color:#fb923c; border:1px solid rgba(255,90,31,.4); margin-bottom:10px; }
+    .callout { background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.35); border-radius:10px; padding:12px 14px; margin-top:12px; font-size:13.5px; }
+    [data-lang-pane] { display:none; }
+    [data-lang-pane].is-active { display:block; }
+    @media (max-width: 820px) { body { flex-direction:column; } aside { width:100%; height:auto; position:static; } main { padding:20px; } }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">🎙️ M<span>Cast</span> Docs</div>
+    <p class="tagline" id="tagline">Documentação oficial — Open Source</p>
+    <div class="langs">
+      <button type="button" data-lang-btn="pt" onclick="setLang('pt')">PT</button>
+      <button type="button" data-lang-btn="en" onclick="setLang('en')">EN</button>
+      <button type="button" data-lang-btn="es" onclick="setLang('es')">ES</button>
+    </div>
+    <input id="q" class="search" type="search" placeholder="Filtrar seções..." oninput="filterDocs(this.value)" />
+    <nav data-lang-pane="pt"><a href="#intro">1. Visão Geral & Compatibilidade</a>
+      <a href="#ai">2. Locutores IA & Economia de Tokens</a>
+      <a href="#programs">3. Programas, Grade & Hora Certa</a>
+      <a href="#studio">4. Falar no Ar, Fila & Metadados</a>
+      <a href="#chat">5. Chat ao Vivo & Moderação IA</a>
+      <a href="#feedback">6. Termômetro & Rotação Ponderada</a>
+      <a href="#website">7. Site da Estação & Blog com IA</a>
+      <a href="#audio">8. Processamento de Áudio & Clive</a>
+      <a href="#migration">9. Instalação & Migração AzuraCast</a></nav>
+    <nav data-lang-pane="en"><a href="#intro">1. Overview & Compatibility</a>
+      <a href="#ai">2. AI Announcers & Token Economy</a>
+      <a href="#programs">3. Programs, Schedule & Time Signal</a>
+      <a href="#studio">4. Talk on Air, Queue & Metadata</a>
+      <a href="#chat">5. Live Chat & AI Moderation</a>
+      <a href="#feedback">6. Music Thermometer & Rotation</a>
+      <a href="#website">7. Station Website & AI Blog</a>
+      <a href="#audio">8. Audio Processing & Clive</a>
+      <a href="#migration">9. Install & AzuraCast Migration</a></nav>
+    <nav data-lang-pane="es"><a href="#intro">1. Visión General y Compatibilidad</a>
+      <a href="#ai">2. Locutores IA y Ahorro de Tokens</a>
+      <a href="#programs">3. Programas, Parrilla y Hora Exacta</a>
+      <a href="#studio">4. Hablar al Aire, Cola y Metadatos</a>
+      <a href="#chat">5. Chat en Vivo y Moderación IA</a>
+      <a href="#feedback">6. Termómetro y Rotación Ponderada</a>
+      <a href="#website">7. Sitio Web y Blog con IA</a>
+      <a href="#audio">8. Procesamiento de Audio y Clive</a>
+      <a href="#migration">9. Instalación y Migración AzuraCast</a></nav>
+  </aside>
+  <main>
+    <div data-lang-pane="pt"><section id="intro">
+      <span class="badge">Apache-2.0 · Baseado no AzuraCast</span>
+      <h1>Documentação do MCast</h1>
+      <p>O <strong>MCast</strong> é uma suíte open source e auto-hospedada de gestão de web rádios construída sobre o AzuraCast, mantendo compatibilidade total e adicionando recursos exclusivos de estúdio, automação com IA, chat ao vivo, site integrado e processamento de áudio profissional.</p>
+      <div class="callout">
+        <strong>Nota de Compatibilidade Interna:</strong> dentro do container Docker, o MCast preserva intencionalmente <code>/var/azuracast/...</code>, o usuário <code>azuracast</code> e o CLI <code>azuracast_cli</code> para garantir compatibilidade com atualizações, plugins e migrações do AzuraCast. No host e no painel web, utiliza <code>/var/mcast</code> e a identidade MCast.
+      </div>
+    </section>
+
+    <section id="ai">
+      <h2>🤖 2. Locutores IA & Modo Economia de Tokens</h2>
+      <ul>
+        <li><strong>Roteiro + Vozes:</strong> roteiros via <strong>DeepSeek</strong> e síntese de voz via <strong>ElevenLabs</strong> (com <strong>clonagem de voz</strong> no painel), <strong>Google Gemini TTS (30 vozes oficiais com gênero e estilo)</strong> ou <strong>OpenAI TTS</strong>.</li>
+        <li><strong>Detecção de Intro (<code>intro_seconds</code>):</strong> análise automática de entrada vocal para talkovers limpos sobre a introdução da música, com fallback automático para <strong>Music Bed (trilha de fundo)</strong> quando a intro for menor que a fala.</li>
+        <li><strong>Dicionário de Pronúncia:</strong> regras customizadas para artistas, cidades e siglas antes do TTS, com teste de áudio imediato.</li>
+        <li><strong>Boletins de Tempo & Trânsito:</strong> gerados ao vivo priorizando as cidades dos ouvintes conectados, com prévia antes de aprovar.</li>
+        <li><strong>Modo Economia de Tokens:</strong> pausa automaticamente a geração de IA quando não há ouvintes humanos reais (filtra bots por User-Agent, lista de IPs ignorados, tempo mínimo conectado e carência), com <strong>despertar imediato</strong> (fura-fila sem apagar nada da fila) assim que o primeiro humano conecta.</li>
+        <li><strong>Alerta de Falha no Dashboard:</strong> banner automático no topo do painel quando ocorrem falhas seguidas de API/créditos.</li>
+      </ul>
+    </section>
+
+    <section id="programs">
+      <h2>📅 3. Programas, Grade Automática & Hora Certa</h2>
+      <ul>
+        <li><strong>Programas Gravados ou Montados:</strong> crie programas completos pré-gravados ou programas montados combinando vinhetas de abertura/encerramento, pasta principal, playlists extras e inserções sincronizadas.</li>
+        <li><strong>Grade Automática no Site:</strong> a programação exibida no site público é gerada e atualizada automaticamente pelos programas criados na grade.</li>
+        <li><strong>Intro e Outro de Playlists:</strong> vinhetas automáticas de entrada e saída vinculadas a cada playlist ou programa.</li>
+        <li><strong>Beep na Hora Certa & Locutor IA fala Hora Certa:</strong> sinal sonoro configurável na virada da hora somado ao anúncio falado automático da hora exata pelo locutor escalado.</li>
+      </ul>
+    </section>
+
+    <section id="studio">
+      <h2>🎚️ 4. Falar no Ar, Fila Interativa & Metadados</h2>
+      <ul>
+        <li><strong>Falar no Ar (Live Talk-Over):</strong> entre ao vivo pelo navegador falando sobre a música com ducking automático, sem software externo (BUTT/OBS) e sem desligar o AutoDJ.</li>
+        <li><strong>Fila Interativa ao Vivo:</strong> substitua qualquer música futura com 1 clique, ouça prévia instantânea, insira locuções/boletins manuais e clique em <strong>Regerar</strong> em falas IA direto na fila.</li>
+        <li><strong>Busca de Capa Online & Formatação Inteligente:</strong> busque e salve capas de álbum direto no modal <em>Atualizar Metadados</em> (gravando no MP3) e padronize tags automaticamente.</li>
+        <li><strong>Interface Broadcast:</strong> temas <strong>Broadcast Light / Studio Dark</strong>, contador regressivo grande dos segundos finais da faixa e <strong>VU Meter estéreo</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="chat">
+      <h2>💬 5. Chat ao Vivo & Moderação IA</h2>
+      <ul>
+        <li>Contas de ouvintes, reações, respostas, silenciamento/moderação e <strong>moderação automática com IA (DeepSeek)</strong> para chat e pedidos de música.</li>
+        <li><strong>Avatar Padrão Configurável:</strong> prioridade automática <em>1. Foto do usuário → 2. Gravatar → 3. Imagem padrão definida pelo admin</em> (ou fone padrão).</li>
+        <li><strong>Sincronização com o Ar (+15s):</strong> falas dos locutores IA aparecem no chat 15 segundos após irem ao ar, com auto-consciência para não se intrometer em conversas entre ouvintes.</li>
+      </ul>
+    </section>
+
+    <section id="feedback">
+      <h2>🌡️ 6. Termômetro Musical & Rotação Ponderada</h2>
+      <ul>
+        <li><strong>Rotação Ponderada por Likes/Dislikes:</strong> peso dinâmico de <code>1</code> a <code>5</code> baseado no saldo líquido 👍/👎 dos ouvintes, aplicado no sorteio do topo da janela <code>Shuffle</code> sem quebrar duplicatas nem horários.</li>
+        <li><strong>Sugestões de Repertório:</strong> registra buscas sem resultado nos pedidos e oferece o formulário <em>"Não encontrou sua música?"</em> com painel de gestão.</li>
+      </ul>
+    </section>
+
+    <section id="website">
+      <h2>🌐 7. Site da Estação & Blog com IA</h2>
+      <ul>
+        <li>Construtor de site responsivo com player ao vivo, grade automática, pedidos de música, chat público e blog integrado.</li>
+        <li><strong>Blog assistido por IA:</strong> crie novos artigos baseados em outros artigos/fontes para acelerar a publicação contínua de conteúdo novo na estação.</li>
+      </ul>
+    </section>
+
+    <section id="audio">
+      <h2>🎛️ 8. Processamento de Áudio & Integração Exclusiva com a Clive</h2>
+      <ul>
+        <li><strong>Integração Exclusiva Clive Audio Processor:</strong> envia feed bruto limpo (<code>/_processor_in</code>) para a Clive e chaveia ao vivo para o retorno processado sem derrubar ouvintes.</li>
+        <li><strong>Auto-Failover Inteligente:</strong> ativa Auto-Bypass automático em caso de queda; antes de voltar para a Clive, executa uma <strong>sonda sustentada de 6 segundos</strong> (taxa real + zero travamentos) e possui detector anti-ping-pong (<code>Buffer emptied</code>) com espera automática.</li>
+        <li><strong>Stereo Tool Nativo:</strong> suporte à biblioteca nativa <code>libStereoTool_intel64.so</code> em memória no Liquidsoap como padrão/fallback + painel de <strong>Diagnóstico de Rede</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="migration">
+      <h2>🚀 9. Instalação & Migração do AzuraCast</h2>
+      <pre>mkdir -p /var/mcast &amp;&amp; cd /var/mcast
+curl -fsSL https://raw.githubusercontent.com/rmacari/MCast/main/docker.sh -o docker.sh
+chmod +x docker.sh
+./docker.sh install</pre>
+      <p>Para migrar estações do AzuraCast (incluindo acervos de 50+ GB, múltiplas estações, playlists, horários, histórico e podcasts), execute:</p>
+      <pre>./docker.sh migrate-azuracast</pre>
+      <ul>
+        <li><strong>Opção 1 — Local (mesmo servidor):</strong> copia mídia, podcasts e capas direto entre volumes Docker e importa apenas o <code>dump.sql</code>.</li>
+        <li><strong>Opção 2 — Remoto (outro servidor via SSH + <code>rsync</code>):</strong> puxa o banco por SSH e sincroniza os arquivos direto para o servidor novo.</li>
+        <li><strong>Opção 3 — Wizard Web (<code>/migrate</code>):</strong> importe o backup <code>.zip</code> direto pelo navegador usando o token de migração.</li>
+      </ul>
+    </section></div>
+    <div data-lang-pane="en"><section id="intro">
+      <span class="badge">Apache-2.0 · Based on AzuraCast</span>
+      <h1>MCast Documentation</h1>
+      <p><strong>MCast</strong> is an open-source, self-hosted web radio management suite built on top of AzuraCast, preserving full compatibility while adding modern studio automation, AI Announcers, Live Chat, Station Website Builder, and broadcast-grade audio processing.</p>
+      <div class="callout">
+        <strong>Internal Compatibility Note:</strong> inside the Docker container, MCast intentionally preserves <code>/var/azuracast/...</code>, the <code>azuracast</code> system user, and <code>azuracast_cli</code> to keep full compatibility with AzuraCast upgrades, plugins, and migrations. On the host and web UI, MCast uses <code>/var/mcast</code> and MCast branding.
+      </div>
+    </section>
+
+    <section id="ai">
+      <h2>🤖 2. AI Announcers & Token Economy Mode</h2>
+      <ul>
+        <li><strong>Scripts & Voices:</strong> scripts via <strong>DeepSeek</strong> and voice synthesis via <strong>ElevenLabs</strong> (with <strong>in-panel voice cloning</strong>), <strong>Google Gemini TTS (30 official voices with gender & style)</strong>, or <strong>OpenAI TTS</strong>.</li>
+        <li><strong>Intro Detection (<code>intro_seconds</code>):</strong> automatic vocal-onset analysis for clean talkovers over song intros, with automatic <strong>Music Bed</strong> fallback when the intro is shorter than the speech.</li>
+        <li><strong>Pronunciation Dictionary:</strong> custom pronunciation rules for artists, cities, and acronyms before TTS, with instant audio testing.</li>
+        <li><strong>Live Weather & Traffic Bulletins:</strong> prioritized by connected listeners' cities, with audio preview before approval.</li>
+        <li><strong>Token Economy Mode:</strong> pauses AI speech generation when no real human listeners are connected (filtering bots by User-Agent, custom IP list, minimum connection time, and grace period), with <strong>instant wake-up speech</strong> (without deleting queued items) when the first human tunes in.</li>
+        <li><strong>Dashboard Failure Alerts:</strong> automatic warning banner when consecutive TTS/API errors occur.</li>
+      </ul>
+    </section>
+
+    <section id="programs">
+      <h2>📅 3. Programs, Auto Schedule & Time Signal</h2>
+      <ul>
+        <li><strong>Recorded or Composed Shows:</strong> create pre-recorded episodes or composed radio shows combining intro/outro jingles, main music folders, extra playlists, and synchronized inserts.</li>
+        <li><strong>Automatic Website Schedule:</strong> the public website's programming grid is generated and updated automatically from the shows configured in MCast.</li>
+        <li><strong>Playlist Intro & Outro:</strong> automatic opening and closing jingles bound to playlists and shows.</li>
+        <li><strong>Top-of-Hour Beep & Spoken Time:</strong> configurable time-signal beep at the turn of every hour plus automatic spoken time announcements by the scheduled AI announcer.</li>
+      </ul>
+    </section>
+
+    <section id="studio">
+      <h2>🎚️ 4. Talk on Air, Interactive Queue & Metadata</h2>
+      <ul>
+        <li><strong>Browser Live Talk-Over:</strong> speak live over music right from the dashboard with automatic ducking — no external encoder (BUTT/OBS) and no AutoDJ interruption.</li>
+        <li><strong>Interactive Live Queue:</strong> one-click track replacement, instant audio preview, manual speech/bulletin insertion, and one-click AI speech regeneration in the queue.</li>
+        <li><strong>Online Album Art & Smart Metadata:</strong> search and apply album covers inside <em>Update Metadata</em> (writing directly to library MP3 tags) plus automated artist/title formatting.</li>
+        <li><strong>Broadcast Studio UI:</strong> <strong>Broadcast Light / Studio Dark</strong> themes, large final-seconds countdown timer, and stereo <strong>VU Meter</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="chat">
+      <h2>💬 5. Live Chat & AI Moderation</h2>
+      <ul>
+        <li>Listener accounts, reactions, replies, mute/moderation, and <strong>AI-powered moderation (DeepSeek)</strong> for chat and song requests.</li>
+        <li><strong>Configurable Default Avatar:</strong> priority <em>1. User upload → 2. Gravatar → 3. Admin-configured default image</em> (or built-in headphone icon).</li>
+        <li><strong>On-Air Sync (+15s):</strong> AI announcer speeches appear in chat 15 seconds after airing, with self-awareness so the AI never hijacks listener-to-listener conversations.</li>
+      </ul>
+    </section>
+
+    <section id="feedback">
+      <h2>🌡️ 6. Music Thermometer & Audience-Weighted Rotation</h2>
+      <ul>
+        <li><strong>Likes/Dislikes Weighted Rotation:</strong> dynamic weight <code>1</code>–<code>5</code> based on net 👍/👎 votes, applied via top-window weighted shuffle without breaking duplicate prevention or schedules.</li>
+        <li><strong>Repertoire Suggestions:</strong> tracks zero-result request searches and provides a <em>"Didn't find your song?"</em> suggestion inbox.</li>
+      </ul>
+    </section>
+
+    <section id="website">
+      <h2>🌐 7. Station Website & AI-Assisted Blog</h2>
+      <ul>
+        <li>Responsive station website builder with live player, automatic schedule, song requests, public chat, and integrated blog.</li>
+        <li><strong>AI-Assisted Blog:</strong> generate new articles inspired by existing articles/sources to publish fresh station content faster.</li>
+      </ul>
+    </section>
+
+    <section id="audio">
+      <h2>🎛️ 8. Broadcast Audio Processing & Exclusive Clive Integration</h2>
+      <ul>
+        <li><strong>Exclusive Clive Audio Processor Integration:</strong> sends a clean raw feed (<code>/_processor_in</code>) to Clive and switches live to the processed return without dropping listeners.</li>
+        <li><strong>Smart Auto-Failover:</strong> automatically bypasses on outage; before switching back to Clive, runs a <strong>6-second sustained throughput & stall probe</strong> plus anti-ping-pong <code>Buffer emptied</code> detection with cooldown.</li>
+        <li><strong>Native Stereo Tool:</strong> runs <code>libStereoTool_intel64.so</code> in-memory inside Liquidsoap as a broadcast default/fallback processor, alongside a built-in <strong>Network Diagnostics</strong> panel.</li>
+      </ul>
+    </section>
+
+    <section id="migration">
+      <h2>🚀 9. Installation & AzuraCast Migration</h2>
+      <pre>mkdir -p /var/mcast &amp;&amp; cd /var/mcast
+curl -fsSL https://raw.githubusercontent.com/rmacari/MCast/main/docker.sh -o docker.sh
+chmod +x docker.sh
+./docker.sh install</pre>
+      <p>To migrate stations from AzuraCast (50+ GB libraries, multiple stations, playlists, schedules, history, and podcasts):</p>
+      <pre>./docker.sh migrate-azuracast</pre>
+      <ul>
+        <li><strong>Option 1 — Local (same server):</strong> copies media, podcasts, and artwork directly between Docker volumes and uploads only <code>dump.sql</code>.</li>
+        <li><strong>Option 2 — Remote (another server via SSH + <code>rsync</code>):</strong> pulls the SQL dump over SSH and syncs files directly to the new server.</li>
+        <li><strong>Option 3 — Web Wizard (<code>/migrate</code>):</strong> upload an AzuraCast <code>.zip</code> backup in your browser using the migration token.</li>
+      </ul>
+    </section></div>
+    <div data-lang-pane="es"><section id="intro">
+      <span class="badge">Apache-2.0 · Basado en AzuraCast</span>
+      <h1>Documentación de MCast</h1>
+      <p><strong>MCast</strong> es una suite open source y autoalojada de gestión de radios web construida sobre AzuraCast, manteniendo total compatibilidad y añadiendo automatización moderna de estudio, Locutores IA, Chat en Vivo, Constructor de Sitio Web y procesamiento de audio profesional.</p>
+      <div class="callout">
+        <strong>Nota de Compatibilidad Interna:</strong> dentro del contenedor Docker, MCast conserva intencionalmente <code>/var/azuracast/...</code>, el usuario <code>azuracast</code> y el CLI <code>azuracast_cli</code> para garantizar compatibilidad con actualizaciones, plugins y migraciones desde AzuraCast. En el host y en el panel web utiliza <code>/var/mcast</code> y la identidad MCast.
+      </div>
+    </section>
+
+    <section id="ai">
+      <h2>🤖 2. Locutores IA y Modo Ahorro de Tokens</h2>
+      <ul>
+        <li><strong>Guiones y Voces:</strong> guiones con <strong>DeepSeek</strong> y síntesis de voz con <strong>ElevenLabs</strong> (incluyendo <strong>clonación de voz</strong> en el panel), <strong>Google Gemini TTS (30 voces oficiales con género y estilo)</strong> u <strong>OpenAI TTS</strong>.</li>
+        <li><strong>Detección de Intro (<code>intro_seconds</code>):</strong> análisis automático de entrada vocal para talkovers limpios sobre la intro de la canción, con respaldo automático de <strong>Music Bed (cortina musical)</strong> cuando la intro es más corta que la locución.</li>
+        <li><strong>Diccionario de Pronunciación:</strong> reglas personalizadas para artistas, ciudades y siglas antes del TTS, con prueba de audio inmediata.</li>
+        <li><strong>Boletines de Clima y Tráfico:</strong> generados en vivo priorizando las ciudades de los oyentes conectados, con vista previa antes de aprobar.</li>
+        <li><strong>Modo Ahorro de Tokens:</strong> pausa automáticamente la generación de IA cuando no hay oyentes humanos reales (filtrando bots por User-Agent, lista de IPs ignoradas, tiempo mínimo conectado y margen de espera), con <strong>despertar inmediato</strong> (sin borrar nada de la cola) al conectarse el primer humano.</li>
+        <li><strong>Alertas de Fallo en el Panel:</strong> aviso automático en la parte superior del dashboard si ocurren errores seguidos de API/créditos.</li>
+      </ul>
+    </section>
+
+    <section id="programs">
+      <h2>📅 3. Programas, Parrilla Automática y Hora Exacta</h2>
+      <ul>
+        <li><strong>Programas Grabados o Armados:</strong> crea episodios pregrabados o programas armados combinando cortinas de apertura/cierre, carpeta principal, playlists extra e inserciones sincronizadas.</li>
+        <li><strong>Parrilla Automática en el Sitio Web:</strong> la programación pública del sitio se genera y actualiza automáticamente a partir de los programas creados en MCast.</li>
+        <li><strong>Intro y Outro de Playlists:</strong> cortinas automáticas de entrada y salida vinculadas a cada playlist o programa.</li>
+        <li><strong>Beep de Hora Exacta y Locutor IA:</strong> señal horaria configurable al cambio de cada hora junto con el anuncio hablado automático de la hora exacta.</li>
+      </ul>
+    </section>
+
+    <section id="studio">
+      <h2>🎚️ 4. Hablar al Aire, Cola Interactiva y Metadatos</h2>
+      <ul>
+        <li><strong>Hablar al Aire (Live Talk-Over):</strong> habla en vivo sobre la música directamente desde el navegador con ducking automático, sin software externo (BUTT/OBS) y sin detener el AutoDJ.</li>
+        <li><strong>Cola Interactiva en Vivo:</strong> sustituye cualquier canción futura con 1 clic, escucha vista previa instantánea, inserta locuciones/boletines manuales y regenera locuciones IA en la cola.</li>
+        <li><strong>Búsqueda de Portadas y Metadatos Inteligentes:</strong> busca y guarda portadas desde <em>Actualizar Metadatos</em> (grabando en el MP3) y estandariza etiquetas automáticamente.</li>
+        <li><strong>Interfaz Broadcast:</strong> temas <strong>Broadcast Light / Studio Dark</strong>, contador regresivo grande de los últimos segundos y <strong>VU Meter estéreo</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="chat">
+      <h2>💬 5. Chat en Vivo y Moderación IA</h2>
+      <ul>
+        <li>Cuentas de oyentes, reacciones, respuestas, silenciamiento/moderación y <strong>moderación automática con IA (DeepSeek)</strong> para chat y pedidos musicales.</li>
+        <li><strong>Avatar Predeterminado Configurable:</strong> prioridad <em>1. Foto del usuario → 2. Gravatar → 3. Imagen predeterminada del admin</em> (o ícono de auriculares).</li>
+        <li><strong>Sincronización al Aire (+15s):</strong> las locuciones IA aparecen en el chat 15 segundos después de salir al aire, sin entrometerse en conversaciones entre oyentes.</li>
+      </ul>
+    </section>
+
+    <section id="feedback">
+      <h2>🌡️ 6. Termómetro Musical y Rotación Ponderada</h2>
+      <ul>
+        <li><strong>Rotación Ponderada por Likes/Dislikes:</strong> peso dinámico de <code>1</code> a <code>5</code> según el balance 👍/👎 de los oyentes, aplicado en la ventana superior de <code>Shuffle</code> sin romper la prevención de duplicados ni horarios.</li>
+        <li><strong>Sugerencias de Repertorio:</strong> registra búsquedas sin resultados en pedidos y ofrece el formulario <em>"¿No encontraste tu canción?"</em>.</li>
+      </ul>
+    </section>
+
+    <section id="website">
+      <h2>🌐 7. Sitio Web de la Estación y Blog con IA</h2>
+      <ul>
+        <li>Constructor de sitio web responsivo con reproductor en vivo, parrilla automática, pedidos musicales, chat público y blog integrado.</li>
+        <li><strong>Blog asistido por IA:</strong> crea nuevos artículos basados en otros artículos/fuentes para publicar contenido nuevo con mayor rapidez.</li>
+      </ul>
+    </section>
+
+    <section id="audio">
+      <h2>🎛️ 8. Procesamiento de Audio e Integración Exclusiva con Clive</h2>
+      <ul>
+        <li><strong>Integración Exclusiva Clive Audio Processor:</strong> envía feed limpio (<code>/_processor_in</code>) a Clive y conmuta en vivo al retorno procesado sin desconectar oyentes.</li>
+        <li><strong>Auto-Failover Inteligente:</strong> activa Auto-Bypass automático ante fallos; antes de volver a Clive ejecuta una <strong>sonda sostenida de 6 segundos</strong> (tasa real + cero pausas) y cuenta con detector anti-ping-pong (<code>Buffer emptied</code>) con espera automática.</li>
+        <li><strong>Stereo Tool Nativo:</strong> ejecuta <code>libStereoTool_intel64.so</code> en memoria dentro de Liquidsoap como procesador predeterminado/respaldo + panel de <strong>Diagnóstico de Red</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="migration">
+      <h2>🚀 9. Instalación y Migración desde AzuraCast</h2>
+      <pre>mkdir -p /var/mcast &amp;&amp; cd /var/mcast
+curl -fsSL https://raw.githubusercontent.com/rmacari/MCast/main/docker.sh -o docker.sh
+chmod +x docker.sh
+./docker.sh install</pre>
+      <p>Para migrar emisoras desde AzuraCast (bibliotecas de 50+ GB, múltiples emisoras, playlists, horarios, historial y podcasts):</p>
+      <pre>./docker.sh migrate-azuracast</pre>
+      <ul>
+        <li><strong>Opción 1 — Local (mismo servidor):</strong> copia medios, podcasts y portadas directamente entre volúmenes Docker y sube solo <code>dump.sql</code>.</li>
+        <li><strong>Opción 2 — Remoto (otro servidor vía SSH + <code>rsync</code>):</strong> exporta el SQL por SSH y sincroniza los archivos directamente al nuevo servidor.</li>
+        <li><strong>Opción 3 — Asistente Web (<code>/migrate</code>):</strong> sube el backup <code>.zip</code> desde el navegador usando el token de migración.</li>
+      </ul>
+    </section></div>
+  </main>
+  <script>
+    const meta = {
+      pt: { tag: 'Documentação oficial — Open Source', ph: 'Filtrar seções...', title: 'MCast — Documentação Oficial' },
+      en: { tag: 'Official Documentation — Open Source', ph: 'Filter sections...', title: 'MCast — Official Documentation' },
+      es: { tag: 'Documentación oficial — Open Source', ph: 'Filtrar secciones...', title: 'MCast — Documentación Oficial' }
+    };
+    function setLang(lang) {
+      if (!meta[lang]) lang = 'pt';
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+      document.title = meta[lang].title;
+      document.getElementById('tagline').textContent = meta[lang].tag;
+      document.getElementById('q').placeholder = meta[lang].ph;
+      document.querySelectorAll('[data-lang-pane]').forEach(el => el.classList.toggle('is-active', el.getAttribute('data-lang-pane') === lang));
+      document.querySelectorAll('[data-lang-btn]').forEach(el => el.classList.toggle('active', el.getAttribute('data-lang-btn') === lang));
+      try { localStorage.setItem('mcast_docs_lang', lang); } catch {}
+      filterDocs(document.getElementById('q').value);
+    }
+    function filterDocs(q) {
+      const term = (q || '').trim().toLowerCase();
+      document.querySelectorAll('main [data-lang-pane].is-active section').forEach(s => {
+        s.style.display = !term || s.textContent.toLowerCase().includes(term) ? '' : 'none';
+      });
+    }
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    let saved = 'pt';
+    try { saved = localStorage.getItem('mcast_docs_lang') || 'pt'; } catch {}
+    setLang(urlLang || saved);
+  </script>
+</body>
+</html>

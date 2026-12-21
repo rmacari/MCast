@@ -1,0 +1,548 @@
+// MCast Global Modern Design System — 3 Selectable Themes
+// Transforms all pages globally: removes dated solid orange card slabs,
+// heavy 2015 Material drop shadows, and harsh uppercase buttons.
+
+:root,
+[data-mcast-theme="studio-dark"] {
+  --mc-bg: #070b14;
+  --mc-surface: #131c2e;
+  --mc-surface-2: #1c2841;
+  --mc-border: #2e3f5e;
+  --mc-text: #f8fafc;
+  --mc-muted: #9eb0cc;
+  --mc-primary: #ff5a1f;
+  --mc-primary-hover: #ea4b12;
+  --mc-primary-soft: rgba(255, 90, 31, 0.16);
+  --mc-accent: #38bdf8;
+  --mc-live: #10b981;
+  --mc-live-soft: rgba(16, 185, 129, 0.18);
+  --mc-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --bs-body-bg: #070b14;
+  --bs-body-color: #f8fafc;
+  --bs-card-bg: #131c2e;
+  --bs-border-color: #2e3f5e;
+  --bs-tertiary-bg: #182338;
+  --bs-secondary-bg: #1c2841;
+}
+
+[data-mcast-theme="broadcast-light"] {
+  --mc-bg: #f1f5f9;
+  --mc-surface: #ffffff;
+  --mc-surface-2: #f8fafc;
+  --mc-border: #e2e8f0;
+  --mc-text: #0f172a;
+  --mc-muted: #64748b;
+  --mc-primary: #ff5a1f;
+  --mc-primary-hover: #e14810;
+  --mc-primary-soft: rgba(255, 90, 31, 0.10);
+  --mc-accent: #0284c7;
+  --mc-live: #059669;
+  --mc-live-soft: rgba(5, 150, 105, 0.12);
+  --mc-shadow: 0 6px 20px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.07);
+  --bs-body-bg: #f1f5f9;
+  --bs-body-color: #0f172a;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e2e8f0;
+  --bs-tertiary-bg: #f8fafc;
+  --bs-secondary-bg: #f1f5f9;
+}
+
+[data-mcast-theme="midnight-neon"] {
+  --mc-bg: #05060e;
+  --mc-surface: #121733;
+  --mc-surface-2: #1c244c;
+  --mc-border: #34427a;
+  --mc-text: #f1f5f9;
+  --mc-muted: #9ba7dc;
+  --mc-primary: #06b6d4;
+  --mc-primary-hover: #0891b2;
+  --mc-primary-soft: rgba(6, 182, 212, 0.18);
+  --mc-accent: #a78bfa;
+  --mc-live: #22c55e;
+  --mc-live-soft: rgba(34, 197, 94, 0.18);
+  --mc-shadow: 0 12px 32px rgba(6, 182, 212, 0.12);
+  --bs-body-bg: #05060e;
+  --bs-body-color: #f1f5f9;
+  --bs-card-bg: #121733;
+  --bs-border-color: #34427a;
+  --bs-tertiary-bg: #171e40;
+  --bs-secondary-bg: #1c244c;
+  --bs-primary: #06b6d4;
+  --bs-primary-rgb: 6, 182, 212;
+  --bs-link-color: #22d3ee;
+  --bs-link-hover-color: #67e8f9;
+}
+
+body.page-full {
+  background-color: var(--mc-bg);
+  color: var(--mc-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+// Modern Cards across ALL pages (no heavy shadows, no solid orange slabs!)
+.card {
+  background-color: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 14px;
+  box-shadow: var(--mc-shadow) !important;
+  overflow: hidden;
+
+  > .card-header,
+  > .card-header.text-bg-primary {
+    background-color: var(--mc-surface) !important;
+    color: var(--mc-text) !important;
+    border-bottom: 1px solid var(--mc-border);
+    padding: 0.95rem 1.25rem;
+    box-shadow: none;
+
+    .card-title,
+    h1, h2, h3, h4, h5 {
+      color: var(--mc-text) !important;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      color: var(--mc-muted) !important;
+      font-size: 0.82rem;
+    }
+
+    .badge {
+      box-shadow: none;
+    }
+
+    .text-white,
+    .btn-link.text-white,
+    a.text-white {
+      color: var(--mc-text) !important;
+    }
+  }
+}
+
+// Modern Buttons (sentence-case, crisp radius, no harsh ALL CAPS)
+.btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-primary {
+  background-color: var(--mc-primary);
+  border-color: var(--mc-primary);
+  color: #ffffff;
+
+  &:hover, &:focus {
+    background-color: var(--mc-primary-hover);
+    border-color: var(--mc-primary-hover);
+    color: #ffffff;
+  }
+}
+
+// Modern Top Navbar & Sidebar
+header.navbar,
+header.navbar.bg-primary-dark {
+  background: var(--mc-surface) !important;
+  background-image: none !important;
+  color: var(--mc-text) !important;
+  border-bottom: 1px solid var(--mc-border) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+
+  .navbar-brand,
+  .navbar-toggler,
+  .mcast-wordmark {
+    color: var(--mc-text) !important;
+  }
+}
+
+.navdrawer-content,
+#sidebar {
+  background-color: var(--mc-surface) !important;
+  border-right: 1px solid var(--mc-border);
+
+  .navdrawer-nav .nav-link {
+    border-radius: 8px;
+    margin: 2px 10px;
+    padding: 0.55rem 0.85rem;
+    font-weight: 500;
+    color: var(--mc-muted);
+
+    &:hover {
+      background-color: var(--mc-surface-2);
+      color: var(--mc-text);
+    }
+
+    &.active {
+      background-color: var(--mc-primary-soft);
+      color: var(--mc-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border-color: var(--mc-border);
+}
+
+// High-visibility checkboxes & radio buttons across all 3 themes
+.form-check-input {
+  border-color: var(--mc-muted) !important;
+  border-width: 1.5px;
+
+  &:checked {
+    background-color: var(--mc-primary) !important;
+    border-color: var(--mc-primary) !important;
+  }
+}
+
+// Prevent long stream/public URLs from clipping right columns inside cards
+#profile .card table {
+  width: 100%;
+
+  td a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+.progress {
+  border-radius: 999px;
+  background-color: var(--mc-surface-2);
+}
+
+// Modern Minimalist Toast Notifications (replaces dated two-tone Bootstrap toasts)
+.toast-container .toast {
+  background-color: var(--mc-surface) !important;
+  color: var(--mc-text) !important;
+  border: 1px solid var(--mc-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+  overflow: hidden;
+
+  &.text-bg-success,
+  &.bg-success {
+    border-color: rgba(16, 185, 129, 0.5) !important;
+  }
+
+  &.text-bg-danger,
+  &.bg-danger {
+    border-color: rgba(239, 68, 68, 0.5) !important;
+  }
+
+  &.text-bg-warning,
+  &.bg-warning {
+    border-color: rgba(245, 158, 11, 0.5) !important;
+  }
+
+  &.text-bg-info,
+  &.bg-info {
+    border-color: rgba(56, 189, 248, 0.5) !important;
+  }
+
+  .toast-header {
+    background-color: var(--mc-surface) !important;
+    color: var(--mc-text) !important;
+    border-bottom: 1px solid var(--mc-border) !important;
+    font-weight: 700;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .toast-body {
+    background-color: var(--mc-surface) !important;
+    color: var(--mc-muted) !important;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
+// Redesigned equal-height 4-column control strip on Station Profile
+.mcast-ctrl-card {
+  padding: 1.35rem;
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  margin-bottom: 0 !important;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: rgba(249, 115, 22, 0.35) !important;
+  }
+}
+
+.mcast-ctrl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mcast-ctrl-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mcast-ctrl-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+  color: var(--mc-primary);
+  background: var(--mc-surface-alt, rgba(148, 163, 184, 0.1));
+  border: 1px solid var(--mc-border);
+}
+
+.mcast-ctrl-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mc-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcast-ctrl-sub {
+  font-size: 0.78rem;
+  color: var(--mc-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcast-ctrl-meta {
+  font-size: 0.82rem;
+  color: var(--mc-muted);
+  line-height: 1.45;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: var(--mc-surface-alt, rgba(148, 163, 184, 0.06));
+  border: 1px solid var(--mc-border);
+
+  strong {
+    color: var(--mc-text);
+  }
+}
+
+.mcast-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &.is-on {
+    background: rgba(16, 185, 129, 0.14);
+    color: #059669;
+  }
+
+  &.is-off {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+  }
+}
+
+[data-mcast-theme="dark"] .mcast-status-pill.is-on,
+[data-mcast-theme="neon"] .mcast-status-pill.is-on {
+  color: #34d399;
+}
+
+[data-mcast-theme="dark"] .mcast-status-pill.is-off,
+[data-mcast-theme="neon"] .mcast-status-pill.is-off {
+  color: #f87171;
+}
+
+.mcast-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.mcast-ctrl-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mcast-ctrl-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--mc-border);
+  background: var(--mc-surface-alt, rgba(148, 163, 184, 0.08));
+  color: var(--mc-text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+
+  &:hover {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+  }
+
+  &.is-primary {
+    background: var(--mc-primary-soft);
+    border-color: rgba(249, 115, 22, 0.28);
+    color: var(--mc-primary);
+  }
+
+  &.is-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.24);
+    color: #dc2626;
+  }
+
+  &.is-success {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.28);
+    color: #059669;
+  }
+
+  &.is-icon {
+    flex: 0 0 auto;
+    width: 36px;
+    padding: 0.48rem 0;
+    color: var(--mc-muted);
+
+    &:hover {
+      color: var(--mc-primary);
+      border-color: rgba(249, 115, 22, 0.35);
+    }
+  }
+}
+
+[data-mcast-theme="dark"] .mcast-ctrl-btn.is-danger,
+[data-mcast-theme="neon"] .mcast-ctrl-btn.is-danger {
+  color: #f87171;
+}
+
+[data-mcast-theme="dark"] .mcast-ctrl-btn.is-success,
+[data-mcast-theme="neon"] .mcast-ctrl-btn.is-success {
+  color: #34d399;
+}
+
+/* Utility: Bootstrap 5 lacks Tailwind's min-w-0, needed for flex text-truncate */
+.min-w-0 {
+    min-width: 0 !important;
+}
+
+/* MCast Station Config modern pill tabs & softer dark/neon inputs */
+.mcast-station-tabs .nav-tabs {
+    border-bottom: 1px solid var(--mc-border);
+    gap: 6px;
+    padding-bottom: 8px;
+}
+
+.mcast-station-tabs .nav-tabs .nav-link {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 0.45rem 0.9rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--mc-muted);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mcast-station-tabs .nav-tabs .nav-link:hover {
+    background: var(--mc-surface-2);
+    color: var(--mc-text);
+}
+
+.mcast-station-tabs .nav-tabs .nav-link.active {
+    background: var(--mc-primary-soft);
+    border-color: var(--mc-primary);
+    color: var(--mc-primary);
+}
+
+[data-mcast-theme="dark"] .form-control,
+[data-mcast-theme="dark"] .form-select,
+[data-mcast-theme="neon"] .form-control,
+[data-mcast-theme="neon"] .form-select {
+    background-color: rgba(30, 41, 59, 0.55);
+    border-color: rgba(148, 163, 184, 0.22);
+    color: var(--mc-text);
+}
+
+[data-mcast-theme="dark"] .form-control:focus,
+[data-mcast-theme="dark"] .form-select:focus,
+[data-mcast-theme="neon"] .form-control:focus,
+[data-mcast-theme="neon"] .form-select:focus {
+    background-color: rgba(30, 41, 59, 0.78);
+    border-color: var(--mc-primary);
+}
+
+// Shared MCast broadcast controls, using the selected theme in every state.
+.btn.mcast-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  background: var(--mc-surface-2);
+  color: var(--mc-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: none;
+  white-space: normal;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    color: var(--mc-primary);
+  }
+
+  &:hover:not(:disabled), &.is-active {
+    background: var(--mc-primary-soft);
+    border-color: var(--mc-primary);
+    color: var(--mc-text);
+  }
+
+  &.is-active {
+    box-shadow: inset 0 0 0 1px var(--mc-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mc-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background: var(--mc-surface-2);
+    border-color: var(--mc-border);
+    color: var(--mc-muted);
+    opacity: 0.65;
+    box-shadow: none;
+
+    .icon { color: currentColor; }
+  }
+}

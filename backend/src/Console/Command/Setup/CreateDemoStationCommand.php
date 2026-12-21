@@ -1,0 +1,217 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Console\Command\Setup;
+
+use App\Console\Command\CommandAbstract;
+use App\Container\EntityManagerAwareTrait;
+use App\Entity\Enums\StorageLocationAdapters;
+use App\Entity\Enums\StorageLocationTypes;
+use App\Entity\Repository\StationRepository;
+use App\Entity\Song;
+use App\Entity\Station;
+use App\Entity\StationMedia;
+use App\Entity\StationMount;
+use App\Entity\StationPlaylist;
+use App\Entity\StationPlaylistMedia;
+use App\Entity\StorageLocation;
+use App\Radio\AutoDJ\Queue;
+use App\Radio\Configuration;
+use App\Radio\Enums\BackendAdapters;
+use App\Radio\Enums\FrontendAdapters;
+use App\Radio\Enums\StreamFormats;
+use App\Radio\StereoTool;
+use App\Radio\StereoToolInstaller;
+use App\Service\Flow\UploadedFile;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
+
+#[AsCommand(
+    name: 'mcast:setup:demo-station',
+    description: 'Create an idempotent MCast Demo station with 10 CC BY 4.0 tracks (no jingles/TTS).'
+)]
+final class CreateDemoStationCommand extends CommandAbstract
+{
+    use EntityManagerAwareTrait;
+
+    /** @var array<int, array{file: string, title: string, isrc: string}> */
+    private const array DEMO_TRACKS = [
+        ['file' => '01_Sunshine.mp3', 'title' => 'Sunshine', 'isrc' => 'USUAN1100517'],
+        ['file' => '02_Cold_Funk.mp3', 'title' => 'Cold Funk', 'isrc' => 'USUAN1100499'],
+        ['file' => '03_Casa_Bossa_Nova.mp3', 'title' => 'Casa Bossa Nova', 'isrc' => 'USUAN1600012'],
+        ['file' => '04_Laser_Groove.mp3', 'title' => 'Laser Groove', 'isrc' => 'USUAN1700017'],
+        ['file' => '05_Local_Forecast.mp3', 'title' => 'Local Forecast', 'isrc' => 'USUAN1300010'],
+        ['file' => '06_Chill_Wave.mp3', 'title' => 'Chill Wave', 'isrc' => 'USUAN1600048'],
+        ['file' => '07_Carefree.mp3', 'title' => 'Carefree', 'isrc' => 'USUAN1400037'],
+        ['file' => '08_George_Street_Shuffle.mp3', 'title' => 'George Street Shuffle', 'isrc' => 'USUAN1300035'],
+        ['file' => '09_Lobby_Time.mp3', 'title' => 'Lobby Time', 'isrc' => 'USUAN1600054'],
+        ['file' => '10_Late_Night_Radio.mp3', 'title' => 'Late Night Radio', 'isrc' => 'USUAN2100003'],
+    ];
+
+    public function __construct(
+        private readonly Configuration $configuration,
+        private readonly Queue $queue,
+        private readonly StationRepository $stationRepo,
+    ) {
+        parent::__construct();
+    }
+
+    protected function configure(): void
+    {
+        $this->addOption(
+            'if-empty',
+            null,
+            InputOption::VALUE_NONE,
+            'Only create the demo station if no stations exist yet.'
+        );
+    }
+
+    protected function execute(InputInterface $input, OutputInterface $output): int
+    {
+        $io = new SymfonyStyle($input, $output);
+
+        $existingDemo = $this->em->createQuery(
+            'SELECT s FROM App\Entity\Station s WHERE s.short_name = :sn'
+        )->setParameter('sn', 'mcast_demo')->setMaxResults(1)->getOneOrNullResult();
+
+        if ($existingDemo instanceof Station) {
+            $io->success('Estação "MCast Demo" já existe (idempotente, nenhuma duplicação).');
+            return self::SUCCESS;
+        }
+
+        if ($input->getOption('if-empty')) {
+            $totalStations = (int)$this->em->createQuery(
+                'SELECT COUNT(s.id) FROM App\Entity\Station s'
+            )->getSingleScalarResult();
+            if ($totalStations > 0) {
+                $io->note('Já existem estações cadastradas; criação da estação de demonstração pulada.');
+                return self::SUCCESS;
+            }
+        }
+
+        $demoSrcDir = '/var/azuracast/www/resources/demo_audio';
+        if (!is_dir($demoSrcDir)) {
+            $io->error('Pasta de áudio de demonstração não encontrada: ' . $demoSrcDir);
+            return self::FAILURE;
+        }
+
+        $baseDir = '/var/azuracast/stations/mcast_demo';
+        $mediaDir = $baseDir . '/media';
+
+        $station = new Station();
+        $station->name = 'MCast Demo';
+        $station->short_name = 'mcast_demo';
+        $station->description = 'Estação de demonstração MCast (músicas CC BY 4.0 por Kevin MacLeod — incompetech.com).';
+        $station->radio_base_dir = $baseDir;
+        $station->is_enabled = true;
+        $station->enable_autodj = true;
+        $station->enable_streamers = false;
+        $station->enable_public_page = true;
+        $station->frontend_type = FrontendAdapters::Icecast;
+        $station->backend_type = BackendAdapters::Liquidsoap;
+        $station->frontend_config = ['port' => 8000];
+
+        $slMedia = new StorageLocation(StorageLocationTypes::StationMedia, StorageLocationAdapters::Local);
+        $slMedia->path = $mediaDir;
+        $slRec = new StorageLocation(StorageLocationTypes::StationRecordings, StorageLocationAdapters::Local);
+        $slRec->path = $baseDir . '/recordings';
+        $slPod = new StorageLocation(StorageLocationTypes::StationPodcasts, StorageLocationAdapters::Local);
+        $slPod->path = $baseDir . '/podcasts';
+
+        $this->em->persist($slMedia);
+        $this->em->persist($slRec);
+        $this->em->persist($slPod);
+
+        $station->media_storage_location = $slMedia;
+        $station->recordings_storage_location = $slRec;
+        $station->podcasts_storage_location = $slPod;
+        $this->em->persist($station);
+        $this->em->flush();
+
+        $mount = new StationMount($station);
+        $mount->name = '/radio.mp3';
+        $mount->is_default = true;
+        $mount->enable_autodj = true;
+        $mount->autodj_format = StreamFormats::Mp3;
+        $mount->autodj_bitrate = 128;
+        $this->em->persist($mount);
+
+        $playlist = new StationPlaylist($station);
+        $playlist->name = 'MCast Demo Playlist';
+        $playlist->is_enabled = true;
+        $playlist->weight = 3;
+        $this->em->persist($playlist);
+        $this->em->flush();
+
+        $station->ensureDirectoriesExist();
+        $this->configuration->initializeConfiguration($station);
+
+        // Enable Stereo Tool with the official MCast default preset automatically.
+        $presetPath = '/var/azuracast/www/resources/stereo_tool/mcast-default.sts';
+        if (is_file($presetPath)) {
+            if (!StereoTool::isInstalled()) {
+                StereoToolInstaller::installOfficialBinary();
+            }
+            $tmpCopy = $station->getRadioTempDir() . '/mcast-default-' . uniqid('', true) . '.sts';
+            if (@copy($presetPath, $tmpCopy)) {
+                $this->stationRepo->setStereoToolConfiguration($station, new UploadedFile('mcast-default.sts', $tmpCopy));
+                $backendConfig = $station->backend_config;
+                $backendConfig->setStereoToolEnabled(true);
+                $station->backend_config = $backendConfig;
+                $this->em->persist($station);
+                $this->em->flush();
+            }
+        }
+
+        $imported = 0;
+        foreach (self::DEMO_TRACKS as $idx => $track) {
+            $src = $demoSrcDir . '/' . $track['file'];
+            if (!is_file($src)) {
+                continue;
+            }
+            $dest = $mediaDir . '/' . $track['file'];
+            @copy($src, $dest);
+            @chmod($dest, 0644);
+            $dur = (float)trim((string)@shell_exec(
+                'ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 ' . escapeshellarg($dest)
+            ));
+
+            $media = new StationMedia($slMedia, $track['file']);
+            $media->setSong(Song::createFromArray([
+                'artist' => 'Kevin MacLeod',
+                'title' => $track['title'],
+            ]));
+            $media->album = 'MCast Demo (CC BY 4.0)';
+            $media->isrc = $track['isrc'];
+            $media->length = $dur > 0 ? $dur : 180.0;
+            $media->mtime = filemtime($dest) ?: time();
+            $this->em->persist($media);
+            $this->em->flush();
+
+            $spm = new StationPlaylistMedia($playlist, $media);
+            $spm->weight = $idx + 1;
+            $this->em->persist($spm);
+            $imported++;
+        }
+        $this->em->flush();
+
+        if (0 === $imported) {
+            $io->error('Nenhuma faixa de demonstração foi importada.');
+            return self::FAILURE;
+        }
+
+        $station->has_started = true;
+        $this->em->persist($station);
+        $this->em->flush();
+
+        $this->queue->buildQueue($station);
+        $this->configuration->writeConfiguration($station, true);
+
+        $io->success(sprintf('Estação "MCast Demo" criada com %d faixas CC BY 4.0 e AutoDJ iniciado.', $imported));
+        return self::SUCCESS;
+    }
+}

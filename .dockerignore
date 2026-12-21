@@ -1,0 +1,17 @@
+.git
+.github
+.run
+/node_modules
+/vendor
+.env
+*.env
+!azuracast.sample.env
+!sample.env
+!azuracast.dev.env
+!dev.env
+/tmp
+/migrations
+/previews
+*.bak*
+*.log
+*.dump

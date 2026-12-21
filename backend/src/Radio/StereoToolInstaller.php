@@ -1,0 +1,117 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Radio;
+
+use App\Utilities\File;
+use FFI;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use RegexIterator;
+use RuntimeException;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Process\Process;
+
+final class StereoToolInstaller
+{
+    public const string OFFICIAL_ZIP_URL = 'https://download.thimeo.com/Stereo_Tool_Generic_plugin.zip';
+
+    public static function installOfficialBinary(): string
+    {
+        $fsUtils = new Filesystem();
+        $libraryPath = StereoTool::getLibraryPath();
+        $fsUtils->mkdir($libraryPath);
+
+        $tmpDir = sys_get_temp_dir() . '/mcast_stereo_tool_' . uniqid('', true);
+        $zipPath = $tmpDir . '/Stereo_Tool_Generic_plugin.zip';
+        $extractDir = $tmpDir . '/extracted';
+
+        try {
+            $fsUtils->mkdir($extractDir);
+
+            $curl = new Process([
+                'curl',
+                '-fsSL',
+                '--max-time',
+                '180',
+                '-o',
+                $zipPath,
+                self::OFFICIAL_ZIP_URL,
+            ]);
+            $curl->setTimeout(200.0);
+            $curl->mustRun();
+
+            $unzip = new Process(['unzip', '-o', $zipPath]);
+            $unzip->setWorkingDirectory($extractDir);
+            $unzip->setTimeout(120.0);
+            $unzip->mustRun();
+
+            $arch = php_uname('m');
+            $pattern = match ($arch) {
+                'aarch64', 'arm64' => '/libStereoTool_arm64\.so$/i',
+                default => '/libStereoTool_intel64\.so$/i',
+            };
+
+            $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($extractDir));
+            $regex = new RegexIterator($iterator, $pattern);
+
+            $foundFile = null;
+            foreach ($regex as $fileInfo) {
+                if ($fileInfo->isFile()) {
+                    $foundFile = $fileInfo->getPathname();
+                    break;
+                }
+            }
+
+            if (null === $foundFile) {
+                throw new RuntimeException(
+                    sprintf('Could not find Stereo Tool shared library for architecture %s in official package.', $arch)
+                );
+            }
+
+            File::clearDirectoryContents($libraryPath);
+
+            $destName = basename($foundFile);
+            $destPath = $libraryPath . '/' . $destName;
+            $fsUtils->copy($foundFile, $destPath, true);
+            @chmod($destPath, 0755);
+
+            // Also keep symlink/copy as libStereoTool.so for compatibility
+            $compatPath = $libraryPath . '/libStereoTool.so';
+            if ($destPath !== $compatPath) {
+                $fsUtils->copy($destPath, $compatPath, true);
+                @chmod($compatPath, 0755);
+            }
+
+            $version = self::detectLibraryVersion($destPath) ?? '11.x';
+            $fsUtils->dumpFile($libraryPath . '/' . StereoTool::VERSION_FILE, $version);
+
+            return $version;
+        } finally {
+            $fsUtils->remove($tmpDir);
+        }
+    }
+
+    private static function detectLibraryVersion(string $binaryPath): ?string
+    {
+        if (!class_exists(FFI::class)) {
+            return null;
+        }
+
+        try {
+            $ffi = FFI::cdef(
+                'int stereo_tool_get_version();',
+                $binaryPath
+            );
+            $raw = (int)$ffi->stereo_tool_get_version();
+            if ($raw > 0) {
+                return number_format($raw / 100, 2, '.', '');
+            }
+        } catch (\Throwable) {
+            // Fallback to default version string if FFI probe is unavailable
+        }
+
+        return null;
+    }
+}
