@@ -58,7 +58,14 @@ final class StereoToolInstaller
             $unzip = new Process(['unzip', '-o', $zipPath]);
             $unzip->setWorkingDirectory($extractDir);
             $unzip->setTimeout(120.0);
-            $unzip->mustRun();
+            $unzip->run();
+            // unzip returns 0 (OK) or 1 (non-fatal warnings, e.g. Windows backslash separators in Thimeo's ZIP).
+            if (!in_array($unzip->getExitCode(), [0, 1], true)) {
+                throw new RuntimeException(
+                    'Falha ao extrair o ZIP oficial do Stereo Tool (exit ' . (string)$unzip->getExitCode() . '): '
+                    . trim($unzip->getErrorOutput() ?: $unzip->getOutput())
+                );
+            }
 
             $arch = php_uname('m');
             $pattern = match ($arch) {
@@ -71,7 +78,7 @@ final class StereoToolInstaller
 
             $foundFile = null;
             foreach ($regex as $fileInfo) {
-                if ($fileInfo->isFile()) {
+                if ($fileInfo->isFile() && !str_contains($fileInfo->getPathname(), '/Kantar/')) {
                     $foundFile = $fileInfo->getPathname();
                     break;
                 }
