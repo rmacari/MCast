@@ -9,6 +9,7 @@ use App\Entity\Repository\StationRepository;
 use App\Environment;
 use App\Http\Response;
 use App\Http\ServerRequest;
+use App\Radio\Enums\AudioProcessingMethods;
 use App\Radio\StereoTool;
 use App\Radio\StereoToolInstaller;
 use App\Service\Flow\UploadedFile;
@@ -48,11 +49,11 @@ final readonly class QuickInstallAction implements SingleActionInterface
             throw new RuntimeException('Failed to stage MCast default Stereo Tool preset.');
         }
 
-        $uploadedFile = new UploadedFile('mcast-default.sts', $tmpCopy);
+        $uploadedFile = new UploadedFile('mcast-default.sts', $tmpCopy, $station->getRadioTempDir());
         $this->stationRepo->setStereoToolConfiguration($station, $uploadedFile);
 
         $backendConfig = $station->backend_config;
-        $backendConfig->setStereoToolEnabled(true);
+        $backendConfig->audio_processing_method = AudioProcessingMethods::StereoTool->value;
         $station->backend_config = $backendConfig;
         $station->needs_restart = true;
 
@@ -65,8 +66,8 @@ final readonly class QuickInstallAction implements SingleActionInterface
             'version' => StereoTool::getVersion(),
             'needs_restart' => true,
             'message' => $installedNow
-                ? 'Binário oficial do Stereo Tool instalado e preset MCast aplicado com sucesso.'
-                : 'Preset MCast (.sts) aplicado e Stereo Tool ativado nesta estação.',
+                ? __('Official Stereo Tool binary installed and MCast preset applied successfully.')
+                : __('MCast preset (.sts) applied and Stereo Tool enabled on this station.'),
         ]);
     }
 }

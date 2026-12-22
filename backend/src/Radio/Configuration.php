@@ -65,7 +65,7 @@ final class Configuration
             $targetSts = $station->getRadioConfigDir() . '/stereo-tool.sts';
             if (is_file($defaultSts) && @copy($defaultSts, $targetSts)) {
                 $backendConfig->stereo_tool_configuration_path = 'stereo-tool.sts';
-                $backendConfig->setStereoToolEnabled(true);
+                $backendConfig->audio_processing_method = \App\Radio\Enums\AudioProcessingMethods::StereoTool->value;
                 $station->backend_config = $backendConfig;
             }
         }

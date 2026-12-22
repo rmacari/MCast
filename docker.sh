@@ -789,7 +789,12 @@ PY
         echo "[WARN] MCast is still initializing; try running 'docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty' shortly."
       else
         mcast_msg demo_creating
-        if docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty; then
+        local demo_rc=0
+        docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty || demo_rc=$?
+        if [[ "$demo_rc" -ne 0 ]]; then
+          echo "[ERROR] Demo station setup (mcast:setup:demo-station) failed with exit code ${demo_rc}."
+          exit "$demo_rc"
+        fi
         local audio_ok=0
         for _ in $(seq 1 10); do
           if docker exec mcast bash -lc '
@@ -821,7 +826,6 @@ PY
         else
           mcast_msg demo_initializing "${PUBLIC_URL}/"
         fi
-      fi
       fi
     fi
   fi

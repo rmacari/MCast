@@ -84,8 +84,19 @@ final class CreateDemoStationCommand extends CommandAbstract
         )->setParameter('sn', 'mcast_demo')->setMaxResults(1)->getOneOrNullResult();
 
         if ($existingDemo instanceof Station) {
-            $io->success('Estação "MCast Demo" já existe (idempotente, nenhuma duplicação).');
-            return self::SUCCESS;
+            $existingMediaCount = (int)$this->em->createQuery(
+                'SELECT COUNT(m.id) FROM App\Entity\StationMedia m WHERE m.storage_location = :sl'
+            )->setParameter('sl', $existingDemo->media_storage_location)->getSingleScalarResult();
+
+            if ($existingMediaCount > 0) {
+                $io->success('Estação "MCast Demo" já existe (idempotente, nenhuma duplicação).');
+                return self::SUCCESS;
+            }
+
+            // Partial demo from a previously failed run: remove so retry recreates cleanly.
+            $io->note('Estação "MCast Demo" parcial detectada (0 faixas); recriando de forma limpa...');
+            $this->em->remove($existingDemo);
+            $this->em->flush();
         }
 
         if ($input->getOption('if-empty')) {
