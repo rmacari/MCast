@@ -33,14 +33,27 @@ final class StereoToolInstaller
             $curl = new Process([
                 'curl',
                 '-fsSL',
+                '--connect-timeout',
+                '30',
+                '--retry',
+                '2',
                 '--max-time',
-                '180',
+                '600',
                 '-o',
                 $zipPath,
                 self::OFFICIAL_ZIP_URL,
             ]);
-            $curl->setTimeout(200.0);
-            $curl->mustRun();
+            $curl->setTimeout(660.0);
+            try {
+                $curl->mustRun();
+            } catch (\Throwable $e) {
+                $detail = trim($curl->getErrorOutput() ?: $e->getMessage());
+                throw new RuntimeException(
+                    'Falha ao baixar o binário oficial do Stereo Tool (' . self::OFFICIAL_ZIP_URL . '): ' . $detail,
+                    0,
+                    $e
+                );
+            }
 
             $unzip = new Process(['unzip', '-o', $zipPath]);
             $unzip->setWorkingDirectory($extractDir);

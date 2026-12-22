@@ -676,8 +676,9 @@ PY
     if [[ "$create_demo" -eq 1 ]]; then
       echo "Aguardando o MCast inicializar completamente antes de criar a estação de demonstração..."
       local api_ready=0
-      for _ in $(seq 1 30); do
-        if docker exec mcast curl -fsS --max-time 2 http://127.0.0.1/api/status >/dev/null 2>&1; then
+      for _ in $(seq 1 45); do
+        if docker exec mcast curl -fsS --max-time 2 http://127.0.0.1/api/status >/dev/null 2>&1 \
+          && docker exec -u azuracast mcast azuracast_cli list >/dev/null 2>&1; then
           api_ready=1
           break
         fi
