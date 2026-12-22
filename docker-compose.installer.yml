@@ -1,7 +1,7 @@
 services:
   installer:
     container_name: mcast_installer
-    image: 'ghcr.io/rmacari/mcast:${MCAST_VERSION:-latest}'
+    image: 'ghcr.io/rmacari/mcast-release:${MCAST_VERSION:-latest}'
     volumes:
       - './:/installer'
     restart: 'no'

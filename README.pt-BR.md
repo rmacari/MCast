@@ -88,4 +88,4 @@ Os créditos completos por faixa, ISRC, fonte e licença CC BY 4.0 estão separa
 
 O MCast é baseado no **[AzuraCast](https://github.com/AzuraCast/AzuraCast)** e distribuído sob a **Licença Apache 2.0** (veja [LICENSE.md](LICENSE.md)).
 - Repositório oficial: `https://github.com/rmacari/MCast`
-- Imagem oficial (GHCR): `ghcr.io/rmacari/mcast:latest`
+- Imagem oficial (GHCR): `ghcr.io/rmacari/mcast-release:latest`

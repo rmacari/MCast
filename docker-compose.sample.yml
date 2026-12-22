@@ -12,7 +12,7 @@ name: mcast
 services:
   web:
     container_name: mcast
-    image: "ghcr.io/rmacari/mcast:${MCAST_VERSION:-latest}"
+    image: "ghcr.io/rmacari/mcast-release:${MCAST_VERSION:-latest}"
     labels:
       - "com.centurylinklabs.watchtower.scope=mcast"
     # Want to customize the HTTP/S ports? Follow the instructions here:
