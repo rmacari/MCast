@@ -3053,6 +3053,13 @@
         "Message sent to AI Announcer to comment on air.": "Mensaje enviado al Locutor IA para comentar al aire.",
         "IP muted.": "IP silenciada.",
         "Developed by": "Desarrollado por",
-        "Fork of": "Fork de"
+        "Fork of": "Fork de",
+        "Hide Upload": "Ocultar Subida",
+        "Upload Audio": "Subir Audios",
+        "Search Online": "Buscar en Línea",
+        "Detect Intro": "Detectar Intro",
+        "Drag MP3/OGG/FLAC files into this area to upload": "Arrastra archivos MP3/OGG/FLAC a esta área para subir",
+        "Weight %{w}": "Peso %{w}",
+        "Search this term in Search Online": "Buscar este término en Buscar en Línea"
     }
 }

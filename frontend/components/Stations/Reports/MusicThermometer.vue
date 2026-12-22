@@ -229,8 +229,8 @@
                                                 <button
                                                     type="button"
                                                     class="btn btn-sm btn-outline-secondary py-0 px-2"
-                                                    :title="$gettext('Buscar este termo no Buscar Online')"
-                                                    :aria-label="$gettext('Buscar este termo no Buscar Online')"
+                                                    :title="$gettext('Search this term in Search Online')"
+                                                    :aria-label="$gettext('Search this term in Search Online')"
                                                     @click="$onlineSearchModal?.open(z.term)"
                                                 >
                                                     🔎

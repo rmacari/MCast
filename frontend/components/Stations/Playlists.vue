@@ -635,7 +635,7 @@ const formatScheduleSub = (item: any): string => {
         parts.push(formatScheduleItemsSummary(item.schedule_items));
     }
     if (item.type === "default" && getPlaylistCategory(item) !== "program") {
-        parts.push($gettext("Peso %{w}", { w: item.weight }));
+        parts.push($gettext("Weight %{w}", { w: item.weight }));
     }
     if (item.is_jingle) {
         parts.push($gettext("Não altera título no ar"));

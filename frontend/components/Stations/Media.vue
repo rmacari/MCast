@@ -40,14 +40,14 @@
                     class="btn btn-sm btn-primary px-3 fw-semibold"
                     @click="showUploadZone = !showUploadZone"
                 >
-                    ⬆️ {{ showUploadZone ? $gettext('Ocultar Envio') : $gettext('Enviar Áudios') }}
+                    ⬆️ {{ showUploadZone ? $gettext('Hide Upload') : $gettext('Upload Audio') }}
                 </button>
                 <button
                     type="button"
                     class="btn btn-sm btn-primary px-3 fw-semibold"
                     @click="openOnlineSearch"
                 >
-                    🌐 {{ $gettext('Buscar Online') }}
+                    🌐 {{ $gettext('Search Online') }}
                 </button>
                 <button
                     type="button"
@@ -61,7 +61,7 @@
                     class="btn btn-sm btn-primary px-3 fw-semibold"
                     @click="openDetectIntro"
                 >
-                    ⏱️ {{ $gettext('Detectar Intro') }}
+                    ⏱️ {{ $gettext('Detect Intro') }}
                 </button>
             </div>
         </div>
@@ -73,7 +73,7 @@
                     @change-directory="changeDirectory"
                 />
                 <span class="small text-body-secondary d-none d-md-inline" style="font-size: 0.74rem;">
-                    💡 {{ $gettext('Arraste arquivos MP3/OGG/FLAC para esta área para enviar') }}
+                    💡 {{ $gettext('Drag MP3/OGG/FLAC files into this area to upload') }}
                 </span>
             </div>
 

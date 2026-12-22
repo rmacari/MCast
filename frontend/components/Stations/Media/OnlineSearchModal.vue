@@ -5,7 +5,7 @@
             class="mcast-online-modal modal show d-block"
             tabindex="-1"
             role="dialog"
-            aria-label="Buscar Online"
+            :aria-label="$gettext('Search Online')"
             @click.self="close"
         >
             <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
@@ -14,7 +14,7 @@
                         <div class="mcast-online-head-icon" aria-hidden="true">🌐</div>
                         <div class="flex-fill min-w-0">
                             <h2 class="mcast-online-title">
-                                {{ $gettext('Buscar Online') }}
+                                {{ $gettext('Search Online') }}
                             </h2>
                             <p class="mcast-online-subtitle">
                                 {{ $gettext('Free catalogs, Spotify link, or direct URL — folder, playlists, and tags in one step.') }}
