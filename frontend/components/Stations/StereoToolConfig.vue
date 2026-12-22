@@ -6,26 +6,26 @@
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                             <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3 py-1">
-                                {{ $gettext('Estação:') }} {{ station.name }}
+                                {{ $gettext('Station:') }} {{ station.name }}
                             </span>
                             <span
                                 v-if="stereoToolEnabled && downloadUrl"
                                 class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-1"
                             >
-                                ● {{ $gettext('Ativo com Preset .sts') }}
+                                ● {{ $gettext('Active with .sts Preset') }}
                             </span>
                             <span
                                 v-else
                                 class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-1"
                             >
-                                ● {{ $gettext('Inativo') }}
+                                ● {{ $gettext('Inactive') }}
                             </span>
                         </div>
                         <h2 id="hdr_stereotool_settings" class="h5 fw-bold mb-1">
-                            {{ $gettext('Stereo Tool — Processamento Local & Fallback') }}
+                            {{ $gettext('Stereo Tool — Local Processing & Fallback') }}
                         </h2>
                         <p class="text-muted small mb-0">
-                            {{ $gettext('Biblioteca nativa em memória dentro do Liquidsoap. Atua como processador principal ou fallback automático do Clive.') }}
+                            {{ $gettext('Native in-memory library inside Liquidsoap. Acts as the primary processor or automatic fallback for Clive.') }}
                         </p>
                     </div>
 
@@ -38,7 +38,7 @@
                             role="switch"
                         >
                         <label class="form-check-label fw-semibold small" for="mcast_st_enabled">
-                            {{ $gettext('Ativar nesta Estação') }}
+                            {{ $gettext('Enable on this Station') }}
                         </label>
                     </div>
                 </div>
@@ -51,12 +51,12 @@
                         <strong class="d-block small" :class="downloadUrl ? 'text-success' : 'text-warning'">
                             {{
                                 downloadUrl
-                                    ? $gettext('✓ Stereo Tool pronto com Preset Padrão MCast')
-                                    : $gettext('Preset .sts ainda não aplicado nesta estação')
+                                    ? $gettext('✓ Stereo Tool ready with MCast Default Preset')
+                                    : $gettext('.sts preset not yet applied on this station')
                             }}
                         </strong>
                         <span class="text-muted small">
-                            {{ $gettext('Instalado e configurado automaticamente com o preset FM calibrado mcast-default.sts.') }}
+                            {{ $gettext('Automatically installed and configured with the calibrated FM preset mcast-default.sts.') }}
                         </span>
                     </div>
                     <button
@@ -68,8 +68,8 @@
                     >
                         {{
                             applyingDefault
-                                ? $gettext('Aplicando...')
-                                : (downloadUrl ? $gettext('↻ Restaurar Preset Padrão MCast') : $gettext('⚡ Instalar & Aplicar Preset MCast'))
+                                ? $gettext('Applying...')
+                                : (downloadUrl ? $gettext('↻ Restore MCast Default Preset') : $gettext('⚡ Install & Apply MCast Preset'))
                         }}
                     </button>
                 </div>
@@ -81,17 +81,17 @@
                 <div class="row g-3 align-items-end">
                     <div class="col-md-7">
                         <label class="form-label fw-semibold small" for="mcast_st_license">
-                            {{ $gettext('Chave de Licença Thimeo (opcional)') }}
+                            {{ $gettext('Thimeo License Key (optional)') }}
                         </label>
                         <input
                             id="mcast_st_license"
                             v-model="licenseKey"
                             type="text"
                             class="form-control font-monospace"
-                            :placeholder="$gettext('Cole sua chave de licença Thimeo...')"
+                            :placeholder="$gettext('Paste your Thimeo license key...')"
                         >
                         <div class="form-text">
-                            {{ $gettext('A licença da Thimeo é exigida apenas para uso comercial. Sem chave, apenas os recursos gratuitos permanecem ativos.') }}
+                            {{ $gettext('A Thimeo license is required only for commercial use. Without a key, only free features remain active.') }}
                         </div>
                     </div>
                     <div class="col-md-5 d-flex flex-wrap gap-2 justify-content-md-end">
@@ -101,7 +101,7 @@
                             :disabled="savingSettings"
                             @click="saveSettings"
                         >
-                            {{ savingSettings ? $gettext('Salvando...') : $gettext('Salvar Configurações') }}
+                            {{ savingSettings ? $gettext('Saving...') : $gettext('Save Settings') }}
                         </button>
                         <button
                             v-if="savedNeedsRestart"
@@ -110,7 +110,7 @@
                             :disabled="restarting"
                             @click="restartStation"
                         >
-                            {{ restarting ? $gettext('Reiniciando...') : $gettext('↻ Reiniciar Estação Agora') }}
+                            {{ restarting ? $gettext('Restarting...') : $gettext('↻ Restart Station Now') }}
                         </button>
                     </div>
                 </div>
@@ -120,12 +120,12 @@
         <section class="card" role="region" aria-labelledby="hdr_upload_stereotool_config">
             <div class="card-body p-4">
                 <h2 id="hdr_upload_stereotool_config" class="h6 fw-bold mb-3">
-                    {{ $gettext('Arquivo de Preset (.sts)') }}
+                    {{ $gettext('Preset File (.sts)') }}
                 </h2>
                 <div class="row g-4 align-items-center">
                     <div class="col-md-7">
                         <div class="small text-muted mb-2">
-                            {{ $gettext('Enviar preset .sts personalizado exportado do Stereo Tool:') }}
+                            {{ $gettext('Upload a custom .sts preset exported from Stereo Tool:') }}
                         </div>
                         <flow-upload
                             :target-url="apiUrl"
@@ -141,24 +141,24 @@
                             <div>
                                 <strong class="d-block small">stereo-tool.sts</strong>
                                 <span class="text-muted" style="font-size: 0.78rem;">
-                                    {{ $gettext('Preset ativo nesta estação') }}
+                                    {{ $gettext('Active preset on this station') }}
                                 </span>
                             </div>
                             <div class="d-flex gap-2">
                                 <a class="btn btn-sm btn-outline-light fw-semibold" :href="downloadUrl" target="_blank">
-                                    {{ $gettext('Baixar') }}
+                                    {{ $gettext('Download') }}
                                 </a>
                                 <button
                                     type="button"
                                     class="btn btn-sm btn-outline-danger fw-semibold"
                                     @click="deleteConfigurationFile"
                                 >
-                                    {{ $gettext('Remover') }}
+                                    {{ $gettext('Remove') }}
                                 </button>
                             </div>
                         </div>
                         <div v-else class="p-3 rounded-3 border bg-body-tertiary text-muted small">
-                            {{ $gettext('Nenhum arquivo .sts configurado nesta estação.') }}
+                            {{ $gettext('No .sts file configured on this station.') }}
                         </div>
                     </div>
                 </div>
@@ -219,11 +219,11 @@ const applyDefaultPreset = async () => {
         const { data } = await axios.post(quickInstallUrl.value);
         savedNeedsRestart.value = true;
         mayNeedRestart();
-        notifySuccess(data?.message || $gettext("Preset padrão MCast aplicado! Reinicie a estação para aplicar."));
+        notifySuccess(data?.message || $gettext("MCast default preset applied! Restart the station to apply."));
         await relist();
     } catch (e: unknown) {
         const err = e as { response?: { data?: { message?: string } } };
-        notifyError(err?.response?.data?.message || $gettext("Falha ao aplicar o preset padrão do Stereo Tool."));
+        notifyError(err?.response?.data?.message || $gettext("Failed to apply the default Stereo Tool preset."));
     } finally {
         applyingDefault.value = false;
     }
@@ -249,9 +249,9 @@ const saveSettings = async () => {
         fullBackendConfig.value = updatedBackendConfig;
         savedNeedsRestart.value = true;
         mayNeedRestart();
-        notifySuccess($gettext("Configurações do Stereo Tool salvas! Reinicie a estação para aplicar."));
+        notifySuccess($gettext("Stereo Tool settings saved! Restart the station to apply."));
     } catch {
-        notifyError($gettext("Falha ao salvar configurações do Stereo Tool."));
+        notifyError($gettext("Failed to save Stereo Tool settings."));
     } finally {
         savingSettings.value = false;
     }
@@ -262,9 +262,9 @@ const restartStation = async () => {
     try {
         await axios.post(`/api/station/${station.value.id}/restart`);
         savedNeedsRestart.value = false;
-        notifySuccess($gettext("Estação reiniciada com sucesso!"));
+        notifySuccess($gettext("Station restarted successfully!"));
     } catch {
-        notifyError($gettext("Falha ao reiniciar a estação."));
+        notifyError($gettext("Failed to restart the station."));
     } finally {
         restarting.value = false;
     }

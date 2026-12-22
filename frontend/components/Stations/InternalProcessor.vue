@@ -5,10 +5,10 @@
                 <div class="mb-3 pb-2 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2" style="border-color: var(--mc-border) !important;">
                     <div>
                         <h2 class="h5 fw-bold mb-1">
-                            {{ $gettext('Processamento Interno de Áudio') }} — {{ station.name }}
+                            {{ $gettext('Internal Audio Processing') }} — {{ station.name }}
                         </h2>
                         <p class="small text-body-secondary mb-0">
-                            {{ $gettext('Você pode manter um processador interno (Master_me ou Normalização) ativo junto com o Clive: o Clive continua recebendo o áudio limpo em /_processor_in, e o processamento interno atua como fallback de segurança caso o Clive fique offline.') }}
+                            {{ $gettext('You can keep an internal processor (Master_me or Normalization) active alongside Clive: Clive continues receiving clean audio on /_processor_in, and internal processing acts as a safety fallback if Clive goes offline.') }}
                         </p>
                     </div>
                 </div>
@@ -21,7 +21,7 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label fw-semibold d-block mb-2">
-                                {{ $gettext('Método de Processamento') }}
+                                {{ $gettext('Processing Method') }}
                             </label>
                             <div class="d-flex flex-column gap-2">
                                 <label
@@ -64,11 +64,11 @@
                                         role="switch"
                                     >
                                     <label class="form-check-label fw-semibold small" for="mcast_int_live">
-                                        {{ $gettext('Aplicar pós-processamento nas transmissões ao vivo') }}
+                                        {{ $gettext('Apply post-processing to live broadcasts') }}
                                     </label>
                                 </div>
                                 <div class="small text-body-secondary mt-1" style="font-size: 0.78rem;">
-                                    {{ $gettext('Processa também locutores/DJs ao vivo, além do AutoDJ.') }}
+                                    {{ $gettext('Also processes live DJs/broadcasters in addition to AutoDJ.') }}
                                 </div>
                             </div>
 
@@ -79,13 +79,13 @@
                             >
                                 <div>
                                     <label class="form-label fw-semibold small" for="mcast_mm_preset">
-                                        {{ $gettext('Predefinição do Master_me') }}
+                                        {{ $gettext('Master_me Preset') }}
                                     </label>
                                     <select id="mcast_mm_preset" v-model="form.master_me_preset" class="form-select">
-                                        <option :value="MasterMePresets.MusicGeneral">{{ $gettext('Música Geral') }}</option>
-                                        <option :value="MasterMePresets.SpeechGeneral">{{ $gettext('Discurso Geral') }}</option>
+                                        <option :value="MasterMePresets.MusicGeneral">{{ $gettext('Music General') }}</option>
+                                        <option :value="MasterMePresets.SpeechGeneral">{{ $gettext('Speech General') }}</option>
                                         <option :value="MasterMePresets.EbuR128">{{ $gettext('EBU R128') }}</option>
-                                        <option :value="MasterMePresets.ApplePodcasts">{{ $gettext('Podcasts Apple') }}</option>
+                                        <option :value="MasterMePresets.ApplePodcasts">{{ $gettext('Apple Podcasts') }}</option>
                                         <option :value="MasterMePresets.YouTube">{{ $gettext('YouTube') }}</option>
                                     </select>
                                 </div>
@@ -103,7 +103,7 @@
                                         class="form-control"
                                     >
                                     <div class="form-text">
-                                        {{ $gettext('Valores entre -14 e -18 LUFS são ideais para webrádios.') }}
+                                        {{ $gettext('Values between -14 and -18 LUFS are ideal for web radio.') }}
                                     </div>
                                 </div>
                             </div>
@@ -112,16 +112,16 @@
 
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top" style="border-color: var(--mc-border) !important;">
                         <span class="small text-body-secondary">
-                            {{ $gettext('Alterações no processamento interno exigem reiniciar a estação para aplicar no Liquidsoap.') }}
+                            {{ $gettext('Changes to internal processing require restarting the station to apply in Liquidsoap.') }}
                         </span>
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary fw-semibold" :disabled="saving">
                                 {{
                                     saving
-                                        ? $gettext('Salvando...')
+                                        ? $gettext('Saving...')
                                         : (form.audio_processing_method === AudioProcessingMethods.MasterMe
-                                            ? $gettext('Ativar e Salvar Master_me')
-                                            : $gettext('Salvar Configurações'))
+                                            ? $gettext('Enable & Save Master_me')
+                                            : $gettext('Save Settings'))
                                 }}
                             </button>
                             <button
@@ -131,7 +131,7 @@
                                 :disabled="restarting"
                                 @click="restartStation"
                             >
-                                {{ restarting ? $gettext('Reiniciando...') : $gettext('↻ Reiniciar Estação Agora') }}
+                                {{ restarting ? $gettext('Restarting...') : $gettext('↻ Restart Station Now') }}
                             </button>
                         </div>
                     </div>
@@ -177,18 +177,18 @@ const form = ref({
 const methodOptions = [
     {
         value: AudioProcessingMethods.MasterMe,
-        label: $gettext("Ativar Master_me (Masterização Automática)"),
-        desc: $gettext("Plugin open-source de masterização automática com controle de LUFS (substitui o Stereo Tool e atua como fallback se o Clive ficar offline)."),
+        label: $gettext("Enable Master_me (Automatic Mastering)"),
+        desc: $gettext("Open-source automatic mastering plugin with LUFS control (replaces Stereo Tool and acts as fallback if Clive goes offline)."),
     },
     {
         value: AudioProcessingMethods.Liquidsoap,
-        label: $gettext("Normalização e Compressão Básica"),
-        desc: $gettext("Compressão leve integrada ao Liquidsoap com baixo uso de CPU."),
+        label: $gettext("Basic Normalization & Compression"),
+        desc: $gettext("Lightweight compression built into Liquidsoap with low CPU usage."),
     },
     {
         value: AudioProcessingMethods.None,
-        label: $gettext("Sem Pós-processamento"),
-        desc: $gettext("Áudio bruto sem processamento interno."),
+        label: $gettext("No Post-processing"),
+        desc: $gettext("Raw audio without internal processing."),
     },
 ];
 
@@ -204,7 +204,7 @@ const load = async () => {
         form.value.master_me_loudness_target = bc.master_me_loudness_target ?? -16;
         form.value.stereo_tool_license_key = bc.stereo_tool_license_key ?? "";
     } catch {
-        notifyError($gettext("Falha ao carregar configurações de processamento."));
+        notifyError($gettext("Failed to load processing settings."));
     } finally {
         loading.value = false;
     }
@@ -222,9 +222,9 @@ const save = async () => {
         });
         fullBackendConfig.value = updatedBackendConfig;
         savedNeedsRestart.value = true;
-        notifySuccess($gettext("Processamento interno salvo! Reinicie a estação para aplicar."));
+        notifySuccess($gettext("Internal processing saved! Restart the station to apply."));
     } catch {
-        notifyError($gettext("Falha ao salvar processamento interno."));
+        notifyError($gettext("Failed to save internal processing."));
     } finally {
         saving.value = false;
     }
@@ -235,9 +235,9 @@ const restartStation = async () => {
     try {
         await axios.post(`/api/station/${station.value.id}/restart`);
         savedNeedsRestart.value = false;
-        notifySuccess($gettext("Estação reiniciada com sucesso!"));
+        notifySuccess($gettext("Station restarted successfully!"));
     } catch {
-        notifyError($gettext("Falha ao reiniciar a estação."));
+        notifyError($gettext("Failed to restart the station."));
     } finally {
         restarting.value = false;
     }

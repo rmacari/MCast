@@ -89,7 +89,7 @@ export function useStationsMenu() {
                 },
                 {
                     key: "internal_processor",
-                    label: $gettext("Processamento Interno"),
+                    label: $gettext("Internal Processing"),
                     url: {
                         name: "stations:internal_processor",
                     },

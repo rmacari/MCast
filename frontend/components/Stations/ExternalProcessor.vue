@@ -57,21 +57,21 @@
                             {{ $gettext('Clive Broadcast Audio') }}
                         </span>
                         <h3 class="h6 fw-bold mb-0">
-                            {{ $gettext('O que é o Clive Audio Processor?') }}
+                            {{ $gettext('What is Clive Audio Processor?') }}
                         </h3>
                     </div>
                     <p class="small text-body-secondary mb-2" style="line-height: 1.6;">
                         {{
                             $gettext(
-                                'O Clive Audio Processor é um serviço online de processamento de áudio em tempo real desenvolvido especialmente para webrádios. Com tecnologia própria de dinâmica e acabamento broadcast, o Clive enriquece o sinal da sua emissora ao vivo e entrega aos ouvintes um som mais encorpado, equilibrado e com qualidade profissional de estúdio — sem precisar de equipamentos físicos.'
+                                'Clive Audio Processor is an online real-time audio processing service designed specifically for web radio stations. With proprietary dynamics and broadcast finishing technology, Clive enriches your live station signal and delivers a fuller, balanced, studio-quality sound to listeners — without physical hardware.'
                             )
                         }}
                     </p>
                     <p class="small text-body-secondary mb-0" style="line-height: 1.6;">
-                        <strong>{{ $gettext('Como contratar:') }}</strong>
+                        <strong>{{ $gettext('How to subscribe:') }}</strong>
                         {{
                             $gettext(
-                                'este é um serviço sob assinatura da Clive. Para ativar na sua rádio, entre em contato com a Clive para realizar a assinatura e receber sua URL exclusiva de retorno.'
+                                'this is a subscription service by Clive. To activate it on your station, contact Clive to subscribe and receive your dedicated return stream URL.'
                             )
                         }}
                     </p>
@@ -83,7 +83,7 @@
                         rel="noopener noreferrer"
                         class="btn btn-primary fw-semibold"
                     >
-                        {{ $gettext('Solicitar Assinatura Clive ↗') }}
+                        {{ $gettext('Request Clive Subscription ↗') }}
                     </a>
                 </div>
             </div>
@@ -213,14 +213,14 @@
 
                         <div>
                             <label class="form-label fw-semibold" for="mcast_feed_mode">
-                                {{ $gettext('Sinal Enviado ao Processador') }}
+                                {{ $gettext('Signal Sent to Processor') }}
                             </label>
                             <select id="mcast_feed_mode" v-model="form.feed_mode" class="form-select">
-                                <option value="raw">{{ $gettext('Áudio Limpo / Raw (Recomendado)') }}</option>
-                                <option value="processed">{{ $gettext('Áudio Processado (com Processamento Interno)') }}</option>
+                                <option value="raw">{{ $gettext('Clean / Raw Audio (Recommended)') }}</option>
+                                <option value="processed">{{ $gettext('Processed Audio (with Internal Processing)') }}</option>
                             </select>
                             <div class="form-text">
-                                {{ $gettext('Escolha Raw para enviar áudio puro ao Clive (enquanto o processamento interno fica como fallback), ou Processado se quiser enviar já pré-processado.') }}
+                                {{ $gettext('Choose Raw to send unprocessed audio to Clive (while internal processing acts as fallback), or Processed to send pre-processed audio.') }}
                             </div>
                         </div>
                     </div>
@@ -255,7 +255,7 @@
                             v-if="statusDetail || restartError"
                             class="alert alert-danger mb-0 small"
                         >
-                            <strong>{{ $gettext('Diagnóstico:') }}</strong>
+                            <strong>{{ $gettext('Diagnostics:') }}</strong>
                             {{ restartError || statusDetail }}
                         </div>
 
@@ -272,7 +272,7 @@
                                 :disabled="restarting"
                                 @click="restartStation"
                             >
-                                {{ restarting ? $gettext('Reiniciando...') : $gettext('↻ Reiniciar Estação Agora') }}
+                                {{ restarting ? $gettext('Restarting...') : $gettext('↻ Restart Station Now') }}
                             </button>
                         </div>
 
@@ -352,17 +352,17 @@ const apiUrl = computed(() => `/api/station/${station.value.id}/external-process
 const statusLabel = computed(() => {
     switch (liveStatus.value) {
         case "active_processed":
-            return $gettext("NO AR via Processador Externo");
+            return $gettext("ON AIR via External Processor");
         case "fallback_direct":
-            return $gettext("Fallback Direto Automático (Processador Offline)");
+            return $gettext("Automatic Direct Fallback (Processor Offline)");
         case "disabled":
-            return $gettext("Desativado (Áudio Direto)");
+            return $gettext("Disabled (Direct Audio)");
         case "waiting_return_url":
-            return $gettext("Feed /_processor_in NO AR · Aguardando URL de Retorno");
+            return $gettext("/_processor_in Feed ON AIR · Waiting for Return URL");
         case "needs_restart":
-            return $gettext("Aguardando Reinício da Estação");
+            return $gettext("Waiting for Station Restart");
         default:
-            return $gettext("Não Configurado");
+            return $gettext("Not Configured");
     }
 });
 
@@ -399,7 +399,7 @@ const load = async () => {
         const { data } = await axios.get<ExternalProcessorResponse>(apiUrl.value);
         applyResponse(data);
     } catch {
-        notifyError($gettext("Falha ao carregar configurações do processador externo."));
+        notifyError($gettext("Failed to load external processor settings."));
     } finally {
         loading.value = false;
     }
@@ -413,11 +413,11 @@ const save = async () => {
         applyResponse(data);
         notifySuccess(
             data.live_applied
-                ? $gettext("Aplicado ao vivo sem queda de ouvintes!")
-                : $gettext("Configurações salvas."),
+                ? $gettext("Applied live with zero listener drops!")
+                : $gettext("Settings saved."),
         );
     } catch {
-        notifyError($gettext("Falha ao salvar configurações do processador externo."));
+        notifyError($gettext("Failed to save external processor settings."));
     } finally {
         saving.value = false;
     }
@@ -428,7 +428,7 @@ const restartStation = async () => {
     restartError.value = null;
     try {
         await axios.post(`/api/station/${station.value.id}/restart`);
-        notifySuccess($gettext("Estação reiniciada! Aguardando Liquidsoap responder..."));
+        notifySuccess($gettext("Station restarted! Waiting for Liquidsoap to respond..."));
 
         for (let attempt = 0; attempt < 6; attempt++) {
             await new Promise((resolve) => setTimeout(resolve, 2500));
@@ -437,14 +437,14 @@ const restartStation = async () => {
             if (!data.needs_restart && data.live_status !== "needs_restart") {
                 restartError.value = null;
                 statusDetail.value = null;
-                notifySuccess($gettext("Processador sincronizado com sucesso!"));
+                notifySuccess($gettext("Processor synchronized successfully!"));
                 return;
             }
         }
     } catch (err: any) {
         const msg = err?.response?.data?.formatted_message
             || err?.response?.data?.message
-            || $gettext("Falha ao reiniciar a estação.");
+            || $gettext("Failed to restart the station.");
         restartError.value = msg;
         notifyError(msg);
     } finally {
