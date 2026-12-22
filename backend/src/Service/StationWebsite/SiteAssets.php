@@ -1029,6 +1029,8 @@ CSS;
     });
   }
   const cfg = window.MCAST_SITE_CONFIG || {};
+  const __mLang = ((document.documentElement.lang || '').toLowerCase().startsWith('pt') ? 'pt' : ((document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'es' : 'en'));
+  const __tr = (en, pt, es) => (__mLang === 'pt' ? pt : (__mLang === 'es' ? es : en));
   ['nowPlayingUrl', 'chatApiUrl', 'contactApiUrl', 'requestsApiUrl', 'requestSubmitBase', 'feedbackApiBase', 'publicPlayerUrl', 'scheduleUrl'].forEach((k) => {
     if (!cfg[k]) return;
     try {
@@ -1298,14 +1300,14 @@ CSS;
       const m = String(raw || '').trim();
       const l = m.toLowerCase();
       if (ok) {
-        if (!m || l.includes('submitted') || l.includes('success') || l.includes('request')) return '✅ Pedido enviado para a fila com sucesso!';
+        if (!m || l.includes('submitted') || l.includes('success') || l.includes('request')) return __tr('✅ Request added to the queue!', '✅ Pedido enviado para a fila com sucesso!', '✅ ¡Pedido enviado a la cola con éxito!');
         return m;
       }
-      if (l.includes('wait') || l.includes('recently submitted') || l.includes('too soon')) return '⏳ Aguarde alguns minutos antes de fazer outro pedido.';
-      if (l.includes('already') || l.includes('duplicate') || l.includes('recently played')) return '🎵 Esta música já foi pedida ou tocou recentemente. Tente outra!';
-      if (l.includes('disabled') || l.includes('not enabled')) return 'Os pedidos de música estão desativados no momento.';
-      if (l.includes('not found')) return 'Música não encontrada na programação.';
-      return m || 'Não foi possível pedir esta música agora.';
+      if (l.includes('wait') || l.includes('recently submitted') || l.includes('too soon')) return __tr('⏳ Please wait a few minutes before making another request.', '⏳ Aguarde alguns minutos antes de fazer outro pedido.', '⏳ Espera unos minutos antes de hacer otro pedido.');
+      if (l.includes('already') || l.includes('duplicate') || l.includes('recently played')) return __tr('🎵 This song was already requested or played recently. Try another!', '🎵 Esta música já foi pedida ou tocou recentemente. Tente outra!', '🎵 Esta canción ya fue pedida o sonó recientemente. ¡Prueba otra!');
+      if (l.includes('disabled') || l.includes('not enabled')) return __tr('Song requests are currently disabled.', 'Os pedidos de música estão desativados no momento.', 'Las solicitudes de canciones están desactivadas en este momento.');
+      if (l.includes('not found')) return __tr('Song not found in the schedule.', 'Música não encontrada na programação.', 'Canción no encontrada en la programación.');
+      return m || __tr('Could not request this song right now.', 'Não foi possível pedir esta música agora.', 'No se pudo pedir esta canción ahora.');
     };
     let lastRows = [];
     let lastSurpriseId = null;
@@ -1374,7 +1376,7 @@ CSS;
         const rName = isLogged ? loggedNick : (nameEl ? nameEl.value.trim() : '');
         const hasDed = !!(hasDedEl && hasDedEl.checked);
         const dedName = dedEl ? dedEl.value.trim() : '';
-        if (!isLogged && announce && rName.length < 2) { alert('Informe seu nome (mínimo 2 letras).'); return; }
+        if (!isLogged && announce && rName.length < 2) { alert(__tr('Enter your name (at least 2 letters).', 'Informe seu nome (mínimo 2 letras).', 'Introduce tu nombre (mínimo 2 letras).')); return; }
         if (announce && hasDed && dedName.length < 2) { alert('Informe para quem deseja dedicar.'); return; }
         if (!isLogged && announce && rName) localStorage.setItem('mcast_chat_nick', rName);
         submitReqUrl(reqUrl, sendBtn, {
@@ -1400,7 +1402,7 @@ CSS;
         }
         lastRows = rows;
         if (!rows.length) {
-          reqList.innerHTML = '<p style="color:var(--muted);font-size:0.88rem;grid-column:1/-1;">Nenhuma música encontrada.</p>';
+          reqList.innerHTML = '<p style="color:var(--muted);font-size:0.88rem;grid-column:1/-1;">' + __tr('No songs found.', 'Nenhuma música encontrada.', 'No se encontraron canciones.') + '</p>';
           return;
         }
         reqList.innerHTML = rows.slice(0, 12).map((r) => {
@@ -1409,10 +1411,10 @@ CSS;
           let art = song.art || '';
           try { const u = new URL(art, window.location.origin); if (u.host === window.location.host) art = u.pathname + u.search; } catch {}
           const artHtml = art ? `<img class="req-art" src="${escR(art)}" alt="">` : '<div class="req-art" style="display:grid;place-items:center;">🎵</div>';
-          return `<div class="req-item"><div style="display:flex;align-items:center;gap:0.7rem;min-width:0;flex:1;">${artHtml}<div style="min-width:0;"><div style="font-weight:700;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escR(song.title || song.text || 'Música')}</div><div style="font-size:0.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escR(song.artist || '')}</div></div></div><button type="button" class="btn-primary" style="padding:0.42rem 0.95rem;font-size:0.82rem;flex-shrink:0;" data-req-url="${escR(reqUrl)}" data-req-title="${escR(song.title || song.text || 'Música')}">Pedir</button></div>`;
+          return `<div class="req-item"><div style="display:flex;align-items:center;gap:0.7rem;min-width:0;flex:1;">${artHtml}<div style="min-width:0;"><div style="font-weight:700;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escR(song.title || song.text || __tr('Song', 'Música', 'Canción'))}</div><div style="font-size:0.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escR(song.artist || '')}</div></div></div><button type="button" class="btn-primary" style="padding:0.42rem 0.95rem;font-size:0.82rem;flex-shrink:0;" data-req-url="${escR(reqUrl)}" data-req-title="${escR(song.title || song.text || __tr('Song', 'Música', 'Canción'))}">Pedir</button></div>`;
         }).join('');
         reqList.querySelectorAll('[data-req-url]').forEach((btn) => {
-          btn.addEventListener('click', () => openReqConfirm(btn.getAttribute('data-req-url'), btn.getAttribute('data-req-title') || 'Música'));
+          btn.addEventListener('click', () => openReqConfirm(btn.getAttribute('data-req-url'), btn.getAttribute('data-req-title') || __tr('Song', 'Música', 'Canción')));
         });
       } catch {
         reqList.innerHTML = '<p style="color:var(--muted);font-size:0.88rem;grid-column:1/-1;">Não foi possível carregar a lista de pedidos.</p>';
@@ -1443,11 +1445,11 @@ CSS;
       const artHtml = art ? `<img class="req-art" style="width:52px;height:52px;" src="${escR(art)}" alt="">` : '<div class="req-art" style="width:52px;height:52px;display:grid;place-items:center;">🎵</div>';
       reqSurpriseBox.style.display = 'block';
       reqSurpriseBox.innerHTML = `<div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:0.45rem;">🎲 Música sorteada</div>`
-        + `<div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">${artHtml}<div style="min-width:0;flex:1;"><div style="font-weight:800;font-size:0.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escR(song.title || song.text || 'Música')}</div><div style="font-size:0.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escR(song.artist || '')}</div></div></div>`
+        + `<div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">${artHtml}<div style="min-width:0;flex:1;"><div style="font-weight:800;font-size:0.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escR(song.title || song.text || __tr('Song', 'Música', 'Canción'))}</div><div style="font-size:0.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escR(song.artist || '')}</div></div></div>`
         + `<div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><button id="mcast-surprise-accept" type="button" class="btn-primary" style="padding:0.48rem 0.95rem;font-size:0.84rem;">✅ Aceitar e Pedir</button><button id="mcast-surprise-again" type="button" class="btn-ghost" style="padding:0.48rem 0.9rem;font-size:0.84rem;">🎲 Sortear outra</button></div>`;
       const acceptBtn = document.getElementById('mcast-surprise-accept');
       const againBtn = document.getElementById('mcast-surprise-again');
-      if (acceptBtn) acceptBtn.addEventListener('click', () => openReqConfirm(reqUrl, song.title || song.text || 'Música'));
+      if (acceptBtn) acceptBtn.addEventListener('click', () => openReqConfirm(reqUrl, song.title || song.text || __tr('Song', 'Música', 'Canción')));
       if (againBtn) againBtn.addEventListener('click', () => { void pickSurprise(); });
     };
     if (reqSurprise) reqSurprise.addEventListener('click', () => { void pickSurprise(); });
@@ -1810,17 +1812,17 @@ CSS;
           if (authStatus) { authStatus.className = 'contact-status is-ok'; authStatus.textContent = d.message || 'Se o e-mail estiver cadastrado, enviaremos o link.'; }
         } else if (authStatus) {
           authStatus.className = 'contact-status is-err';
-          authStatus.textContent = d.error || 'Não foi possível enviar o link.';
+          authStatus.textContent = d.error || __tr('Could not send the link.', 'Não foi possível enviar o link.', 'No se pudo enviar el enlace.');
         }
       } catch {
-        if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = 'Erro de conexão.'; }
+        if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = __tr('Connection error.', 'Erro de conexão.', 'Error de conexión.'); }
       } finally { authForgotSubmit.disabled = false; }
     });
     if (authResetSubmit) authResetSubmit.addEventListener('click', async () => {
       const p1 = authResetPass ? authResetPass.value : '';
       const p2 = authResetConfirm ? authResetConfirm.value : '';
       if (p1.length < 6) { if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; } return; }
-      if (p1 !== p2) { if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = 'As senhas não conferem.'; } return; }
+      if (p1 !== p2) { if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = __tr('Passwords do not match.', 'As senhas não conferem.', 'Las contraseñas no coinciden.'); } return; }
       authResetSubmit.disabled = true;
       try {
         const r = await fetch(`${cfg.chatApiUrl}/auth/reset`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: pendingResetToken, password: p1 }) });
@@ -1832,10 +1834,10 @@ CSS;
           if (authStatus) { authStatus.className = 'contact-status is-ok'; authStatus.textContent = d.message || 'Senha alterada. Entre com a nova senha.'; }
         } else if (authStatus) {
           authStatus.className = 'contact-status is-err';
-          authStatus.textContent = d.error || 'Link expirado ou inválido.';
+          authStatus.textContent = d.error || __tr('Expired or invalid link.', 'Link expirado ou inválido.', 'Enlace caducado o no válido.');
         }
       } catch {
-        if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = 'Erro de conexão.'; }
+        if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = __tr('Connection error.', 'Erro de conexão.', 'Error de conexión.'); }
       } finally { authResetSubmit.disabled = false; }
     });
     if (pendingResetToken) openResetPanel();
@@ -1850,7 +1852,7 @@ CSS;
         span.className = 'mcast-verify-msg';
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = 'Reenviar confirmação';
+        btn.textContent = __tr('Resend confirmation', 'Reenviar confirmação', 'Reenviar confirmación');
         btn.style.cssText = 'padding:3px 8px;border-radius:6px;border:0;background:#f59e0b;color:#111827;font-weight:700;font-size:.76rem;cursor:pointer;';
         btn.addEventListener('click', async () => {
           if (!chatToken) return;
@@ -1864,13 +1866,13 @@ CSS;
             });
             const dd = await rr.json().catch(() => ({}));
             span.textContent = rr.ok
-              ? (dd.message || 'Novo e-mail de confirmação enviado.')
-              : (dd.error || 'Não foi possível reenviar o e-mail de confirmação.');
+              ? (dd.message || __tr('New confirmation email sent.', 'Novo e-mail de confirmação enviado.', 'Nuevo correo de confirmación enviado.'))
+              : (dd.error || __tr('Could not resend the confirmation email.', 'Não foi possível reenviar o e-mail de confirmação.', 'No se pudo reenviar el correo de confirmación.'));
           } catch {
-            span.textContent = 'Erro de conexão ao reenviar confirmação.';
+            span.textContent = __tr('Connection error while resending confirmation.', 'Erro de conexão ao reenviar confirmação.', 'Error de conexión al reenviar la confirmación.');
           } finally {
             btn.disabled = false;
-            btn.textContent = 'Reenviar confirmação';
+            btn.textContent = __tr('Resend confirmation', 'Reenviar confirmação', 'Reenviar confirmación');
           }
         });
         bar.appendChild(span);
@@ -1878,7 +1880,7 @@ CSS;
         chatForm.parentElement.insertBefore(bar, chatForm);
       }
       const msgEl = bar.querySelector('.mcast-verify-msg');
-      if (msgEl) msgEl.textContent = msg || 'Confirme o link enviado ao seu e-mail para liberar o envio de mensagens e reações.';
+      if (msgEl) msgEl.textContent = msg || __tr('Confirm the link sent to your email to enable sending messages and reactions.', 'Confirme o link enviado ao seu e-mail para liberar o envio de mensagens e reações.', 'Confirma el enlace enviado a tu correo para habilitar el envío de mensajes y reacciones.');
       bar.style.display = 'flex';
     };
     const hideEmailVerifyBanner = () => {
@@ -1904,16 +1906,16 @@ CSS;
             authForm.reset();
             if (authBackdrop) authBackdrop.classList.remove('is-open');
             if (d.email_verification_required || (chatUser && chatUser.email_verified === false)) {
-              showEmailVerifyBanner('Confirme o link enviado ao seu e-mail para liberar o envio de mensagens e reações.');
+              showEmailVerifyBanner(__tr('Confirm the link sent to your email to enable sending messages and reactions.', 'Confirme o link enviado ao seu e-mail para liberar o envio de mensagens e reações.', 'Confirma el enlace enviado a tu correo para habilitar el envío de mensajes y reacciones.'));
             } else {
               hideEmailVerifyBanner();
             }
           } else if (authStatus) {
             authStatus.className = 'contact-status is-err';
-            authStatus.textContent = d.error || d.message || 'Não foi possível autenticar.';
+            authStatus.textContent = d.error || d.message || __tr('Could not authenticate.', 'Não foi possível autenticar.', 'No se pudo autenticar.');
           }
         } catch {
-          if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = 'Erro de conexão.'; }
+          if (authStatus) { authStatus.className = 'contact-status is-err'; authStatus.textContent = __tr('Connection error.', 'Erro de conexão.', 'Error de conexión.'); }
         }
       });
     }
@@ -1963,7 +1965,7 @@ CSS;
         const opts = ['', ...allowedEmojis];
         profEmojisBox.innerHTML = opts.map((em) => {
           const active = selectedEmoji === em ? 'active' : '';
-          return `<button type="button" class="eq-preset-btn ${active}" data-p-emoji="${em}">${em || 'Nenhum'}</button>`;
+          return `<button type="button" class="eq-preset-btn ${active}" data-p-emoji="${em}">${em || __tr('None', 'Nenhum', 'Ninguno')}</button>`;
         }).join('');
         profEmojisBox.querySelectorAll('[data-p-emoji]').forEach((b) => {
           b.addEventListener('click', () => { selectedEmoji = b.getAttribute('data-p-emoji') || ''; renderProfilePickers(); });
@@ -2007,10 +2009,10 @@ CSS;
               }
               if (profStatus) { profStatus.className = 'contact-status is-ok'; profStatus.textContent = 'Foto atualizada!'; }
             } else {
-              if (profStatus) { profStatus.className = 'contact-status is-err'; profStatus.textContent = d.error || 'Não foi possível atualizar a foto.'; }
+              if (profStatus) { profStatus.className = 'contact-status is-err'; profStatus.textContent = d.error || __tr('Could not update photo.', 'Não foi possível atualizar a foto.', 'No se pudo actualizar la foto.'); }
             }
           } catch {
-            if (profStatus) { profStatus.className = 'contact-status is-err'; profStatus.textContent = 'Erro de conexão ao enviar a foto.'; }
+            if (profStatus) { profStatus.className = 'contact-status is-err'; profStatus.textContent = __tr('Connection error while uploading photo.', 'Erro de conexão ao enviar a foto.', 'Error de conexión al subir la foto.'); }
           } finally {
             profAvatarFile.value = '';
           }
@@ -2063,7 +2065,7 @@ CSS;
                 if (profStatus) { profStatus.className = 'contact-status is-ok'; profStatus.textContent = 'E-mail atualizado com sucesso!'; }
               } else if (profStatus) {
                 profStatus.className = 'contact-status is-err';
-                profStatus.textContent = d.error || 'Não foi possível alterar o e-mail.';
+                profStatus.textContent = d.error || __tr('Could not change email.', 'Não foi possível alterar o e-mail.', 'No se pudo cambiar el correo electrónico.');
               }
             } catch {}
           });
@@ -2078,7 +2080,7 @@ CSS;
             return;
           }
           if (nw !== cfm) {
-            if (profStatus) { profStatus.className = 'contact-status is-err'; profStatus.textContent = 'A confirmação da nova senha não confere.'; }
+            if (profStatus) { profStatus.className = 'contact-status is-err'; profStatus.textContent = __tr('New password confirmation does not match.', 'A confirmação da nova senha não confere.', 'La confirmación de la nueva contraseña no coincide.'); }
             return;
           }
           try {
@@ -2095,7 +2097,7 @@ CSS;
               if (profStatus) { profStatus.className = 'contact-status is-ok'; profStatus.textContent = 'Senha atualizada com sucesso!'; }
             } else if (profStatus) {
               profStatus.className = 'contact-status is-err';
-              profStatus.textContent = d.error || 'Não foi possível alterar a senha.';
+              profStatus.textContent = d.error || __tr('Could not change password.', 'Não foi possível alterar a senha.', 'No se pudo cambiar la contraseña.');
             }
           } catch {}
         });
@@ -2147,9 +2149,9 @@ CSS;
           const info = reacts[em] || { count: 0, reacted: false };
           const cnt = info.count > 0 ? `<span>${info.count}</span>` : '';
           return `<button type="button" class="chat-react-btn${info.reacted ? ' is-reacted' : ''}" data-react-id="${esc(m.id)}" data-react-emoji="${em}">${em}${cnt}</button>`;
-        }).join('') + `<button type="button" class="chat-react-btn" data-reply-id="${esc(m.id)}" data-reply-author="${esc(name)}" data-reply-text="${esc(String(m.message || m.text || '').slice(0, 100))}">↩ Responder</button></div>`;
+        }).join('') + `<button type="button" class="chat-react-btn" data-reply-id="${esc(m.id)}" data-reply-author="${esc(name)}" data-reply-text="${esc(String(m.message || m.text || '').slice(0, 100))}">↩ ${__tr('Reply', 'Responder', 'Responder')}</button></div>`;
         return `<div class="chat-msg${isAi ? ' is-ai' : ''}"><div class="chat-avatar" style="background:${esc(avatarBg)}${brandLogoSrc ? ';border-radius:10px' : ''}">${avatar}</div><div style="min-width:0;flex:1"><div class="chat-msg-head"><strong${nameStyle}>${emojiPrefix}${esc(name)}</strong>${aiBadge}${userBadge}<span style="color:var(--muted);font-size:0.76rem">${esc(time)}</span></div>${replyQuoteHtml}<div class="chat-msg-text">${esc(m.message || m.text || '')}</div>${reactHtml}</div></div>`;
-      }).join('') || '<p style="color:var(--muted);text-align:center;margin:2rem 0">Nenhuma mensagem ainda. Seja o primeiro a participar!</p>';
+      }).join('') || '<p style="color:var(--muted);text-align:center;margin:2rem 0">' + __tr('No messages yet. Be the first to join!', 'Nenhuma mensagem ainda. Seja o primeiro a participar!', '¡Aún no hay mensajes. Sé el primero en participar!') + '</p>';
       chatBox.querySelectorAll('[data-reply-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
           replyTarget = {
@@ -2220,7 +2222,7 @@ CSS;
             if (r.status === 403 && d.code === 'email_not_verified') {
               showEmailVerifyBanner(d.error || 'Confirme seu e-mail antes de enviar mensagens no chat.');
             } else {
-              alert(d.error || d.message || 'Não foi possível enviar a mensagem.');
+              alert(d.error || d.message || __tr('Could not send the message.', 'Não foi possível enviar a mensagem.', 'No se pudo enviar el mensaje.'));
             }
           }
           loadChat();
@@ -2258,10 +2260,10 @@ CSS;
           if (window.turnstile) try { window.turnstile.reset(); } catch {}
           if (contactStatus) { contactStatus.className = 'contact-status is-ok'; contactStatus.textContent = data.message || 'Mensagem enviada com sucesso!'; }
         } else {
-          if (contactStatus) { contactStatus.className = 'contact-status is-err'; contactStatus.textContent = data.error || 'Não foi possível enviar sua mensagem.'; }
+          if (contactStatus) { contactStatus.className = 'contact-status is-err'; contactStatus.textContent = data.error || __tr('Could not send your message.', 'Não foi possível enviar sua mensagem.', 'No se pudo enviar tu mensaje.'); }
         }
       } catch {
-        if (contactStatus) { contactStatus.className = 'contact-status is-err'; contactStatus.textContent = 'Erro de conexão ao enviar mensagem.'; }
+        if (contactStatus) { contactStatus.className = 'contact-status is-err'; contactStatus.textContent = __tr('Connection error while sending message.', 'Erro de conexão ao enviar mensagem.', 'Error de conexión al enviar el mensaje.'); }
       } finally {
         if (btn) btn.disabled = false;
       }
