@@ -4,7 +4,7 @@
             <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div>
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                        <h2 class="h5 mb-0">💬 {{ $gettext('Chat ao Vivo — Moderação & DJ') }}</h2>
+                        <h2 class="h5 mb-0">💬 {{ $gettext('Live Chat — Moderation & DJ') }}</h2>
                         <span class="badge rounded-pill" :class="state.enabled ? 'text-bg-success' : 'text-bg-secondary'">
                             {{ state.enabled ? $gettext('Ativo') : $gettext('Desativado') }}
                         </span>
@@ -19,7 +19,7 @@
                         </span>
                     </div>
                     <p class="small text-body-secondary mb-0">
-                        ● {{ state.online_count }} {{ $gettext('ouvindo') }} · {{ $gettext('Slow-mode:') }} {{ state.slowmode_seconds }}s · {{ state.messages.length }} {{ $gettext('mensagens no histórico (últimas 24h / máx. 200)') }}
+                        ● {{ state.online_count }} {{ $gettext('ouvindo') }} · {{ $gettext('Slow-mode:') }} {{ state.slowmode_seconds }}s · {{ state.messages.length }} {{ $gettext('messages in history (last 24h / max 200)') }}
                     </p>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
@@ -41,7 +41,7 @@
         <div v-if="error" class="alert alert-danger mb-0" role="alert">{{ error }}</div>
 
         <div v-if="!state.enabled && !loading" class="alert alert-warning mb-0">
-            {{ $gettext('O Chat ao Vivo está desativado nesta estação. Ative-o em Editar Estação → aba Chat ao Vivo.') }}
+            {{ $gettext('Live Chat is disabled on this station. Enable it in Edit Station → Live Chat tab.') }}
         </div>
 
         <div class="row g-3">
@@ -66,7 +66,7 @@
                                 type="text"
                                 class="form-control form-control-sm"
                                 maxlength="220"
-                                :placeholder="$gettext('Ex.: Hoje às 22h tem Love Songs — peça sua música!')"
+                                :placeholder="$gettext('E.g.: Tonight at 10 PM is Love Songs — request your track!')"
                             >
                             <button type="submit" class="btn btn-sm btn-primary text-nowrap" :disabled="busy">
                                 {{ $gettext('Fixar') }}
@@ -96,7 +96,7 @@
                                 <div class="min-w-0 flex-grow-1">
                                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                                         <span class="fw-semibold small">{{ msg.author }}</span>
-                                        <span v-if="msg.type === 'dj'" class="badge text-bg-primary">🎙️ {{ msg.badge || $gettext('Rádio') }}</span>
+                                        <span v-if="msg.type === 'dj'" class="badge text-bg-primary">🎙️ {{ msg.badge || $gettext('Station') }}</span>
                                         <span v-else-if="msg.type === 'ai_host' || msg.type === 'ai'" class="badge text-bg-warning">🤖🎙️ {{ msg.badge || $gettext('Locutor IA') }}</span>
                                         <span v-else-if="msg.type === 'system'" class="badge text-bg-secondary">{{ $gettext('Evento') }}</span>
                                         <span class="small text-body-secondary">{{ formatTime(msg.created_at) }}</span>
@@ -122,7 +122,7 @@
                                         type="button"
                                         class="btn btn-sm btn-outline-warning py-0 px-2"
                                         :disabled="busy"
-                                        :title="$gettext('Enviar para o Locutor IA comentar na próxima entrada ao ar')"
+                                        :title="$gettext('Send to AI Announcer to comment on the next on-air break')"
                                         @click="queueOnAir(msg.id)"
                                     >
                                         🎙️ {{ $gettext('Ler no ar') }}
@@ -172,7 +172,7 @@
 
                 <section class="card">
                     <div class="card-header fw-semibold">
-                        🎧 {{ $gettext('Avatar Padrão dos Ouvintes') }}
+                        🎧 {{ $gettext('Default Listener Avatar') }}
                     </div>
                     <div class="card-body">
                         <div class="d-flex align-items-center gap-3">
@@ -184,11 +184,11 @@
                             >
                             <div class="flex-grow-1 min-w-0">
                                 <p class="small text-body-secondary mb-2">
-                                    {{ $gettext('Ordem: 1. Foto do usuário → 2. Gravatar → 3. Imagem padrão abaixo.') }}
+                                    {{ $gettext('Order: 1. User photo → 2. Gravatar → 3. Default image below.') }}
                                 </p>
                                 <div class="d-flex flex-wrap gap-2">
                                     <label class="btn btn-sm btn-primary mb-0" :class="{ disabled: avatarBusy }">
-                                        {{ avatarBusy ? $gettext('Enviando...') : $gettext('Enviar Imagem Padrão') }}
+                                        {{ avatarBusy ? $gettext('Enviando...') : $gettext('Upload Default Image') }}
                                         <input
                                             type="file"
                                             accept="image/jpeg,image/png,image/webp"
@@ -207,7 +207,7 @@
                                     </button>
                                 </div>
                                 <div class="small text-body-secondary mt-1" style="font-size: 0.75rem;">
-                                    {{ $gettext('JPG, PNG ou WebP (até 2 MB).') }}
+                                    {{ $gettext('JPG, PNG, or WebP (up to 2 MB).') }}
                                 </div>
                             </div>
                         </div>
@@ -218,7 +218,7 @@
             <div class="col-lg-4 d-flex flex-column gap-3">
                 <section class="card">
                     <div class="card-header fw-semibold">
-                        🎙️ {{ $gettext('Responder como a Rádio / DJ') }}
+                        🎙️ {{ $gettext('Reply as Station / DJ') }}
                     </div>
                     <div class="card-body">
                         <form class="d-flex flex-column gap-2" @submit.prevent="sendDjReply">
@@ -227,7 +227,7 @@
                                 rows="3"
                                 maxlength="220"
                                 class="form-control form-control-sm"
-                                :placeholder="$gettext('Escreva uma resposta oficial (aparece com o selo da rádio)...')"
+                                :placeholder="$gettext('Write an official reply (shown with the station badge)...')"
                             />
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="small text-body-secondary">{{ djDraft.length }}/220</span>
@@ -256,7 +256,7 @@
                                 <div class="min-w-0">
                                     <div class="small fw-semibold"><code>{{ m.ip_masked || m.ip_hash }}</code></div>
                                     <div class="small text-body-secondary">
-                                        {{ m.expires_at > 0 ? ($gettext('Até') + ' ' + formatDateTime(m.expires_at)) : $gettext('Permanente') }}
+                                        {{ m.expires_at > 0 ? ($gettext('Until') + ' ' + formatDateTime(m.expires_at)) : $gettext('Permanente') }}
                                     </div>
                                 </div>
                                 <button
@@ -274,7 +274,7 @@
 
                 <section class="card">
                     <div class="card-header fw-semibold">
-                        🎧 {{ $gettext('Avatar Padrão dos Ouvintes') }}
+                        🎧 {{ $gettext('Default Listener Avatar') }}
                     </div>
                     <div class="card-body">
                         <div class="d-flex align-items-center gap-3">
@@ -286,11 +286,11 @@
                             >
                             <div class="flex-grow-1 min-w-0">
                                 <p class="small text-body-secondary mb-2">
-                                    {{ $gettext('Ordem: 1. Foto do usuário → 2. Gravatar → 3. Imagem padrão abaixo.') }}
+                                    {{ $gettext('Order: 1. User photo → 2. Gravatar → 3. Default image below.') }}
                                 </p>
                                 <div class="d-flex flex-wrap gap-2">
                                     <label class="btn btn-sm btn-primary mb-0" :class="{ disabled: avatarBusy }">
-                                        {{ avatarBusy ? $gettext('Enviando...') : $gettext('Enviar Imagem Padrão') }}
+                                        {{ avatarBusy ? $gettext('Enviando...') : $gettext('Upload Default Image') }}
                                         <input
                                             type="file"
                                             accept="image/jpeg,image/png,image/webp"
@@ -309,7 +309,7 @@
                                     </button>
                                 </div>
                                 <div class="small text-body-secondary mt-1" style="font-size: 0.75rem;">
-                                    {{ $gettext('JPG, PNG ou WebP (até 2 MB).') }}
+                                    {{ $gettext('JPG, PNG, or WebP (up to 2 MB).') }}
                                 </div>
                             </div>
                         </div>
@@ -452,7 +452,7 @@ const load = async () => {
             });
         }
     } catch {
-        error.value = $gettext("Não foi possível carregar o chat ao vivo.");
+        error.value = $gettext("Could not load live chat.");
     } finally {
         loading.value = false;
     }
@@ -547,7 +547,7 @@ const clearChat = async () => {
     try {
         await axios.post(`${api.value}/clear`);
         await load();
-        notifySuccess($gettext("Histórico do chat limpo."));
+        notifySuccess($gettext("Chat history cleared."));
     } finally {
         busy.value = false;
     }
@@ -564,7 +564,7 @@ const onDefaultAvatarFile = (event: Event) => {
     const file = input?.files?.[0];
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) {
-        error.value = $gettext("Imagem muito grande (máx. 2 MB).");
+        error.value = $gettext("Image too large (max 2 MB).");
         if (input) input.value = "";
         return;
     }
@@ -577,9 +577,9 @@ const onDefaultAvatarFile = (event: Event) => {
                 image_data: String(reader.result ?? ""),
             });
             defaultAvatarVer.value = Date.now();
-            notifySuccess($gettext("Avatar padrão atualizado."));
+            notifySuccess($gettext("Default avatar updated."));
         } catch (e: any) {
-            error.value = e?.response?.data?.error || $gettext("Falha ao enviar avatar padrão.");
+            error.value = e?.response?.data?.error || $gettext("Failed to upload default avatar.");
         } finally {
             avatarBusy.value = false;
             if (input) input.value = "";
@@ -595,9 +595,9 @@ const resetDefaultAvatar = async () => {
     try {
         await axios.delete(`${api.value}/default-avatar`);
         defaultAvatarVer.value = Date.now();
-        notifySuccess($gettext("Avatar padrão restaurado para Fone 95."));
+        notifySuccess($gettext("Default avatar restored."));
     } catch {
-        error.value = $gettext("Falha ao restaurar avatar padrão.");
+        error.value = $gettext("Failed to restore default avatar.");
     } finally {
         avatarBusy.value = false;
     }
