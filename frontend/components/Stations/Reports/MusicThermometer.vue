@@ -305,17 +305,20 @@ const $onlineSearchModal = useTemplateRef<{ open: (query?: string) => void }>(
     "$onlineSearchModal",
 );
 
+import { useTranslate } from "~/vendor/gettext.ts";
+
+const { $gettext } = useTranslate();
 const days = ref(30);
 const activeTab = ref<"liked" | "disliked" | "repertoire">("liked");
 const loading = ref(true);
 const busy = ref(false);
 
-const periodOptions = [
+const periodOptions = computed(() => [
     { value: 7, label: "7d" },
     { value: 30, label: "30d" },
     { value: 90, label: "90d" },
     { value: 0, label: $gettext("All") },
-];
+]);
 
 const report = ref<{
     summary: {
