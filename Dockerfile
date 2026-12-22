@@ -210,10 +210,12 @@ FROM node:22-slim AS frontend-builder
 WORKDIR /build
 COPY package.json package-lock.json vite.config.js tsconfig.json ./
 COPY frontend ./frontend
+COPY translations ./translations
 COPY web ./web
 RUN npm ci --no-audit --no-fund \
     && npm run build \
-    && test -f /build/web/static/vite_dist/.vite/manifest.json
+    && test -f /build/web/static/vite_dist/.vite/manifest.json \
+    && grep -q "pt_BR" /build/web/static/vite_dist/.vite/manifest.json
 
 #
 # Final build (Just environment vars and squishing the FS)
