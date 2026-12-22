@@ -16,8 +16,10 @@ use App\Entity\StationMount;
 use App\Entity\StationPlaylist;
 use App\Entity\StationPlaylistMedia;
 use App\Entity\StorageLocation;
+use App\Radio\Adapters;
 use App\Radio\AutoDJ\Queue;
 use App\Radio\Configuration;
+use App\Radio\Enums\AudioProcessingMethods;
 use App\Radio\Enums\BackendAdapters;
 use App\Radio\Enums\FrontendAdapters;
 use App\Radio\Enums\StreamFormats;
@@ -56,6 +58,7 @@ final class CreateDemoStationCommand extends CommandAbstract
         private readonly Configuration $configuration,
         private readonly Queue $queue,
         private readonly StationRepository $stationRepo,
+        private readonly Adapters $adapters,
     ) {
         parent::__construct();
     }
@@ -162,6 +165,9 @@ final class CreateDemoStationCommand extends CommandAbstract
                     $station,
                     new UploadedFile('mcast-default.sts', $tmpCopy, $station->getRadioTempDir())
                 );
+                $backendConfig = $station->backend_config;
+                $backendConfig->audio_processing_method = AudioProcessingMethods::StereoTool->value;
+                $station->backend_config = $backendConfig;
                 $this->em->persist($station);
                 $this->em->flush();
             }
@@ -219,6 +225,10 @@ final class CreateDemoStationCommand extends CommandAbstract
 
         $this->queue->buildQueue($station);
         $this->configuration->writeConfiguration($station, true);
+
+        // Explicitly restart frontend (Icecast) and backend (Liquidsoap) so the stream goes live immediately.
+        $this->adapters->getFrontendAdapter($station)->restart($station);
+        $this->adapters->getBackendAdapter($station)->restart($station);
 
         $io->success(sprintf('Estação "MCast Demo" criada com %d faixas CC BY 4.0 e AutoDJ iniciado.', $imported));
         return self::SUCCESS;
