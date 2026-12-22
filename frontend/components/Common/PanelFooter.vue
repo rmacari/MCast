@@ -8,7 +8,7 @@
             class="rounded-2"
         >
         <span>
-            <strong>MCast</strong>
+            <a href="https://mcast.com.br" target="_blank" rel="noopener noreferrer"><strong>MCast</strong></a>
             &bull;
             Desenvolvido por
             <a href="https://macari.com.br" target="_blank" rel="noopener noreferrer"><strong>Ricardo Macari</strong></a>
