@@ -80,19 +80,19 @@ export function useStationsMenu() {
                     },
                 },
                 {
-                    key: "internal_processor",
-                    label: $gettext("Processamento Interno"),
-                    url: {
-                        name: "stations:internal_processor",
-                    },
-                },
-                {
                     key: "stereo_tool",
                     label: $gettext("Stereo Tool"),
                     url: {
                         name: "stations:stereo_tool_config",
                     },
                     visible: () => station.value.features.media,
+                },
+                {
+                    key: "internal_processor",
+                    label: $gettext("Processamento Interno"),
+                    url: {
+                        name: "stations:internal_processor",
+                    },
                 },
             ],
         },

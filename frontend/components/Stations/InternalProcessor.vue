@@ -116,7 +116,13 @@
                         </span>
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary fw-semibold" :disabled="saving">
-                                {{ saving ? $gettext('Salvando...') : $gettext('Salvar Configurações') }}
+                                {{
+                                    saving
+                                        ? $gettext('Salvando...')
+                                        : (form.audio_processing_method === AudioProcessingMethods.MasterMe
+                                            ? $gettext('Ativar e Salvar Master_me')
+                                            : $gettext('Salvar Configurações'))
+                                }}
                             </button>
                             <button
                                 v-if="savedNeedsRestart"
@@ -171,8 +177,8 @@ const form = ref({
 const methodOptions = [
     {
         value: AudioProcessingMethods.MasterMe,
-        label: $gettext("Master_me (Masterização Automática)"),
-        desc: $gettext("Padrão recomendado: plugin open-source de masterização automática com controle de LUFS (atua também como fallback se o Clive ficar offline)."),
+        label: $gettext("Ativar Master_me (Masterização Automática)"),
+        desc: $gettext("Plugin open-source de masterização automática com controle de LUFS (substitui o Stereo Tool e atua como fallback se o Clive ficar offline)."),
     },
     {
         value: AudioProcessingMethods.Liquidsoap,
