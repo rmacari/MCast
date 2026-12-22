@@ -332,14 +332,16 @@ check-install-requirements() {
   fi
 
   SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
-  if [[ $SCRIPT_DIR == "/var/azuracast" ]]; then
+  if [[ $SCRIPT_DIR == "/var/mcast" ]]; then
     echo -en "\e[32m[PASS]\e[0m Installation Directory\n"
   else
     echo -en "\e[93m[WARN]\e[0m Installation Directory\n"
-    echo "       AzuraCast is not installed in /var/azuracast, as is recommended"
-    echo "       for most installations. This will not prevent AzuraCast from"
-    echo "       working, but you will need to update any instructions in our"
-    echo "       documentation to reflect your current directory:"
+    echo "       MCast is not installed in /var/mcast, as is recommended"
+    echo "       for most installations. (/var/azuracast is only needed as a"
+    echo "       migration source when migrating from an existing AzuraCast"
+    echo "       installation.) This will not prevent MCast from working, but"
+    echo "       you will need to update any instructions in our documentation"
+    echo "       to reflect your current directory:"
     echo "       $SCRIPT_DIR"
   fi
 
