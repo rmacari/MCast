@@ -1460,10 +1460,15 @@ CSS;
     let userWantsPlay = false;
     let reconnectTimer = null;
     const isCircle = () => playBtn.classList.contains('play-circle-btn');
+    const siteLang = ((document.documentElement.lang || '').toLowerCase().startsWith('pt') ? 'pt' : ((document.documentElement.lang || '').toLowerCase().startsWith('es') ? 'es' : 'en'));
+    const lblLoading = siteLang === 'pt' ? 'Carregando' : (siteLang === 'es' ? 'Cargando' : 'Loading');
+    const lblConnecting = siteLang === 'pt' ? 'Conectando...' : (siteLang === 'es' ? 'Conectando...' : 'Connecting...');
+    const lblPause = siteLang === 'pt' ? '⏸ Pausar' : (siteLang === 'es' ? '⏸ Pausar' : '⏸ Pause');
+    const lblListen = siteLang === 'pt' ? 'Ouvir Ao Vivo' : (siteLang === 'es' ? 'Escuchar en Vivo' : 'Listen Live');
     const setPlayLabel = (state) => {
-      if (state === 'loading') playBtn.innerHTML = isCircle() ? '<span class="play-spinner" aria-label="Carregando"></span>' : '<span class="play-spinner" style="width:16px;height:16px;border-width:2px;margin-right:6px;"></span> Conectando...';
-      else if (state === 'playing') playBtn.textContent = isCircle() ? '■' : '⏸ Pausar';
-      else playBtn.textContent = isCircle() ? '▶' : ('▶ ' + (cfg.ctaLabel || 'Ouvir Ao Vivo'));
+      if (state === 'loading') playBtn.innerHTML = isCircle() ? '<span class="play-spinner" aria-label="' + lblLoading + '"></span>' : '<span class="play-spinner" style="width:16px;height:16px;border-width:2px;margin-right:6px;"></span> ' + lblConnecting;
+      else if (state === 'playing') playBtn.textContent = isCircle() ? '■' : lblPause;
+      else playBtn.textContent = isCircle() ? '▶' : ('▶ ' + (cfg.ctaLabel || lblListen));
     };
     const startLiveStream = () => {
       if (!cfg.streamUrl) return;
