@@ -88,13 +88,34 @@ final class CreateDemoStationCommand extends CommandAbstract
                 'SELECT COUNT(m.id) FROM App\Entity\StationMedia m WHERE m.storage_location = :sl'
             )->setParameter('sl', $existingDemo->media_storage_location)->getSingleScalarResult();
 
-            if ($existingMediaCount > 0) {
-                $io->success('Estação "MCast Demo" já existe (idempotente, nenhuma duplicação).');
+            $existingPlaylistMediaCount = (int)$this->em->createQuery(
+                'SELECT COUNT(spm.id) FROM App\Entity\StationPlaylistMedia spm JOIN spm.playlist p WHERE p.station = :st'
+            )->setParameter('st', $existingDemo)->getSingleScalarResult();
+
+            $stReady = !StereoTool::isInstalled()
+                || (
+                    !empty($existingDemo->backend_config->stereo_tool_configuration_path)
+                    && $existingDemo->backend_config->audio_processing_method === AudioProcessingMethods::StereoTool->value
+                );
+
+            $isComplete = $existingMediaCount >= count(self::DEMO_TRACKS)
+                && $existingPlaylistMediaCount >= count(self::DEMO_TRACKS)
+                && $existingDemo->has_started
+                && $stReady;
+
+            if ($isComplete) {
+                $io->success('Estação "MCast Demo" já existe e está completa (idempotente, nenhuma duplicação).');
                 return self::SUCCESS;
             }
 
-            // Partial demo from a previously failed run: remove so retry recreates cleanly.
-            $io->note('Estação "MCast Demo" parcial detectada (0 faixas); recriando de forma limpa...');
+            // Partial/incomplete demo from a previously failed run: clean up and recreate cleanly.
+            $io->note(sprintf(
+                'Estação "MCast Demo" incompleta detectada (media=%d, playlist_media=%d, started=%s, stereo_tool=%s); recriando de forma limpa...',
+                $existingMediaCount,
+                $existingPlaylistMediaCount,
+                $existingDemo->has_started ? 'yes' : 'no',
+                $stReady ? 'ok' : 'missing'
+            ));
             $this->em->remove($existingDemo);
             $this->em->flush();
         }
