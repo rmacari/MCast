@@ -438,13 +438,13 @@ run-installer() {
   AZURACAST_RELEASE_BRANCH=$(get-release-branch-name)
 
   if [[ ! -f .env ]]; then
-    curl -fsSL https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/sample.env -o .env
+    curl -fsSL "https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/sample.env" -o .env || return $?
   fi
   if [[ ! -f azuracast.env ]]; then
-    curl -fsSL https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/azuracast.sample.env -o azuracast.env
+    curl -fsSL "https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/azuracast.sample.env" -o azuracast.env || return $?
   fi
   if [[ ! -f docker-compose.yml ]]; then
-    curl -fsSL https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/docker-compose.sample.yml -o docker-compose.yml
+    curl -fsSL "https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/docker-compose.sample.yml" -o docker-compose.yml || return $?
   fi
 
   touch docker-compose.new.yml
@@ -456,12 +456,18 @@ run-installer() {
     fi
   fi
 
-  curl -fsSL https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/docker-compose.installer.yml -o docker-compose.installer.yml
+  curl -fsSL "https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/docker-compose.installer.yml" -o docker-compose.installer.yml || return $?
 
-  dc -p azuracast_installer -f docker-compose.installer.yml pull
-  dc -p azuracast_installer -f docker-compose.installer.yml run --rm installer install "$@"
+  local installer_rc=0
+  dc -p azuracast_installer -f docker-compose.installer.yml pull || installer_rc=$?
+  if [[ "$installer_rc" -ne 0 ]]; then
+    rm -f docker-compose.installer.yml
+    return "$installer_rc"
+  fi
+  dc -p azuracast_installer -f docker-compose.installer.yml run --rm installer install "$@" || installer_rc=$?
 
-  rm docker-compose.installer.yml
+  rm -f docker-compose.installer.yml
+  return "$installer_rc"
 }
 
 #
@@ -659,13 +665,37 @@ PY
     TOKEN_GENERATED=$(openssl rand -hex 24 2>/dev/null || date +%s%N)
     docker exec mcast sh -c "printf '%s\n' '$TOKEN_GENERATED' > /var/azuracast/migration_token; chown azuracast:azuracast /var/azuracast/migration_token; chmod 600 /var/azuracast/migration_token" 2>/dev/null || true
   fi
-  echo "Instalando biblioteca oficial Stereo Tool (Thimeo) para processamento de áudio..."
-  docker exec -u azuracast mcast php -r 'require "/var/azuracast/www/vendor/autoload.php"; if (!App\Radio\StereoTool::isInstalled()) { App\Radio\StereoToolInstaller::installOfficialBinary(); }' >/dev/null 2>&1 || true
+  echo "Instalando biblioteca oficial Stereo Tool (Thimeo) para processamento de áudio (aguarde o download)..."
+  docker exec -u azuracast mcast php -r '
+    require "/var/azuracast/www/vendor/autoload.php";
+    if (App\Radio\StereoTool::isInstalled()) {
+      echo "[OK] Stereo Tool já instalado (" . (App\Radio\StereoTool::getVersion() ?? "ativo") . ").\n";
+      exit(0);
+    }
+    $res = App\Radio\StereoToolInstaller::installOfficialBinary();
+    if ($res["success"] ?? false) {
+      echo "[OK] " . ($res["message"] ?? "Stereo Tool instalado com sucesso.") . "\n";
+      exit(0);
+    }
+    fwrite(STDERR, "[AVISO] Stereo Tool não pôde ser instalado automaticamente: " . ($res["message"] ?? "erro desconhecido") . "\n");
+    exit(0);
+  ' || true
   .env --file .env get AZURACAST_HTTP_PORT >/dev/null 2>&1 || true
+  local PUBLIC_HOST="${MCAST_PUBLIC_HOST:-}"
+  if [[ -z "$PUBLIC_HOST" ]]; then
+    PUBLIC_HOST="$(curl -fsS --max-time 3 https://api.ipify.org 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || echo '127.0.0.1')"
+  fi
   if [[ -n "${STAGING_COMPOSE:-}" ]]; then
     export MCAST_URL="http://127.0.0.1:${MCAST_HTTP}"
+    local PUBLIC_URL="http://${PUBLIC_HOST}:${MCAST_HTTP}"
   else
-    export MCAST_URL="http://127.0.0.1:${REPLY:-80}"
+    local WEB_PORT="${REPLY:-80}"
+    export MCAST_URL="http://127.0.0.1:${WEB_PORT}"
+    if [[ "$WEB_PORT" == "80" ]]; then
+      local PUBLIC_URL="http://${PUBLIC_HOST}"
+    else
+      local PUBLIC_URL="http://${PUBLIC_HOST}:${WEB_PORT}"
+    fi
   fi
 
   local did_migrate=0
@@ -705,7 +735,21 @@ PY
         if docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty; then
         local audio_ok=0
         for _ in $(seq 1 10); do
-          if docker exec mcast bash -lc 'curl -fsS --max-time 4 -o /tmp/mcast_demo_probe.mp3 http://127.0.0.1:8000/radio.mp3 && ffmpeg -i /tmp/mcast_demo_probe.mp3 -af volumedetect -f null /dev/null 2>&1 | awk "/mean_volume:/ { if (\$5 > -60.0) exit 0; else exit 1 }"; rc=$?; rm -f /tmp/mcast_demo_probe.mp3; exit $rc' >/dev/null 2>&1; then
+          if docker exec mcast bash -lc '
+            rm -f /tmp/mcast_demo_probe.mp3
+            code=$(curl -sS --max-time 4 -o /tmp/mcast_demo_probe.mp3 -w "%{http_code}" http://127.0.0.1:8000/radio.mp3); curl_rc=$?
+            bytes=$(stat -c %s /tmp/mcast_demo_probe.mp3 2>/dev/null || echo 0)
+            if [[ "$code" != "200" || "$bytes" -lt 8192 || ( "$curl_rc" -ne 0 && "$curl_rc" -ne 28 ) ]]; then
+              rm -f /tmp/mcast_demo_probe.mp3
+              exit 1
+            fi
+            vol=$(ffmpeg -v info -i /tmp/mcast_demo_probe.mp3 -af volumedetect -f null /dev/null 2>&1); ff_rc=$?
+            rm -f /tmp/mcast_demo_probe.mp3
+            if [[ "$ff_rc" -ne 0 ]]; then
+              exit 1
+            fi
+            echo "$vol" | awk "/mean_volume:/ { if (\$5 > -60.0) found=1 } END { exit (found ? 0 : 1) }"
+          ' >/dev/null 2>&1; then
             audio_ok=1
             break
           fi
@@ -713,11 +757,12 @@ PY
         done
         if [[ "$audio_ok" -eq 1 ]]; then
           echo "Estação 'MCast Demo' no ar com áudio decodificável confirmado no Icecast!"
-          echo "  Painel: ${MCAST_URL}/"
-          echo "  Página pública de ouvinte: ${MCAST_URL}/public/mcast_demo"
-          echo "  Stream Icecast: http://127.0.0.1:${MCAST_STREAM:-8000}/radio.mp3"
+          echo "  Painel: ${PUBLIC_URL}/"
+          echo "  Página pública de ouvinte: ${PUBLIC_URL}/public/mcast_demo"
+          echo "  Stream (proxy web): ${PUBLIC_URL}/listen/mcast_demo/radio.mp3"
+          echo "  Stream direto (Icecast): http://${PUBLIC_HOST}:${MCAST_STREAM:-8000}/radio.mp3"
         else
-          echo "[AVISO] Estação 'MCast Demo' criada, mas o áudio ainda está inicializando no Icecast. Verifique em ${MCAST_URL}/"
+          echo "[AVISO] Estação 'MCast Demo' criada, mas o áudio ainda está inicializando no Icecast. Verifique em ${PUBLIC_URL}/"
         fi
       fi
       fi

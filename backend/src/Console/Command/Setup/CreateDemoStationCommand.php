@@ -16,6 +16,7 @@ use App\Entity\StationMount;
 use App\Entity\StationPlaylist;
 use App\Entity\StationPlaylistMedia;
 use App\Entity\StorageLocation;
+use App\Nginx\Nginx;
 use App\Radio\Adapters;
 use App\Radio\AutoDJ\Queue;
 use App\Radio\Configuration;
@@ -59,6 +60,7 @@ final class CreateDemoStationCommand extends CommandAbstract
         private readonly Queue $queue,
         private readonly StationRepository $stationRepo,
         private readonly Adapters $adapters,
+        private readonly Nginx $nginx,
     ) {
         parent::__construct();
     }
@@ -153,11 +155,20 @@ final class CreateDemoStationCommand extends CommandAbstract
         $station->ensureDirectoriesExist();
         $this->configuration->initializeConfiguration($station);
 
-        // Enable Stereo Tool with the official MCast default preset automatically.
+        // Enable Stereo Tool with the official MCast default preset automatically,
+        // and allow consecutive tracks by the same artist ONLY on MCast Demo
+        // (all 10 CC BY 4.0 tracks are by Kevin MacLeod) while preserving track-level duplicate prevention.
+        $backendConfig = $station->backend_config;
+        $backendConfig->duplicate_prevention_artist_time_range = 0;
+
         $presetPath = '/var/azuracast/www/resources/stereo_tool/mcast-default.sts';
         if (is_file($presetPath)) {
             if (!StereoTool::isInstalled()) {
-                StereoToolInstaller::installOfficialBinary();
+                $io->writeln('Instalando biblioteca oficial Stereo Tool (Thimeo)...');
+                $stResult = StereoToolInstaller::installOfficialBinary();
+                if (!($stResult['success'] ?? false)) {
+                    $io->warning('Stereo Tool não pôde ser instalado automaticamente: ' . ($stResult['message'] ?? 'erro desconhecido'));
+                }
             }
             $tmpCopy = $station->getRadioTempDir() . '/mcast-default-' . uniqid('', true) . '.sts';
             if (@copy($presetPath, $tmpCopy)) {
@@ -166,12 +177,13 @@ final class CreateDemoStationCommand extends CommandAbstract
                     new UploadedFile('mcast-default.sts', $tmpCopy, $station->getRadioTempDir())
                 );
                 $backendConfig = $station->backend_config;
+                $backendConfig->duplicate_prevention_artist_time_range = 0;
                 $backendConfig->audio_processing_method = AudioProcessingMethods::StereoTool->value;
-                $station->backend_config = $backendConfig;
-                $this->em->persist($station);
-                $this->em->flush();
             }
         }
+        $station->backend_config = $backendConfig;
+        $this->em->persist($station);
+        $this->em->flush();
 
         $imported = 0;
         foreach (self::DEMO_TRACKS as $idx => $track) {
@@ -225,6 +237,7 @@ final class CreateDemoStationCommand extends CommandAbstract
 
         $this->queue->buildQueue($station);
         $this->configuration->writeConfiguration($station, true);
+        $this->nginx->writeConfiguration($station, true);
 
         // Explicitly restart frontend (Icecast) and backend (Liquidsoap) so the stream goes live immediately.
         $this->adapters->getFrontendAdapter($station)->restart($station);
