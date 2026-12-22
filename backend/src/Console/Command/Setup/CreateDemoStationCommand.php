@@ -158,7 +158,10 @@ final class CreateDemoStationCommand extends CommandAbstract
             }
             $tmpCopy = $station->getRadioTempDir() . '/mcast-default-' . uniqid('', true) . '.sts';
             if (@copy($presetPath, $tmpCopy)) {
-                $this->stationRepo->setStereoToolConfiguration($station, new UploadedFile('mcast-default.sts', $tmpCopy));
+                $this->stationRepo->setStereoToolConfiguration(
+                    $station,
+                    new UploadedFile('mcast-default.sts', $tmpCopy, $station->getRadioTempDir())
+                );
                 $backendConfig = $station->backend_config;
                 $backendConfig->setStereoToolEnabled(true);
                 $station->backend_config = $backendConfig;
