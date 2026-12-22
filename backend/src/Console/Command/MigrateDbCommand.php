@@ -24,10 +24,14 @@ final class MigrateDbCommand extends AbstractDatabaseCommand
 
         $io->title(__('Database Migrations'));
 
-        $this->runCommand(
+        $syncExit = $this->runCommand(
             $output,
             'migrations:sync-metadata-storage'
         );
+        if (0 !== $syncExit) {
+            $io->error(sprintf(__('Database metadata sync failed with exit code %d.'), $syncExit));
+            return $syncExit;
+        }
 
         if (
             0 === $this->runCommand(
@@ -58,14 +62,25 @@ final class MigrateDbCommand extends AbstractDatabaseCommand
 
             set_time_limit(0);
 
-            $this->runCommand(
+            $migrateExit = $this->runCommand(
                 $output,
                 'migrations:migrate --allow-no-migration'
             );
 
             $output->setVerbosity($originalVerbosity);
+
+            if (0 !== $migrateExit) {
+                $io->error(
+                    sprintf(
+                        __('Database migration failed with exit code %d.'),
+                        $migrateExit
+                    )
+                );
+                $this->tryEmergencyRestore($io, $dbDumpPath);
+                return $migrateExit;
+            }
         } catch (Exception $e) {
-            // Rollback to the DB dump from earlier.
+            // Rollback to the DB dump from earlier, preserving non-zero failure exit code.
             $io->error(
                 sprintf(
                     __('Database migration failed: %s'),
@@ -73,7 +88,8 @@ final class MigrateDbCommand extends AbstractDatabaseCommand
                 )
             );
 
-            return $this->tryEmergencyRestore($io, $dbDumpPath);
+            $this->tryEmergencyRestore($io, $dbDumpPath);
+            return 1;
         } finally {
             new Filesystem()->remove($dbDumpPath);
         }
