@@ -13,11 +13,11 @@ Security fixes are provided for the **latest published release** (or active rele
 
 Please **do not** disclose unpatched security vulnerabilities in public GitHub Issues, discussions, or pull requests.
 
-To report a security issue privately, contact the MCast maintainer through the official project website at **https://mcast.com.br** with:
+To report a security issue privately, submit a report through the official MCast security reporting form at **https://mcast.com.br/security** (available in English, Português, and Español) with:
 
-- A clear description of the vulnerability and its potential impact;
-- The affected MCast version/tag (or commit hash);
-- Reproduction steps or a minimal proof of concept.
+- A reply email address and a clear summary of the vulnerability and its potential impact;
+- The affected MCast version/tag (or commit hash), component, and environment (optional);
+- Technical reproduction steps and sanitized logs (remove passwords, API keys, tokens, and personal data).
 
 > Note: GitHub Private Vulnerability Reporting is currently disabled on `rmacari/MCast`. Once enabled in repository settings, confidential reports may also be submitted via GitHub Security Advisories.
 
