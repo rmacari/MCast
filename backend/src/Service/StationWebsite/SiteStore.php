@@ -42,8 +42,8 @@ final class SiteStore
     /** @return array<string, mixed> */
     public function getDefaultConfig(Station $station): array
     {
-        $name = trim((string)$station->name) ?: 'Minha Rádio';
-        $desc = trim((string)$station->getLocalizedDescription()) ?: 'Música, informação e companhia ao vivo 24 horas.';
+        $name = trim((string)$station->name) ?: __('My Radio');
+        $desc = trim((string)$station->getLocalizedDescription()) ?: __('Music, information, and live company 24/7.');
 
         return [
             'site_name' => $name,
@@ -63,8 +63,8 @@ final class SiteStore
             'hero_image' => '',
             'hero_title' => $name,
             'hero_subtitle' => $desc,
-            'hero_cta_label' => 'Ouvir Ao Vivo',
-            'footer_text' => '© ' . date('Y') . ' ' . $name . '. Todos os direitos reservados.',
+            'hero_cta_label' => __('Listen Live'),
+            'footer_text' => sprintf(__('© %s %s. All rights reserved.'), date('Y'), $name),
             'footer_align' => 'left',
             'extra_listeners' => 10,
             'android_app_url' => '',
@@ -84,15 +84,15 @@ final class SiteStore
                 'email' => '',
             ],
             'home_blocks' => [
-                ['id' => 'hero', 'label' => 'Hero / Player Ao Vivo', 'enabled' => true],
-                ['id' => 'blog', 'label' => 'Últimas do Blog', 'enabled' => true],
-                ['id' => 'team', 'label' => 'Equipe da Rádio', 'enabled' => true],
+                ['id' => 'hero', 'label' => __('Hero / Live Player'), 'enabled' => true],
+                ['id' => 'blog', 'label' => __('Latest from the Blog'), 'enabled' => true],
+                ['id' => 'team', 'label' => __('Station Team'), 'enabled' => true],
             ],
             'menu' => [
-                ['label' => 'Início', 'href' => './', 'external' => false, 'enabled' => true],
-                ['label' => 'A Rádio', 'href' => 'sobre/', 'external' => false, 'enabled' => true],
-                ['label' => 'Programação', 'href' => 'programacao/', 'external' => false, 'enabled' => true],
-                ['label' => 'Bate-Papo', 'href' => 'chat/', 'external' => false, 'enabled' => true],
+                ['label' => __('Home'), 'href' => './', 'external' => false, 'enabled' => true],
+                ['label' => __('About'), 'href' => 'sobre/', 'external' => false, 'enabled' => true],
+                ['label' => __('Schedule'), 'href' => 'programacao/', 'external' => false, 'enabled' => true],
+                ['label' => __('Live Chat'), 'href' => 'chat/', 'external' => false, 'enabled' => true],
                 ['label' => 'Blog', 'href' => 'blog/', 'external' => false, 'enabled' => true],
                 ['label' => 'Contato', 'href' => 'contato/', 'external' => false, 'enabled' => true],
             ],

@@ -61,7 +61,7 @@ export function useStationsMenu() {
         },
         {
             key: "website",
-            label: $gettext("Site da Estação"),
+            label: $gettext("Station Website"),
             icon: () => IconIcSettingsApplication,
             url: { name: "stations:website" },
             visible: () => userAllowedForStation(StationPermissions.Profile),

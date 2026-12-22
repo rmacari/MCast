@@ -3,9 +3,9 @@
         <div class="card">
             <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div>
-                    <h2 class="card-title mb-0">🌐 Site da Estação</h2>
+                    <h2 class="card-title mb-0">🌐 {{ $gettext('Station Website') }}</h2>
                     <div class="small text-body-secondary">
-                        Edite aparência, layout, páginas, blog e publique localmente ou em servidor externo (FTP/FTPS).
+                        {{ $gettext('Edit appearance, layout, pages, blog, and publish locally or to an external server (FTP/FTPS).') }}
                     </div>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
@@ -16,7 +16,7 @@
                         rel="noopener"
                         class="btn btn-sm btn-outline-primary"
                     >
-                        👁️ Abrir Preview
+                        👁️ {{ $gettext('Open Preview') }}
                     </a>
                     <button
                         type="button"
@@ -24,8 +24,8 @@
                         :disabled="busy"
                         @click="publishSite"
                     >
-                        <span v-if="busy">⏳ Publicando…</span>
-                        <span v-else>🚀 {{ config.hosting.mode === 'external' ? 'Publicar / Sincronizar' : 'Salvar & Publicar Local' }}</span>
+                        <span v-if="busy">⏳ {{ $gettext('Publishing…') }}</span>
+                        <span v-else>🚀 {{ config.hosting.mode === 'external' ? $gettext('Publish / Sync') : $gettext('Save & Publish Locally') }}</span>
                     </button>
                 </div>
             </div>
@@ -68,17 +68,17 @@
             <div class="card-body d-flex flex-column gap-3">
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label class="form-label fw-semibold">Nome do Site</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Site Name') }}</label>
                         <input v-model="config.site_name" type="text" class="form-control">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label fw-semibold">Slogan</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Slogan') }}</label>
                         <input v-model="config.slogan" type="text" class="form-control">
                     </div>
                 </div>
 
                 <div>
-                    <label class="form-label fw-semibold">Tema &amp; Layout Visual (12 opções — prévia ao vivo)</label>
+                    <label class="form-label fw-semibold">{{ $gettext('Theme & Visual Layout (12 options — live preview)') }}</label>
                     <div class="row g-3">
                         <div v-for="th in themes" :key="th.id" class="col-md-4">
                             <button
@@ -1020,7 +1020,9 @@ import RichTextEditor from "~/components/Common/RichTextEditor.vue";
 import { useApiRouter } from "~/functions/useApiRouter.ts";
 import { useAxios } from "~/vendor/axios.ts";
 import { useNotify } from "~/components/Common/Toasts/useNotify.ts";
+import { useTranslate } from "~/vendor/gettext.ts";
 
+const { $gettext } = useTranslate();
 const { axios } = useAxios();
 const { notifySuccess, notifyError } = useNotify();
 const { getStationApiUrl } = useApiRouter();
@@ -1034,28 +1036,28 @@ const localUrl = ref("");
 const fullLocalUrl = computed(() => (localUrl.value ? `${window.location.origin}${localUrl.value}` : ""));
 const wpUrl = ref("");
 
-const tabs = [
-    { id: "appearance" as const, label: "🎨 Aparência" },
-    { id: "home" as const, label: "🏠 Home & Layout" },
-    { id: "pages" as const, label: "📄 Páginas & Menu" },
-    { id: "blog" as const, label: "✍️ Blog" },
-    { id: "hosting" as const, label: "☁️ Hospedagem & SEO" },
-];
+const tabs = computed(() => [
+    { id: "appearance" as const, label: `🎨 ${$gettext("Appearance")}` },
+    { id: "home" as const, label: `🏠 ${$gettext("Home & Layout")}` },
+    { id: "pages" as const, label: `📄 ${$gettext("Pages & Menu")}` },
+    { id: "blog" as const, label: `✍️ ${$gettext("Blog")}` },
+    { id: "hosting" as const, label: `☁️ ${$gettext("Hosting & SEO")}` },
+]);
 
-const themes = [
-    { id: "studio", name: "1. Studio (Padrão)", desc: "Layout equilibrado com barra superior, hero horizontal e grade de 3 colunas.", previewMode: "dark" },
-    { id: "magazine", name: "2. Editorial Magazine", desc: "Estilo revista cultural: papel quente, serifas e divisórias finas.", previewMode: "light" },
-    { id: "cyber", name: "3. Neon Cyber Radio", desc: "Noturno obsidian com glassmorphism e brilhos neon ciano/magenta.", previewMode: "dark" },
-    { id: "brutalist", name: "4. Indie Brutalist", desc: "Visual suíço ousado com bordas grossas e sombras sólidas.", previewMode: "light" },
-    { id: "vinyl", name: "5. Vinyl Warm Studio", desc: "Estúdio analógico acolhedor em carvão, âmbar dourado e creme.", previewMode: "dark" },
-    { id: "air", name: "6. Minimal Air", desc: "Ultra-clean com vidro fosco, cantos 24px e muito respiro visual.", previewMode: "light" },
-    { id: "split", name: "7. Split Studio (Sidebar)", desc: "Barra lateral fixa à esquerda estilo Spotify/Web App com feed rolando à direita.", previewMode: "dark" },
-    { id: "cinema", name: "8. Full-Bleed Cinema", desc: "Banner panorâmico dramático em tela cheia e grade assimétrica de notícias.", previewMode: "dark" },
-    { id: "bento", name: "9. Bento Modular", desc: "Mosaico assimétrico estilo Apple Bento com cards combinados na primeira dobra.", previewMode: "dark" },
-    { id: "portal", name: "10. Portal 3 Colunas", desc: "Cabeçalho centralizado de revista/jornal com divisórias finas e tipografia serifada.", previewMode: "light" },
-    { id: "playerfirst", name: "11. Player-First (NTS)", desc: "Foco 100% no áudio centralizado no topo com lista limpa de artigos abaixo.", previewMode: "dark" },
-    { id: "broadcast", name: "12. Broadcast Deck", desc: "Estúdio FM com faixa de destaque no topo e blog em lista editorial horizontal.", previewMode: "dark" },
-];
+const themes = computed(() => [
+    { id: "studio", name: $gettext("1. Studio (Default)"), desc: $gettext("Balanced layout with top bar, horizontal hero, and 3-column grid."), previewMode: "dark" },
+    { id: "magazine", name: $gettext("2. Editorial Magazine"), desc: $gettext("Cultural magazine style: warm paper, serifs, and fine dividers."), previewMode: "light" },
+    { id: "cyber", name: $gettext("3. Neon Cyber Radio"), desc: $gettext("Obsidian night look with glassmorphism and cyan/magenta neon glows."), previewMode: "dark" },
+    { id: "brutalist", name: $gettext("4. Indie Brutalist"), desc: $gettext("Bold Swiss visual with thick borders and solid shadows."), previewMode: "light" },
+    { id: "vinyl", name: $gettext("5. Vinyl Warm Studio"), desc: $gettext("Cozy analog studio in charcoal, golden amber, and cream."), previewMode: "dark" },
+    { id: "air", name: $gettext("6. Minimal Air"), desc: $gettext("Ultra-clean with frosted glass, 24px corners, and generous whitespace."), previewMode: "light" },
+    { id: "split", name: $gettext("7. Split Studio (Sidebar)"), desc: $gettext("Fixed left sidebar in Spotify/Web App style with scrolling feed on the right."), previewMode: "dark" },
+    { id: "cinema", name: $gettext("8. Full-Bleed Cinema"), desc: $gettext("Dramatic full-screen panoramic banner and asymmetric news grid."), previewMode: "dark" },
+    { id: "bento", name: $gettext("9. Bento Modular"), desc: $gettext("Apple Bento-style asymmetric mosaic with combined cards above the fold."), previewMode: "dark" },
+    { id: "portal", name: $gettext("10. 3-Column Portal"), desc: $gettext("Centered magazine/newspaper header with fine dividers and serif typography."), previewMode: "light" },
+    { id: "playerfirst", name: $gettext("11. Player-First (NTS)"), desc: $gettext("100% focus on centered audio at the top with a clean article list below."), previewMode: "dark" },
+    { id: "broadcast", name: $gettext("12. Broadcast Deck"), desc: $gettext("FM studio with top highlight strip and horizontal editorial blog list."), previewMode: "dark" },
+]);
 
 const colorPresets = [
     { name: "Âmbar 95", accent: "#f97316", secondary: "#38bdf8", bgDark: "#090d16", bgLight: "#f8fafc" },
