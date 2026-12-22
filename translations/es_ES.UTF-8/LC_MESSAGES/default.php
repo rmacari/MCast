@@ -1919,6 +1919,13 @@
       'Contact our team, send suggestions, and join the broadcast.' => 'Contacta a nuestro equipo, envía sugerencias y participa en la programación.',
       'Open slot' => 'Horario libre',
       'Daily' => 'Diario',
+      'Stereo Tool is already installed (%s).' => 'Stereo Tool ya está instalado (%s).',
+      'Downloading and installing official Stereo Tool library (Thimeo)...' => 'Descargando e instalando la biblioteca oficial de Stereo Tool (Thimeo)...',
+      'Stereo Tool installed successfully (%s).' => 'Stereo Tool instalado con éxito (%s).',
+      'Failed to install Stereo Tool: %s' => 'Error al instalar Stereo Tool: %s',
+      'Installing official Stereo Tool library (Thimeo)...' => 'Instalando biblioteca oficial Stereo Tool (Thimeo)...',
+      'Stereo Tool installed (%s).' => 'Stereo Tool instalado (%s).',
+      'Stereo Tool could not be installed automatically: %s' => 'Stereo Tool no pudo instalarse automáticamente: %s',
     ),
   ),
 );

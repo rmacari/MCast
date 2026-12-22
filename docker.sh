@@ -720,20 +720,23 @@ PY
     docker exec mcast sh -c "printf '%s\n' '$TOKEN_GENERATED' > /var/azuracast/migration_token; chown azuracast:azuracast /var/azuracast/migration_token; chmod 600 /var/azuracast/migration_token" 2>/dev/null || true
   fi
   mcast_msg stereo_installing
-  docker exec -u azuracast mcast php -r '
-    require "/var/azuracast/www/vendor/autoload.php";
-    if (App\Radio\StereoTool::isInstalled()) {
-      echo "[OK] Stereo Tool already installed (" . (App\Radio\StereoTool::getVersion() ?? "active") . ").\n";
-      exit(0);
-    }
-    $res = App\Radio\StereoToolInstaller::installOfficialBinary();
-    if ($res["success"] ?? false) {
-      echo "[OK] " . ($res["message"] ?? "Stereo Tool installed successfully.") . "\n";
-      exit(0);
-    }
-    fwrite(STDERR, "[WARN] Stereo Tool could not be installed automatically: " . ($res["message"] ?? "unknown error") . "\n");
-    exit(0);
-  ' || true
+  local cli_ready=0
+  for _ in $(seq 1 30); do
+    if docker exec -u azuracast mcast azuracast_cli list >/dev/null 2>&1; then
+      cli_ready=1
+      break
+    fi
+    sleep 2
+  done
+  if [[ "$cli_ready" -eq 1 ]]; then
+    local st_rc=0
+    docker exec -u azuracast mcast azuracast_cli mcast:setup:stereo-tool || st_rc=$?
+    if [[ "$st_rc" -ne 0 ]]; then
+      echo "[WARN] Stereo Tool setup exited with code ${st_rc} (see diagnostic above). Continuing installation..."
+    fi
+  else
+    echo "[WARN] MCast CLI was not ready in time for Stereo Tool setup. You can run 'docker exec -u azuracast mcast azuracast_cli mcast:setup:stereo-tool' later."
+  fi
   .env --file .env get AZURACAST_HTTP_PORT >/dev/null 2>&1 || true
   local PUBLIC_HOST="${MCAST_PUBLIC_HOST:-}"
   if [[ -z "$PUBLIC_HOST" ]]; then

@@ -164,10 +164,12 @@ final class CreateDemoStationCommand extends CommandAbstract
         $presetPath = '/var/azuracast/www/resources/stereo_tool/mcast-default.sts';
         if (is_file($presetPath)) {
             if (!StereoTool::isInstalled()) {
-                $io->writeln('Instalando biblioteca oficial Stereo Tool (Thimeo)...');
-                $stResult = StereoToolInstaller::installOfficialBinary();
-                if (!($stResult['success'] ?? false)) {
-                    $io->warning('Stereo Tool não pôde ser instalado automaticamente: ' . ($stResult['message'] ?? 'erro desconhecido'));
+                $io->writeln(__('Installing official Stereo Tool library (Thimeo)...'));
+                try {
+                    $stVersion = StereoToolInstaller::installOfficialBinary();
+                    $io->writeln(sprintf(__('Stereo Tool installed (%s).'), $stVersion));
+                } catch (\Throwable $e) {
+                    $io->warning(sprintf(__('Stereo Tool could not be installed automatically: %s'), $e->getMessage()));
                 }
             }
             $tmpCopy = $station->getRadioTempDir() . '/mcast-default-' . uniqid('', true) . '.sts';

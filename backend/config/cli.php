@@ -24,6 +24,7 @@ return function (App\Event\BuildConsoleCommands $event) {
         'mcast:migrate:azuracast:inspect' => Command\Migrate\AzuraCastInspectCommand::class,
         'mcast:migrate:azuracast:job' => Command\Migrate\RunJobCommand::class,
         'mcast:setup:demo-station' => Command\Setup\CreateDemoStationCommand::class,
+        'mcast:setup:stereo-tool' => Command\Setup\InstallStereoToolCommand::class,
         'azuracast:queue:process' => Command\MessageQueue\ProcessCommand::class,
         'azuracast:queue:clear' => Command\MessageQueue\ClearCommand::class,
         'azuracast:settings:list' => Command\Settings\ListCommand::class,
