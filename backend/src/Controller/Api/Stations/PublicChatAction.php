@@ -206,7 +206,7 @@ final class PublicChatAction
         $station = $request->getStation();
         $cfg = $station->backend_config;
         if (!$cfg->public_chat_enabled) {
-            return $response->withStatus(403)->withJson(['error' => 'O chat ao vivo está desativado nesta estação.']);
+            return $response->withStatus(403)->withJson(['error' => __('Live chat is disabled on this station.')]);
         }
 
         $tz = $station->getTimezoneObject();
@@ -226,7 +226,7 @@ final class PublicChatAction
         $mute = $this->chatStore->isMuted($state, $ipHash);
         if (null !== $mute) {
             return $response->withStatus(403)->withJson([
-                'error' => 'Você foi silenciado temporariamente pela moderação da rádio.',
+                'error' => __('You have been temporarily muted by station moderation.'),
             ]);
         }
         $token = trim($request->getHeaderLine('X-Chat-Token'));
@@ -284,7 +284,7 @@ final class PublicChatAction
 
         if (null === $account && '' !== $rawAuthor && $this->accountStore->isNicknameReservedByOther($dir, $rawAuthor)) {
             return $response->withStatus(422)->withJson([
-                'error' => 'Este apelido está reservado por um ouvinte cadastrado. Escolha outro ou entre na sua conta.',
+                'error' => __('This nickname is reserved by a registered listener. Choose another or sign in to your account.'),
             ]);
         }
 
@@ -443,7 +443,7 @@ final class PublicChatAction
                     if (null !== $this->chatStore->isMuted($freshState, $ipHash)) {
                         return [
                             'status' => 403,
-                            'body' => ['error' => 'Você foi silenciado temporariamente pela moderação da rádio.'],
+                            'body' => ['error' => __('You have been temporarily muted by station moderation.')],
                         ];
                     }
 
@@ -724,7 +724,7 @@ final class PublicChatAction
 
         $updated = $this->chatStore->toggleReaction($station->getRadioConfigDir(), $msgId, $emoji, $actorKey);
         if (null === $updated) {
-            return $response->withStatus(400)->withJson(['error' => 'Mensagem ou reação inválida.']);
+            return $response->withStatus(400)->withJson(['error' => __('Invalid message or reaction.')]);
         }
         return $response->withJson(['ok' => true, 'message' => $updated]);
     }
@@ -829,7 +829,7 @@ final class PublicChatAction
         $duration = max(0, (int)($body['duration_seconds'] ?? 3600));
         $reason = trim((string)($body['reason'] ?? ''));
         if ('' === $ipHash) {
-            return $response->withStatus(400)->withJson(['error' => 'IP inválido para silenciar.']);
+            return $response->withStatus(400)->withJson(['error' => __('Invalid IP address to mute.')]);
         }
         $mute = $this->chatStore->muteIp($station->getRadioConfigDir(), $ipHash, $ipMasked, $duration, $reason);
         return $response->withJson(['ok' => true, 'mute' => $mute]);
@@ -847,7 +847,7 @@ final class PublicChatAction
         $station = $request->getStation();
         $queued = $this->chatStore->queueMessageForOnAir($station->getRadioConfigDir(), (int)($params['message_id'] ?? 0));
         if (null === $queued) {
-            return $response->withStatus(404)->withJson(['error' => 'Mensagem não encontrada.']);
+            return $response->withStatus(404)->withJson(['error' => __('Message not found.')]);
         }
         return $response->withJson(['ok' => true, 'message' => PublicChatStore::serializeAdminMessage($queued)]);
     }
@@ -1092,7 +1092,7 @@ final class PublicChatAction
             : [];
         $nameMod = (new \App\Service\AiAnnouncers\RequestModerationService())->validateName($rawNick, $blockedTerms, $autoFilter);
         if (!$nameMod['ok']) {
-            return $response->withStatus(422)->withJson(['error' => 'Este apelido não é permitido pela moderação da rádio.']);
+            return $response->withStatus(422)->withJson(['error' => __('This nickname is not allowed by station moderation.')]);
         }
 
         $requireVerify = (bool)$station->backend_config->public_chat_require_email_verification;
@@ -1100,7 +1100,7 @@ final class PublicChatAction
         if ($requireVerify) {
             if (!$this->mail->isEnabled()) {
                 return $response->withStatus(503)->withJson([
-                    'error' => 'A verificação de e-mail está ativa nesta rádio, mas o envio de e-mail (SMTP) não está configurado.',
+                    'error' => __('Email verification is enabled on this station, but email delivery (SMTP) is not configured.'),
                 ]);
             }
             $siteCfg = $this->siteStore->readConfig($station);
@@ -1113,7 +1113,7 @@ final class PublicChatAction
             }
             if ('' === $verifyBaseUrl) {
                 return $response->withStatus(503)->withJson([
-                    'error' => 'Configure a URL pública do site ou a Base URL do sistema para usar a verificação de e-mail.',
+                    'error' => __('Configure the site Public URL or system Base URL to use email verification.'),
                 ]);
             }
         }
@@ -1179,13 +1179,13 @@ final class PublicChatAction
         $token = trim($request->getHeaderLine('X-Chat-Token'));
         $account = '' !== $token ? $this->accountStore->findByToken($dir, $token) : null;
         if (null === $account) {
-            return $response->withStatus(401)->withJson(['error' => 'Faça login para reenviar a confirmação.']);
+            return $response->withStatus(401)->withJson(['error' => __('Sign in to resend the confirmation email.')]);
         }
         if (!empty($account['email_verified'])) {
-            return $response->withJson(['ok' => true, 'message' => 'Seu e-mail já está confirmado.']);
+            return $response->withJson(['ok' => true, 'message' => __('Your email is already verified.')]);
         }
         if (!$this->mail->isEnabled()) {
-            return $response->withStatus(503)->withJson(['error' => 'O envio de e-mail não está configurado nesta rádio.']);
+            return $response->withStatus(503)->withJson(['error' => __('Email delivery is not configured on this station.')]);
         }
         $siteCfg = $this->siteStore->readConfig($station);
         $verifyBaseUrl = rtrim(trim((string)($siteCfg['hosting']['public_url'] ?? '')), '/');
@@ -1196,11 +1196,11 @@ final class PublicChatAction
             }
         }
         if ('' === $verifyBaseUrl) {
-            return $response->withStatus(503)->withJson(['error' => 'Configure a URL pública do site ou a Base URL do sistema para usar a verificação de e-mail.']);
+            return $response->withStatus(503)->withJson(['error' => __('Configure the site Public URL or system Base URL to use email verification.')]);
         }
         $ver = $this->accountStore->createEmailVerificationToken($dir, (string)$account['id']);
         if (!is_array($ver) || '' === ($ver['token'] ?? '')) {
-            return $response->withStatus(400)->withJson(['error' => 'Não foi possível gerar novo link de confirmação.']);
+            return $response->withStatus(400)->withJson(['error' => __('Could not generate a new confirmation link.')]);
         }
         $verifyLink = $verifyBaseUrl . '/api/station/' . $station->id . '/chat/auth/verify-email?token=' . urlencode($ver['token']);
         $msg = $this->mail->createMessage();
@@ -1208,7 +1208,7 @@ final class PublicChatAction
         $msg->subject('Confirme seu e-mail no chat — ' . $station->name);
         $msg->text("Olá, {$ver['nickname']}!\n\nClique no link abaixo para confirmar seu e-mail:\n{$verifyLink}\n\nEste link expira em 24 horas.");
         $this->mail->send($msg);
-        return $response->withJson(['ok' => true, 'message' => 'Novo e-mail de confirmação enviado.']);
+        return $response->withJson(['ok' => true, 'message' => __('New confirmation email sent.')]);
     }
 
     public function publicAuthForgotAction(ServerRequest $request, Response $response): ResponseInterface
@@ -1226,7 +1226,7 @@ final class PublicChatAction
             return $generic;
         }
         if (!$this->mail->isEnabled()) {
-            return $response->withStatus(503)->withJson(['error' => 'O envio de e-mail não está configurado nesta rádio.']);
+            return $response->withStatus(503)->withJson(['error' => __('Email delivery is not configured on this station.')]);
         }
 
         $dir = $station->getRadioConfigDir();
@@ -1241,7 +1241,7 @@ final class PublicChatAction
             if ('' === $publicUrl) {
                 $sysBase = trim((string)($request->getSettings()->base_url ?? ''));
                 if ('' === $sysBase) {
-                    return $response->withStatus(503)->withJson(['error' => 'Configure a URL pública do site ou a Base URL do sistema para usar a recuperação de senha.']);
+                    return $response->withStatus(503)->withJson(['error' => __('Configure the site Public URL or system Base URL to use password recovery.')]);
                 }
                 if (!preg_match('#^https?://#i', $sysBase)) {
                     $sysBase = 'https://' . $sysBase;
@@ -1272,7 +1272,7 @@ final class PublicChatAction
             $this->mail->send($message);
         } catch (\Throwable $e) {
             error_log('MCast chat password reset email failed: ' . $e->getMessage());
-            return $response->withStatus(503)->withJson(['error' => 'Não foi possível enviar o e-mail agora. Tente novamente em instantes.']);
+            return $response->withStatus(503)->withJson(['error' => __('Could not send the email right now. Please try again shortly.')]);
         }
 
         return $generic;
@@ -1362,7 +1362,7 @@ final class PublicChatAction
             : [];
         $nameMod = (new \App\Service\AiAnnouncers\RequestModerationService())->validateName($rawNick, $blockedTerms, $autoFilter);
         if (!$nameMod['ok']) {
-            return $response->withStatus(422)->withJson(['error' => 'Este apelido não é permitido pela moderação da rádio.']);
+            return $response->withStatus(422)->withJson(['error' => __('This nickname is not allowed by station moderation.')]);
         }
 
         $result = $this->accountStore->changeNickname(
@@ -1422,7 +1422,7 @@ final class PublicChatAction
             isset($body['emoji']) ? (string)$body['emoji'] : null
         );
         if (null === $user) {
-            return $response->withStatus(401)->withJson(['error' => 'Sessão inválida. Faça login novamente.']);
+            return $response->withStatus(401)->withJson(['error' => __('Invalid session. Please sign in again.')]);
         }
         $user['avatar_url'] = $this->resolveAccountAvatarUrl($station, $user, $this->resolveRequestOrigin($request));
         return $response->withJson(['ok' => true, 'user' => $user]);
@@ -1435,7 +1435,7 @@ final class PublicChatAction
         $dir = $station->getRadioConfigDir();
         $account = '' !== $token ? $this->accountStore->findByToken($dir, $token) : null;
         if (null === $account) {
-            return $response->withStatus(401)->withJson(['error' => 'Faça login para enviar uma foto.']);
+            return $response->withStatus(401)->withJson(['error' => __('Sign in to upload a photo.')]);
         }
         $bin = null;
         $uploadedFiles = $request->getUploadedFiles();
@@ -1455,14 +1455,14 @@ final class PublicChatAction
             }
         }
         if (null === $bin || '' === $bin) {
-            return $response->withStatus(422)->withJson(['error' => 'Envie uma imagem PNG, JPG ou WebP válida.']);
+            return $response->withStatus(422)->withJson(['error' => __('Please upload a valid PNG, JPG, or WebP image.')]);
         }
         if (strlen($bin) > 4 * 1024 * 1024) {
-            return $response->withStatus(422)->withJson(['error' => 'A imagem deve ter no máximo 4 MB.']);
+            return $response->withStatus(422)->withJson(['error' => __('The image must be at most 4 MB.')]);
         }
         $img = @imagecreatefromstring($bin);
         if (false === $img) {
-            return $response->withStatus(422)->withJson(['error' => 'Não foi possível ler a imagem enviada.']);
+            return $response->withStatus(422)->withJson(['error' => __('Could not read the uploaded image.')]);
         }
         $w = imagesx($img);
         $h = imagesy($img);
