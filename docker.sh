@@ -512,7 +512,10 @@ install() {
 
   setup-release
 
-  run-installer "$@"
+  if ! run-installer "$@"; then
+    echo "[ERRO] O assistente de configuração inicial falhou. Instalação abortada."
+    exit 1
+  fi
 
   # Installer creates a file at docker-compose.new.yml; copy it to the main spot.
   if [[ -s docker-compose.new.yml ]]; then
@@ -533,9 +536,18 @@ install() {
     .env --file .env set AZURACAST_PODMAN_MODE=true
   fi
 
-  dc pull
+  if ! dc pull; then
+    echo "[ERRO] Falha ao baixar a imagem Docker do MCast. Instalação abortada."
+    exit 1
+  fi
 
-  dc run --rm web -- azuracast_install "$@"
+  local setup_rc=0
+  dc run --rm web -- azuracast_install "$@" || setup_rc=$?
+  if [[ "$setup_rc" -ne 0 ]]; then
+    echo "[ERRO] A inicialização do banco/sistema (azuracast_install) falhou com código ${setup_rc}."
+    echo "       Os containers não foram iniciados para evitar estado parcial. Verifique o erro acima."
+    exit "$setup_rc"
+  fi
 
   # Only stage ports and offer migration when the local AzuraCast is actually running.
   # A fresh install, or a stopped AzuraCast, follows the normal MCast install.

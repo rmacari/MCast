@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Command;
 
+use App\Container\EntityManagerAwareTrait;
 use App\Container\EnvironmentAwareTrait;
 use App\Container\SettingsAwareTrait;
 use App\Entity\Repository\StorageLocationRepository;
@@ -20,6 +21,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 final class SetupCommand extends CommandAbstract
 {
+    use EntityManagerAwareTrait;
     use EnvironmentAwareTrait;
     use SettingsAwareTrait;
 
@@ -68,10 +70,21 @@ final class SetupCommand extends CommandAbstract
 
         $io->section(__('Running Database Migrations'));
 
-        $this->runCommand(
+        $migrateExit = $this->runCommand(
             $output,
             'azuracast:setup:migrate'
         );
+
+        if (0 !== $migrateExit) {
+            $io->error(sprintf('Database migrations failed with exit code %d.', $migrateExit));
+            return $migrateExit;
+        }
+
+        // Reset DBAL connection after DDL migrations: MariaDB implicitly commits DDL,
+        // which can leave Doctrine DBAL with a stale transactionNestingLevel and trigger
+        // "1305 SAVEPOINT DOCTRINE_2/3 does not exist" on the next flush().
+        $this->em->clear();
+        $this->em->getConnection()->close();
 
         $io->newLine();
         $io->section(__('Reload System Data'));
