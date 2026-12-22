@@ -262,12 +262,33 @@ final class Station implements Stringable, IdentifiableEntityInterface
         ]);
     }
 
+    public const string DEMO_DEFAULT_DESCRIPTION = 'MCast Demo station (CC BY 4.0 music by Kevin MacLeod — incompetech.com).';
+    public const string DEMO_LEGACY_PT_DESCRIPTION = 'Estação de demonstração MCast (músicas CC BY 4.0 por Kevin MacLeod — incompetech.com).';
+
     #[
         OA\Property(example: "A sample radio station."),
         ORM\Column(type: 'text', nullable: true),
         Serializer\Groups([EntityGroupsInterface::GROUP_GENERAL, EntityGroupsInterface::GROUP_ALL])
     ]
     public ?string $description = null;
+
+    public function getLocalizedDescription(): ?string
+    {
+        $desc = $this->description;
+        if (null === $desc) {
+            return null;
+        }
+
+        $trimmed = trim($desc);
+        if (
+            $trimmed === self::DEMO_DEFAULT_DESCRIPTION
+            || $trimmed === self::DEMO_LEGACY_PT_DESCRIPTION
+        ) {
+            return __(self::DEMO_DEFAULT_DESCRIPTION);
+        }
+
+        return $desc;
+    }
 
     #[
         OA\Property(example: "https://demo.azuracast.com/"),

@@ -81,7 +81,7 @@ final class PlayerAction implements SingleActionInterface
 
         $props = [
             'stationName' => $station->name,
-            'stationDescription' => $station->description ?? '',
+            'stationDescription' => $station->getLocalizedDescription() ?? '',
             'extraListeners' => $playerProps['extraListeners'],
             'enableRequests' => $station->enable_requests,
             'enableOnDemand' => $station->enable_on_demand,

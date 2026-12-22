@@ -24,7 +24,7 @@ final class AppManifestAction implements SingleActionInterface
         $manifest = [
             'name' => $station->name . ' - MCast',
             'short_name' => $station->name,
-            'description' => $station->description,
+            'description' => $station->getLocalizedDescription(),
             'scope' => '/public/',
             'start_url' => '.',
             'display' => 'standalone',

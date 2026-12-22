@@ -43,7 +43,7 @@ final class SiteStore
     public function getDefaultConfig(Station $station): array
     {
         $name = trim((string)$station->name) ?: 'Minha Rádio';
-        $desc = trim((string)$station->description) ?: 'Música, informação e companhia ao vivo 24 horas.';
+        $desc = trim((string)$station->getLocalizedDescription()) ?: 'Música, informação e companhia ao vivo 24 horas.';
 
         return [
             'site_name' => $name,

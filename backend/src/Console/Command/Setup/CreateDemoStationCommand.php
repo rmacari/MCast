@@ -110,7 +110,7 @@ final class CreateDemoStationCommand extends CommandAbstract
         $station = new Station();
         $station->name = 'MCast Demo';
         $station->short_name = 'mcast_demo';
-        $station->description = 'Estação de demonstração MCast (músicas CC BY 4.0 por Kevin MacLeod — incompetech.com).';
+        $station->description = Station::DEMO_DEFAULT_DESCRIPTION;
         $station->radio_base_dir = $baseDir;
         $station->is_enabled = true;
         $station->enable_autodj = true;

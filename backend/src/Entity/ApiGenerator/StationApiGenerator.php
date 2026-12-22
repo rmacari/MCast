@@ -31,7 +31,7 @@ final readonly class StationApiGenerator
         $response->id = $station->id;
         $response->name = $station->name;
         $response->shortcode = $station->short_name;
-        $response->description = (string)$station->description;
+        $response->description = (string)$station->getLocalizedDescription();
         $response->frontend = $station->frontend_type->value;
         $response->backend = $station->backend_type->value;
         $response->timezone = $station->timezone;

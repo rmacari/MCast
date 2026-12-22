@@ -35,7 +35,7 @@ final class GetDashboardAction implements SingleActionInterface
             id: $station->id,
             name: $station->name,
             shortName: $station->short_name,
-            description: $station->description,
+            description: $station->getLocalizedDescription(),
             isEnabled: $station->is_enabled,
             hasStarted: $station->has_started,
             needsRestart: $station->needs_restart,
