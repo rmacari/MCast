@@ -470,6 +470,60 @@ run-installer() {
   return "$installer_rc"
 }
 
+mcast_get_lang() {
+  local raw="${MCAST_LANG:-}"
+  if [[ -z "$raw" && -f azuracast.env ]]; then
+    raw="$(grep -E '^LANG=' azuracast.env 2>/dev/null | head -n 1 | cut -d= -f2- | tr -d '"'\'' ' || true)"
+  fi
+  case "$raw" in
+    pt_*|PT_*|pt-*) echo "pt" ;;
+    es_*|ES_*|es-*) echo "es" ;;
+    *) echo "en" ;;
+  esac
+}
+
+mcast_msg() {
+  local key="$1"
+  local lang
+  lang="$(mcast_get_lang)"
+  case "${lang}:${key}" in
+    pt:installer_failed) echo "[ERRO] O assistente de configuração inicial falhou. Instalação abortada." ;;
+    es:installer_failed) echo "[ERROR] El asistente de configuración inicial falló. Instalación abortada." ;;
+    en:installer_failed) echo "[ERROR] Initial setup wizard failed. Installation aborted." ;;
+    pt:pull_failed) echo "[ERRO] Falha ao baixar a imagem Docker do MCast. Instalação abortada." ;;
+    es:pull_failed) echo "[ERROR] Error al descargar la imagen Docker de MCast. Instalación abortada." ;;
+    en:pull_failed) echo "[ERROR] Failed to pull MCast Docker image. Installation aborted." ;;
+    pt:setup_failed_1) echo "[ERRO] A inicialização do banco/sistema (azuracast_install) falhou com código ${2:-1}." ;;
+    es:setup_failed_1) echo "[ERROR] La inicialización de la base de datos/sistema (azuracast_install) falló con código ${2:-1}." ;;
+    en:setup_failed_1) echo "[ERROR] Database/system initialization (azuracast_install) failed with exit code ${2:-1}." ;;
+    pt:setup_failed_2) echo "       Os containers não foram iniciados para evitar estado parcial. Verifique o erro acima." ;;
+    es:setup_failed_2) echo "       Los contenedores no se iniciaron para evitar un estado parcial. Revisa el error anterior." ;;
+    en:setup_failed_2) echo "        Containers were not started to avoid partial state. Check the error above." ;;
+    pt:stereo_installing) echo "Instalando biblioteca oficial Stereo Tool (Thimeo) para processamento de áudio (aguarde o download)..." ;;
+    es:stereo_installing) echo "Instalando biblioteca oficial Stereo Tool (Thimeo) para procesamiento de audio (espere la descarga)..." ;;
+    en:stereo_installing) echo "Installing official Stereo Tool library (Thimeo) for audio processing (please wait for download)..." ;;
+    pt:migrate_prompt) echo "Deseja migrar uma estação do AzuraCast existente neste servidor?" ;;
+    es:migrate_prompt) echo "¿Desea migrar una emisora de AzuraCast existente en este servidor?" ;;
+    en:migrate_prompt) echo "Migrate an existing AzuraCast station on this server?" ;;
+    pt:demo_prompt) echo "Criar uma estação de demonstração (MCast Demo)?" ;;
+    es:demo_prompt) echo "¿Crear una emisora de demostración (MCast Demo)?" ;;
+    en:demo_prompt) echo "Create a demo station (MCast Demo)?" ;;
+    pt:demo_waiting) echo "Aguardando o MCast inicializar completamente antes de criar a estação de demonstração..." ;;
+    es:demo_waiting) echo "Esperando a que MCast termine de inicializarse antes de crear la emisora de demostración..." ;;
+    en:demo_waiting) echo "Waiting for MCast to finish initializing before creating the demo station..." ;;
+    pt:demo_creating) echo "Criando estação de demonstração 'MCast Demo' (10 faixas CC BY 4.0, sem vinhetas/TTS)..." ;;
+    es:demo_creating) echo "Creando emisora de demostración 'MCast Demo' (10 pistas CC BY 4.0, sin jingles/TTS)..." ;;
+    en:demo_creating) echo "Creating 'MCast Demo' station (10 CC BY 4.0 tracks, no jingles/TTS)..." ;;
+    pt:demo_live) echo "Estação 'MCast Demo' no ar com áudio decodificável confirmado no Icecast!" ;;
+    es:demo_live) echo "¡Emisora 'MCast Demo' al aire con audio decodificable confirmado en Icecast!" ;;
+    en:demo_live) echo "'MCast Demo' station is live with decodable audio confirmed on Icecast!" ;;
+    pt:demo_initializing) echo "[AVISO] Estação 'MCast Demo' criada, mas o áudio ainda está inicializando no Icecast. Verifique em ${2:-}" ;;
+    es:demo_initializing) echo "[AVISO] Emisora 'MCast Demo' creada, pero el audio aún se está inicializando en Icecast. Verifica en ${2:-}" ;;
+    en:demo_initializing) echo "[WARN] 'MCast Demo' station created, but Icecast audio is still initializing. Check at ${2:-}" ;;
+    *) echo "$key" ;;
+  esac
+}
+
 #
 # Run the initial installer of Docker and AzuraCast.
 # Usage: ./docker.sh install
@@ -519,7 +573,7 @@ install() {
   setup-release
 
   if ! run-installer "$@"; then
-    echo "[ERROR] Initial setup wizard failed. Installation aborted."
+    mcast_msg installer_failed
     exit 1
   fi
 
@@ -543,15 +597,15 @@ install() {
   fi
 
   if ! dc pull; then
-    echo "[ERROR] Failed to pull MCast Docker image. Installation aborted."
+    mcast_msg pull_failed
     exit 1
   fi
 
   local setup_rc=0
   dc run --rm web -- azuracast_install "$@" || setup_rc=$?
   if [[ "$setup_rc" -ne 0 ]]; then
-    echo "[ERROR] Database/system initialization (azuracast_install) failed with exit code ${setup_rc}."
-    echo "        Containers were not started to avoid partial state. Check the error above."
+    mcast_msg setup_failed_1 "$setup_rc"
+    mcast_msg setup_failed_2
     exit "$setup_rc"
   fi
 
@@ -665,7 +719,7 @@ PY
     TOKEN_GENERATED=$(openssl rand -hex 24 2>/dev/null || date +%s%N)
     docker exec mcast sh -c "printf '%s\n' '$TOKEN_GENERATED' > /var/azuracast/migration_token; chown azuracast:azuracast /var/azuracast/migration_token; chmod 600 /var/azuracast/migration_token" 2>/dev/null || true
   fi
-  echo "Installing official Stereo Tool library (Thimeo) for audio processing (please wait for download)..."
+  mcast_msg stereo_installing
   docker exec -u azuracast mcast php -r '
     require "/var/azuracast/www/vendor/autoload.php";
     if (App\Radio\StereoTool::isInstalled()) {
@@ -700,7 +754,7 @@ PY
 
   local did_migrate=0
   if [[ "$HAS_AZURACAST_RUNNING" -eq 1 && -x ./migrate-from-azuracast.sh ]]; then
-    if ask "Migrate an existing AzuraCast station on this server?" N; then
+    if ask "$(mcast_msg migrate_prompt)" N; then
       did_migrate=1
       ./migrate-from-azuracast.sh
     fi
@@ -714,11 +768,11 @@ PY
     local create_demo=0
     if [[ "${MCAST_CREATE_DEMO:-}" == "0" ]]; then
       create_demo=0
-    elif [[ "${MCAST_CREATE_DEMO:-}" == "1" ]] || ask "Create a demo station (MCast Demo)?" Y; then
+    elif [[ "${MCAST_CREATE_DEMO:-}" == "1" ]] || ask "$(mcast_msg demo_prompt)" Y; then
       create_demo=1
     fi
     if [[ "$create_demo" -eq 1 ]]; then
-      echo "Waiting for MCast to finish initializing before creating the demo station..."
+      mcast_msg demo_waiting
       local api_ready=0
       for _ in $(seq 1 45); do
         if docker exec mcast curl -fsS --max-time 2 http://127.0.0.1/api/status >/dev/null 2>&1 \
@@ -731,7 +785,7 @@ PY
       if [[ "$api_ready" -ne 1 ]]; then
         echo "[WARN] MCast is still initializing; try running 'docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty' shortly."
       else
-        echo "Creating 'MCast Demo' station (10 CC BY 4.0 tracks, no jingles/TTS)..."
+        mcast_msg demo_creating
         if docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty; then
         local audio_ok=0
         for _ in $(seq 1 10); do
@@ -756,13 +810,13 @@ PY
           sleep 2
         done
         if [[ "$audio_ok" -eq 1 ]]; then
-          echo "'MCast Demo' station is live with decodable audio confirmed on Icecast!"
+          mcast_msg demo_live
           echo "  Panel: ${PUBLIC_URL}/"
           echo "  Public listener page: ${PUBLIC_URL}/public/mcast_demo"
           echo "  Stream (web proxy): ${PUBLIC_URL}/listen/mcast_demo/radio.mp3"
           echo "  Direct stream (Icecast): http://${PUBLIC_HOST}:${MCAST_STREAM:-8000}/radio.mp3"
         else
-          echo "[WARN] 'MCast Demo' station created, but Icecast audio is still initializing. Check at ${PUBLIC_URL}/"
+          mcast_msg demo_initializing "${PUBLIC_URL}/"
         fi
       fi
       fi
