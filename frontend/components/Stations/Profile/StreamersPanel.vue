@@ -14,9 +14,9 @@
                         id="hdr_streamers"
                         class="mcast-ctrl-title mb-0"
                     >
-                        {{ $gettext('Ao Vivo / DJs') }}
+                        {{ $gettext('Live / DJs') }}
                     </h3>
-                    <div class="mcast-ctrl-sub">{{ $gettext('Substitui o AutoDJ') }}</div>
+                    <div class="mcast-ctrl-sub">{{ $gettext('Overrides AutoDJ') }}</div>
                 </div>
             </div>
             <span
@@ -24,12 +24,12 @@
                 :class="stationData.enableStreamers ? 'is-on' : 'is-off'"
             >
                 <span class="mcast-status-dot"/>
-                {{ stationData.enableStreamers ? $gettext('Ativo') : $gettext('Inativo') }}
+                {{ stationData.enableStreamers ? $gettext('Active') : $gettext('Inactive') }}
             </span>
         </div>
 
         <div class="mcast-ctrl-meta">
-            {{ stationData.enableStreamers ? $gettext('Estúdio externo / DJs ao vivo liberados (assume o ar)') : $gettext('Ative para DJs ou estúdio externo assumirem o ar por completo') }}
+            {{ stationData.enableStreamers ? $gettext('External studio / live DJs enabled (takes over on air)') : $gettext('Enable for DJs or external studio to take over on air completely') }}
         </div>
 
         <div

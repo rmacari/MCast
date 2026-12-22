@@ -24,12 +24,12 @@
                 :class="stationData.enableRequests ? 'is-on' : 'is-off'"
             >
                 <span class="mcast-status-dot"/>
-                {{ stationData.enableRequests ? $gettext('Ativo') : $gettext('Inativo') }}
+                {{ stationData.enableRequests ? $gettext('Active') : $gettext('Inactive') }}
             </span>
         </div>
 
         <div class="mcast-ctrl-meta">
-            {{ stationData.enableRequests ? $gettext('Ouvintes podem pedir músicas pelo player') : $gettext('Pedidos desativados no player público') }}
+            {{ stationData.enableRequests ? $gettext('Listeners can request songs from the player') : $gettext('Song requests disabled on the public player') }}
         </div>
 
         <div

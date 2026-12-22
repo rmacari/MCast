@@ -87,7 +87,7 @@
             <div class="modal-content border" style="background: var(--mc-surface); border-color: var(--mc-border) !important;">
                 <div class="modal-header" style="border-color: var(--mc-border);">
                     <h5 class="modal-title mb-0 fw-bold">
-                        {{ $gettext('Credenciais de Transmissão') }} — {{ frontendName }}
+                        {{ $gettext('Broadcast Credentials') }} — {{ frontendName }}
                     </h5>
                     <button
                         type="button"

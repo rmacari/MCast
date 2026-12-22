@@ -30,7 +30,7 @@
         </div>
 
         <div class="mcast-ctrl-meta">
-            {{ stationData.useManualAutoDj ? $gettext('Modo manual ativo') : $gettext('Programação automática ativa') }}
+            {{ stationData.useManualAutoDj ? $gettext('Modo manual ativo') : $gettext('Automatic scheduling active') }}
         </div>
 
         <div

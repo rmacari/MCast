@@ -1,11 +1,11 @@
 <template>
     <tab
-        :label="$gettext('Ao Vivo / DJs')"
+        :label="$gettext('Live / DJs')"
         :item-header-class="tabClassWithBackend"
     >
         <form-fieldset v-if="isBackendEnabled">
             <template #label>
-                {{ $gettext('Ao Vivo / DJs') }}
+                {{ $gettext('Live / DJs') }}
             </template>
 
             <div class="row g-3 mb-3">

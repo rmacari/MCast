@@ -30,10 +30,10 @@
                         class="mcast-clive-pill text-decoration-none"
                         :class="isCliveBypass ? 'is-bypass' : (isCliveOn ? 'is-on' : 'is-off')"
                         :title="isCliveBypass
-                            ? $gettext('Clive em Auto-Bypass — áudio no processamento interno (Stereo Tool)')
+                            ? $gettext('Clive in Auto-Bypass — audio on internal processing (Stereo Tool)')
                             : (isCliveOn
-                                ? $gettext('Áudio sendo processado pelo Clive Audio Processor')
-                                : $gettext('Processamento de áudio Clive desligado'))"
+                                ? $gettext('Audio being processed by Clive Audio Processor')
+                                : $gettext('Clive audio processing off'))"
                     >
                         <span class="mcast-clive-led" aria-hidden="true" />
                         <span>{{ cliveBadgeLabel }}</span>
@@ -80,7 +80,7 @@
                     </div>
                     <div class="small text-body text-break">{{ aiAlert.error }}</div>
                     <div v-if="aiAlert.created_at" class="text-danger-emphasis opacity-75" style="font-size: 0.72rem;">
-                        {{ $gettext('Última tentativa:') }} {{ aiAlert.created_at }} · {{ $gettext('Some automaticamente ao gerar a próxima fala.') }}
+                        {{ $gettext('Last attempt:') }} {{ aiAlert.created_at }} · {{ $gettext('Clears automatically when the next speech is generated.') }}
                     </div>
                 </div>
             </div>
@@ -587,7 +587,7 @@ const testAndClearAiAlert = async () => {
         aiAlert.value = null;
     } catch (e: unknown) {
         const err = e as { response?: { data?: { error?: string } } };
-        const msg = err?.response?.data?.error || $gettext("A IA ainda está retornando erro.");
+        const msg = err?.response?.data?.error || $gettext("AI is still returning an error.");
         if (aiAlert.value) {
             aiAlert.value = { ...aiAlert.value, error: msg };
         }
@@ -638,7 +638,7 @@ const langListeners = computed(() => {
 const { vLightbox } = useLightbox();
 
 const doSkipSong = useMakeApiCall(backendSkipSongUri, {
-    title: $gettext("Pular música atual?"),
+    title: $gettext("Skip current song?"),
     confirmButtonText: $gettext("Skip Song"),
 });
 

@@ -49,7 +49,7 @@
                         <template v-if="loadingIntro">{{ $gettext('Carregando...') }}</template>
                         <template v-else-if="!hasCurrentMedia">{{ $gettext('Sem arquivo') }}</template>
                         <template v-else-if="introSource === 'manual'">{{ $gettext('Manual (protegido)') }}</template>
-                        <template v-else-if="introSource === 'auto'">{{ $gettext('Automático') }}</template>
+                        <template v-else-if="introSource === 'auto'">{{ $gettext('Automatic') }}</template>
                         <template v-else>{{ $gettext('Opcional (0–120s)') }}</template>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                             <div class="text-body-secondary">
                                 {{
                                     selectedArtPreview
-                                        ? $gettext('Será gravada na biblioteca e no arquivo MP3 ao salvar.')
+                                        ? $gettext('Will be saved to the library and MP3 file upon saving.')
                                         : $gettext('Clique na capa para enviar uma imagem ou use a busca online.')
                                 }}
                             </div>
@@ -163,7 +163,7 @@
                             for="update_metadata_save_to_file"
                             class="form-check-label small"
                         >
-                            {{ $gettext('Salvar correção também no arquivo da biblioteca') }}
+                            {{ $gettext('Also save correction to the library file') }}
                         </label>
                     </div>
                 </div>
@@ -346,7 +346,7 @@ const searchAlbumArt = async () => {
         });
         artResults.value = data?.results ?? [];
         if (!artResults.value.length) {
-            notifyError($gettext("Nenhuma capa encontrada online para esta música."));
+            notifyError($gettext("No album art found online for this song."));
         }
     } catch {
         notifyError($gettext("Erro ao buscar capas online."));

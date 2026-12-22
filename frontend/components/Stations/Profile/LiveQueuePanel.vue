@@ -93,7 +93,7 @@
                             type="button"
                             class="btn btn-sm btn-primary rounded-circle p-0 d-inline-flex align-items-center justify-content-center flex-shrink-0"
                             style="width: 28px; height: 28px; font-size: 0.7rem; background-color: var(--mc-primary, #ff5a1f); border-color: var(--mc-primary, #ff5a1f); color: #ffffff;"
-                            :title="playingKey === itemKey(item, idx) ? $gettext('Parar prévia') : $gettext('Ouvir prévia do áudio')"
+                            :title="playingKey === itemKey(item, idx) ? $gettext('Stop preview') : $gettext('Listen to audio preview')"
                             @click="togglePreview(item, idx)"
                         >
                             {{ playingKey === itemKey(item, idx) ? '■' : '▶' }}
@@ -126,7 +126,7 @@
                                     class="btn btn-sm btn-outline-primary rounded-circle p-0 d-inline-flex align-items-center justify-content-center flex-shrink-0"
                                     style="width: 22px; height: 22px; font-size: 0.65rem;"
                                     :aria-label="playingKey === 'mixed-' + item.mcast_mixed_voice.id ? $gettext('Stop mixed voice preview') : $gettext('Play mixed voice preview')"
-                                    :title="playingKey === 'mixed-' + item.mcast_mixed_voice.id ? $gettext('Parar prévia') : $gettext('Ouvir prévia da locução')"
+                                    :title="playingKey === 'mixed-' + item.mcast_mixed_voice.id ? $gettext('Stop preview') : $gettext('Listen to voiceover preview')"
                                     @click="toggleMixedPreview(item.mcast_mixed_voice)"
                                 >
                                     {{ playingKey === 'mixed-' + item.mcast_mixed_voice.id ? '■' : '▶' }}
@@ -147,7 +147,7 @@
                                     class="btn btn-sm btn-outline-warning rounded-circle p-0 d-inline-flex align-items-center justify-content-center flex-shrink-0"
                                     style="width: 22px; height: 22px; font-size: 0.7rem; line-height: 1;"
                                     :disabled="busy || regeneratingId === item.mcast_mixed_voice.id"
-                                    title="Regerar áudio desta locução"
+                                    title="Regenerate audio for this voiceover"
                                     @click="regenerateMixedVoice(item.mcast_mixed_voice)"
                                 >
                                     <span v-if="regeneratingId === item.mcast_mixed_voice.id" class="spinner-border spinner-border-sm" style="width: 10px; height: 10px;" role="status" aria-hidden="true" />
@@ -159,8 +159,8 @@
                                     class="btn btn-sm btn-outline-danger rounded-circle p-0 d-inline-flex align-items-center justify-content-center flex-shrink-0"
                                     style="width: 22px; height: 22px; font-size: 0.7rem; line-height: 1;"
                                     :disabled="busy"
-                                    :aria-label="$gettext('Remover locução anexada')"
-                                    :title="$gettext('Remover apenas a locução (mantém a música na fila)')"
+                                    :aria-label="$gettext('Remove attached voiceover')"
+                                    :title="$gettext('Remove voiceover only (keeps song in queue)')"
                                     @click="removeMixedVoice(item)"
                                 >
                                     ✕
@@ -189,7 +189,7 @@
                                 type="button"
                                 class="btn btn-sm btn-outline-warning py-0 px-2"
                                 :disabled="busy || regeneratingId === item.ai_intervention_id"
-                                :title="$gettext('Regerar áudio desta locução')"
+                                :title="$gettext('Regenerate audio for this voiceover')"
                                 @click="regenerateQueueIntervention(item.ai_intervention_id)"
                             >
                                 <span v-if="regeneratingId === item.ai_intervention_id" class="spinner-border spinner-border-sm me-1" style="width: 10px; height: 10px;" role="status" aria-hidden="true" />
@@ -200,10 +200,10 @@
                                 type="button"
                                 class="btn btn-sm btn-outline-primary py-0 px-2"
                                 :disabled="busy"
-                                :title="$gettext('Substituir este áudio mantendo a posição na fila')"
+                                :title="$gettext('Replace this audio keeping its queue position')"
                                 @click="openReplacePicker(item)"
                             >
-                                ⇄ {{ $gettext('Substituir') }}
+                                ⇄ {{ $gettext('Replace') }}
                             </button>
                             <button
                                 type="button"
@@ -239,8 +239,8 @@
         <media-browser-modal
             ref="$mediaBrowser"
             mode="file"
-            :title="replacingItem ? $gettext('Substituir Áudio na Fila') : $gettext('Add Audio to Live Queue')"
-            :confirm-label="replacingItem ? '⇄ ' + $gettext('Substituir') : $gettext('Incluir na Fila')"
+            :title="replacingItem ? $gettext('Replace Audio in Queue') : $gettext('Add Audio to Live Queue')"
+            :confirm-label="replacingItem ? '⇄ ' + $gettext('Replace') : $gettext('Add to Queue')"
             :secondary-confirm-label="replacingItem ? undefined : ('⚡ ' + $gettext('Tocar em Seguida'))"
             @select="onModalSelect"
             @select-secondary="onPlayNext"
@@ -517,7 +517,7 @@ const playDirectAudio = async (url: string, key: string) => {
                 stopPreview();
                 notifyError(
                     status === 404
-                        ? $gettext("Áudio da locução não encontrado (404). Clique em Regerar.")
+                        ? $gettext("Voiceover audio not found (404). Click Regenerate.")
                         : $gettext("Could not play audio preview.") + (status ? ` (HTTP ${status})` : ""),
                 );
             }
@@ -604,11 +604,11 @@ const onReplaceInQueue = async (item: QueueRecord, filePath: string) => {
             `/api/station/${station.value.id}/queue/${item.id}/replace`;
         await axios.put(url, { path: filePath });
         notifySuccess(
-            $gettext("⇄ Áudio substituído mantendo a posição na fila!"),
+            $gettext("⇄ Audio replaced keeping its queue position!"),
         );
         await loadQueue();
     } catch {
-        notifyError($gettext("Não foi possível substituir o áudio na fila."));
+        notifyError($gettext("Could not replace the audio in the queue."));
     } finally {
         busy.value = false;
     }
@@ -626,10 +626,10 @@ const onAddToQueue = async (filePath: string) => {
             files: [filePath],
             dirs: [],
         });
-        notifySuccess($gettext("Áudio adicionado à fila!"));
+        notifySuccess($gettext("Audio added to queue!"));
         await loadQueue();
     } catch {
-        notifyError($gettext("Não foi possível adicionar o áudio à fila."));
+        notifyError($gettext("Could not add the audio to the queue."));
     } finally {
         busy.value = false;
     }
@@ -648,12 +648,12 @@ const onPlayNext = async (filePath: string) => {
             dirs: [],
         });
         notifySuccess(
-            $gettext("⚡ Áudio enviado para tocar em seguida (antes da #1)!"),
+            $gettext("⚡ Audio queued to play next (before #1)!"),
         );
         await loadQueue();
     } catch {
         notifyError(
-            $gettext("Não foi possível enviar o áudio para tocar em seguida."),
+            $gettext("Could not queue the audio to play next."),
         );
     } finally {
         busy.value = false;
@@ -676,11 +676,11 @@ const removeMixedVoice = async (item: QueueRecord) => {
             },
         );
         notifySuccess(
-            $gettext("Locução removida! A música permanece na fila."),
+            $gettext("Voiceover removed! The song remains in the queue."),
         );
         await loadQueue();
     } catch {
-        notifyError($gettext("Não foi possível remover a locução anexada."));
+        notifyError($gettext("Could not remove the attached voiceover."));
     } finally {
         busy.value = false;
     }
@@ -739,10 +739,10 @@ const regenerateQueueIntervention = async (interventionId: string) => {
     regeneratingId.value = interventionId;
     try {
         await axios.post(`/api/station/${station.value.id}/ai-announcers/interventions/${interventionId}/regenerate`);
-        notifySuccess($gettext("Locução regerada com sucesso."));
+        notifySuccess($gettext("Voiceover regenerated successfully."));
         await loadQueue(true);
     } catch {
-        notifyError($gettext("Não foi possível regerar a locução."));
+        notifyError($gettext("Could not regenerate the voiceover."));
     } finally {
         regeneratingId.value = null;
     }
