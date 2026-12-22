@@ -153,7 +153,8 @@ jobs:
           test ! -f azuracast.env
           test -f web/static/vite_dist/.vite/manifest.json
           test -f resources/demo_audio/CREDITS.md
-          test "$(ls -1 resources/demo_audio/*.mp3 | wc -l)" -eq 10
+          test -f resources/demo_audio/manifest.json
+          test "$(ls -1 resources/demo_audio/*.mp3 | wc -l)" -eq "$(python3 -c 'import json; print(len(json.load(open("resources/demo_audio/manifest.json"))))')"
 
       - name: Docker metadata
         id: meta
