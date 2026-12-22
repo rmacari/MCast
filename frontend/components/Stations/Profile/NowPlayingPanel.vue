@@ -131,17 +131,17 @@
             >{{ countdownDisplay }}</div>
             <div class="d-flex align-items-center gap-4" style="min-width: 0;">
                 <a
-                    v-if="np.now_playing?.song?.art"
                     v-lightbox
-                    :href="np.now_playing.song.art"
+                    :href="effectiveArtUrl"
                     target="_blank"
                     class="flex-shrink-0"
                 >
                     <img
                         class="rounded-3 shadow-sm border"
-                        :src="np.now_playing.song.art"
-                        alt="Album Art"
+                        :src="effectiveArtUrl"
+                        :alt="$gettext('Album Art')"
                         style="width: 140px; height: 140px; object-fit: cover;"
+                        @error="onArtError"
                     >
                 </a>
 
@@ -334,6 +334,16 @@ const stationData = useStationData();
 const profileData = useStationProfileData();
 const { nowPlayingProps } = toRefs(profileData);
 
+const DEFAULT_ALBUM_ART = "/static/img/generic_song.jpg";
+const artLoadFailed = ref(false);
+const effectiveArtUrl = computed(() => {
+    const raw = np.value.now_playing?.song?.art;
+    return !artLoadFailed.value && raw ? raw : DEFAULT_ALBUM_ART;
+});
+const onArtError = () => {
+    artLoadFailed.value = true;
+};
+
 const { userAllowedForStation } = useUserAllowedForStation();
 const { axios } = useAxios();
 
@@ -352,6 +362,13 @@ const {
     currentTrackDurationDisplay,
     currentTrackElapsedDisplay,
 } = useNowPlaying(nowPlayingProps);
+
+watch(
+    () => [np.value.now_playing?.song?.id, np.value.now_playing?.song?.art],
+    () => {
+        artLoadFailed.value = false;
+    },
+);
 
 const manualMetaOverride = ref<{ songId: string; title: string; artist: string } | null>(null);
 
