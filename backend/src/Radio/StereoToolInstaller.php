@@ -16,6 +16,20 @@ use Symfony\Component\Process\Process;
 final class StereoToolInstaller
 {
     public const string OFFICIAL_ZIP_URL = 'https://download.thimeo.com/Stereo_Tool_Generic_plugin.zip';
+    public const string MIRROR_AMD64_URL = 'https://mcast.com.br/libStereoTool_intel64.so';
+    public const string MIRROR_AMD64_SHA256 = 'b43d48a4af984e86ae50e8bf80a8df65c01d42a7fc133b86327ade0d916896dc';
+    public const string MIRROR_OPT_IN_ENV = 'MCAST_STEREO_TOOL_ALLOW_MIRROR';
+
+    public static function isMirrorEnabled(?string $arch = null): bool
+    {
+        $flag = strtolower(trim((string)getenv(self::MIRROR_OPT_IN_ENV)));
+        if (!in_array($flag, ['1', 'true', 'yes', 'on'], true)) {
+            return false;
+        }
+
+        $machine = $arch ?? php_uname('m');
+        return in_array($machine, ['x86_64', 'amd64'], true);
+    }
 
     public static function installOfficialBinary(): string
     {
@@ -26,61 +40,68 @@ final class StereoToolInstaller
         $tmpDir = sys_get_temp_dir() . '/mcast_stereo_tool_' . uniqid('', true);
         $zipPath = $tmpDir . '/Stereo_Tool_Generic_plugin.zip';
         $extractDir = $tmpDir . '/extracted';
+        $arch = php_uname('m');
 
         try {
-            $fsUtils->mkdir($extractDir);
+            $fsUtils->mkdir($tmpDir);
 
-            $curl = new Process([
-                'curl',
-                '-fsSL',
-                '--connect-timeout',
-                '30',
-                '--retry',
-                '2',
-                '--max-time',
-                '600',
-                '-o',
-                $zipPath,
-                self::OFFICIAL_ZIP_URL,
-            ]);
-            $curl->setTimeout(660.0);
-            try {
-                $curl->mustRun();
-            } catch (\Throwable $e) {
-                $detail = trim($curl->getErrorOutput() ?: $e->getMessage());
-                throw new RuntimeException(
-                    'Falha ao baixar o binário oficial do Stereo Tool (' . self::OFFICIAL_ZIP_URL . '): ' . $detail,
-                    0,
-                    $e
-                );
-            }
+            $foundFile = self::isMirrorEnabled($arch)
+                ? self::tryDownloadVerifiedAmd64Mirror($tmpDir)
+                : null;
 
-            $unzip = new Process(['unzip', '-o', $zipPath]);
-            $unzip->setWorkingDirectory($extractDir);
-            $unzip->setTimeout(120.0);
-            $unzip->run();
-            // unzip returns 0 (OK) or 1 (non-fatal warnings, e.g. Windows backslash separators in Thimeo's ZIP).
-            if (!in_array($unzip->getExitCode(), [0, 1], true)) {
-                throw new RuntimeException(
-                    'Falha ao extrair o ZIP oficial do Stereo Tool (exit ' . (string)$unzip->getExitCode() . '): '
-                    . trim($unzip->getErrorOutput() ?: $unzip->getOutput())
-                );
-            }
+            if (null === $foundFile) {
+                $fsUtils->mkdir($extractDir);
 
-            $arch = php_uname('m');
-            $pattern = match ($arch) {
-                'aarch64', 'arm64' => '/libStereoTool_arm64\.so$/i',
-                default => '/libStereoTool_intel64\.so$/i',
-            };
+                $curl = new Process([
+                    'curl',
+                    '-fsSL',
+                    '--connect-timeout',
+                    '30',
+                    '--retry',
+                    '2',
+                    '--max-time',
+                    '600',
+                    '-o',
+                    $zipPath,
+                    self::OFFICIAL_ZIP_URL,
+                ]);
+                $curl->setTimeout(660.0);
+                try {
+                    $curl->mustRun();
+                } catch (\Throwable $e) {
+                    $detail = trim($curl->getErrorOutput() ?: $e->getMessage());
+                    throw new RuntimeException(
+                        'Falha ao baixar o binário oficial do Stereo Tool (' . self::OFFICIAL_ZIP_URL . '): ' . $detail,
+                        0,
+                        $e
+                    );
+                }
 
-            $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($extractDir));
-            $regex = new RegexIterator($iterator, $pattern);
+                $unzip = new Process(['unzip', '-o', $zipPath]);
+                $unzip->setWorkingDirectory($extractDir);
+                $unzip->setTimeout(120.0);
+                $unzip->run();
+                // unzip returns 0 (OK) or 1 (non-fatal warnings, e.g. Windows backslash separators in Thimeo's ZIP).
+                if (!in_array($unzip->getExitCode(), [0, 1], true)) {
+                    throw new RuntimeException(
+                        'Falha ao extrair o ZIP oficial do Stereo Tool (exit ' . (string)$unzip->getExitCode() . '): '
+                        . trim($unzip->getErrorOutput() ?: $unzip->getOutput())
+                    );
+                }
 
-            $foundFile = null;
-            foreach ($regex as $fileInfo) {
-                if ($fileInfo->isFile() && !str_contains($fileInfo->getPathname(), '/Kantar/')) {
-                    $foundFile = $fileInfo->getPathname();
-                    break;
+                $pattern = match ($arch) {
+                    'aarch64', 'arm64' => '/libStereoTool_arm64\.so$/i',
+                    default => '/libStereoTool_intel64\.so$/i',
+                };
+
+                $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($extractDir));
+                $regex = new RegexIterator($iterator, $pattern);
+
+                foreach ($regex as $fileInfo) {
+                    if ($fileInfo->isFile() && !str_contains($fileInfo->getPathname(), '/Kantar/')) {
+                        $foundFile = $fileInfo->getPathname();
+                        break;
+                    }
                 }
             }
 
@@ -111,6 +132,39 @@ final class StereoToolInstaller
         } finally {
             $fsUtils->remove($tmpDir);
         }
+    }
+
+    private static function tryDownloadVerifiedAmd64Mirror(string $tmpDir): ?string
+    {
+        $mirrorPath = $tmpDir . '/libStereoTool_intel64.so';
+        $curl = new Process([
+            'curl',
+            '-fsSL',
+            '--connect-timeout',
+            '20',
+            '--retry',
+            '1',
+            '--max-time',
+            '180',
+            '-o',
+            $mirrorPath,
+            self::MIRROR_AMD64_URL,
+        ]);
+        $curl->setTimeout(200.0);
+        $curl->run();
+
+        if (!$curl->isSuccessful() || !is_file($mirrorPath)) {
+            @unlink($mirrorPath);
+            return null;
+        }
+
+        $actualHash = strtolower((string)@hash_file('sha256', $mirrorPath));
+        if (!hash_equals(self::MIRROR_AMD64_SHA256, $actualHash)) {
+            @unlink($mirrorPath);
+            return null;
+        }
+
+        return $mirrorPath;
     }
 
     private static function detectLibraryVersion(string $binaryPath): ?string
