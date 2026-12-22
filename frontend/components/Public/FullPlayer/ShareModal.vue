@@ -14,7 +14,7 @@
                     <button
                         type="button"
                         class="mcast-share-close"
-                        aria-label="Fechar"
+                        :aria-label="$gettext('Close')"
                         @click="close"
                     >
                         ✕
@@ -23,7 +23,7 @@
 
                 <label v-if="hasTrack" class="mcast-share-check">
                     <input v-model="includeSong" type="checkbox">
-                    <span>Incluir música tocando agora</span>
+                    <span>{{ $gettext('Include currently playing song') }}</span>
                 </label>
 
                 <div class="mcast-share-preview">{{ shareText }}</div>
@@ -37,7 +37,7 @@
                     >
                         <icon-ic-check v-if="copied"/>
                         <icon-ic-content-copy v-else/>
-                        <span>{{ copied ? 'Link copiado!' : 'Copiar link da rádio' }}</span>
+                        <span>{{ copied ? $gettext('Link copied!') : $gettext('Copy station link') }}</span>
                     </button>
 
                     <a
@@ -75,11 +75,11 @@
                 </div>
 
                 <div v-if="qrDataUrl" class="mcast-share-qr">
-                    <img :src="qrDataUrl" alt="QR Code da rádio" class="mcast-share-qr-img">
+                    <img :src="qrDataUrl" :alt="$gettext('Station QR Code')" class="mcast-share-qr-img">
                     <div>
-                        <div class="fw-bold small text-white">Ouvir no celular (QR Code)</div>
+                        <div class="fw-bold small text-white">{{ $gettext('Listen on mobile (QR Code)') }}</div>
                         <div class="mcast-share-qr-sub">
-                            Aponte a câmera para abrir o player direto no iPhone ou Android.
+                            {{ $gettext('Point your camera to open the player directly on iPhone or Android.') }}
                         </div>
                     </div>
                 </div>

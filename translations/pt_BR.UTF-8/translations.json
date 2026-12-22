@@ -3050,6 +3050,12 @@
         "Not installed on this server": "Não instalado neste servidor",
         "Automatically installed from the official Thimeo package. Shared across all stations on this server.": "Instalado automaticamente a partir do pacote oficial da Thimeo. Compartilhado entre todas as estações deste servidor.",
         "About the License": "Sobre a Licença",
-        "MCast does not bundle the Stereo Tool binary — the button above downloads the official library directly from download.thimeo.com. A Thimeo license is required only for commercial use (configured per station under Audio Processor → Stereo Tool).": "O MCast não empacota o binário do Stereo Tool — o botão acima baixa a biblioteca oficial diretamente de download.thimeo.com. A licença da Thimeo é exigida apenas para uso comercial (configurada por estação em Processador de Áudio → Stereo Tool)."
+        "MCast does not bundle the Stereo Tool binary — the button above downloads the official library directly from download.thimeo.com. A Thimeo license is required only for commercial use (configured per station under Audio Processor → Stereo Tool).": "O MCast não empacota o binário do Stereo Tool — o botão acima baixa a biblioteca oficial diretamente de download.thimeo.com. A licença da Thimeo é exigida apenas para uso comercial (configurada por estação em Processador de Áudio → Stereo Tool).",
+        "Include currently playing song": "Incluir música tocando agora",
+        "Link copied!": "Link copiado!",
+        "Copy station link": "Copiar link da rádio",
+        "Station QR Code": "QR Code da rádio",
+        "Listen on mobile (QR Code)": "Ouvir no celular (QR Code)",
+        "Point your camera to open the player directly on iPhone or Android.": "Aponte a câmera para abrir o player direto no iPhone ou Android."
     }
 }
