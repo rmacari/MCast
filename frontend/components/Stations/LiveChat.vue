@@ -6,25 +6,25 @@
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                         <h2 class="h5 mb-0">💬 {{ $gettext('Live Chat — Moderation & DJ') }}</h2>
                         <span class="badge rounded-pill" :class="state.enabled ? 'text-bg-success' : 'text-bg-secondary'">
-                            {{ state.enabled ? $gettext('Ativo') : $gettext('Desativado') }}
+                            {{ state.enabled ? $gettext('Active') : $gettext('Disabled') }}
                         </span>
                         <span v-if="state.enabled" class="badge rounded-pill" :class="state.open ? 'text-bg-info' : 'text-bg-warning'">
-                            {{ state.open ? $gettext('Aberto') : ($gettext('Em pausa') + (state.reopens_at ? ` · reabre ${formatReopensAt(state.reopens_at_iso, state.reopens_at)}` : '')) }}
+                            {{ state.open ? $gettext('Open') : ($gettext('Paused') + (state.reopens_at ? ` · reabre ${formatReopensAt(state.reopens_at_iso, state.reopens_at)}` : '')) }}
                         </span>
                         <span v-if="state.ai_moderation_enabled" class="badge rounded-pill text-bg-dark border">
-                            🛡️ {{ $gettext('IA Moderadora ON') }}
+                            🛡️ {{ $gettext('AI Moderator ON') }}
                         </span>
                         <span v-if="state.ai_host_enabled" class="badge rounded-pill text-bg-dark border">
-                            🤖🎙️ {{ $gettext('Locutor IA no Chat ON') }}
+                            🤖🎙️ {{ $gettext('AI Announcer in Chat ON') }}
                         </span>
                     </div>
                     <p class="small text-body-secondary mb-0">
-                        ● {{ state.online_count }} {{ $gettext('ouvindo') }} · {{ $gettext('Slow-mode:') }} {{ state.slowmode_seconds }}s · {{ state.messages.length }} {{ $gettext('messages in history (last 24h / max 200)') }}
+                        ● {{ state.online_count }} {{ $gettext('listening') }} · {{ $gettext('Slow-mode:') }} {{ state.slowmode_seconds }}s · {{ state.messages.length }} {{ $gettext('messages in history (last 24h / max 200)') }}
                     </p>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
                     <router-link :to="{ name: 'stations:settings:index', query: { tab: 'public_chat' } }" class="btn btn-sm btn-outline-primary">
-                        ⚙️ {{ $gettext('Configurar aba Chat ao Vivo') }}
+                        ⚙️ {{ $gettext('Configure Live Chat Tab') }}
                     </router-link>
                     <button
                         type="button"
@@ -32,7 +32,7 @@
                         :disabled="busy || state.messages.length === 0"
                         @click="clearChat"
                     >
-                        🗑️ {{ $gettext('Limpar Chat') }}
+                        🗑️ {{ $gettext('Clear Chat') }}
                     </button>
                 </div>
             </div>
@@ -48,7 +48,7 @@
             <div class="col-lg-8 d-flex flex-column gap-3">
                 <section class="card">
                     <div class="card-header fw-semibold d-flex justify-content-between align-items-center">
-                        <span>📌 {{ $gettext('Mensagem Fixada (Topo do Chat)') }}</span>
+                        <span>📌 {{ $gettext('Pinned Message (Top of Chat)') }}</span>
                         <button
                             v-if="state.pinned?.text"
                             type="button"
@@ -56,7 +56,7 @@
                             :disabled="busy"
                             @click="savePin('')"
                         >
-                            {{ $gettext('Desafixar') }}
+                            {{ $gettext('Unpin') }}
                         </button>
                     </div>
                     <div class="card-body">
@@ -69,7 +69,7 @@
                                 :placeholder="$gettext('E.g.: Tonight at 10 PM is Love Songs — request your track!')"
                             >
                             <button type="submit" class="btn btn-sm btn-primary text-nowrap" :disabled="busy">
-                                {{ $gettext('Fixar') }}
+                                {{ $gettext('Pin') }}
                             </button>
                         </form>
                     </div>
@@ -77,15 +77,15 @@
 
                 <section class="card">
                     <div class="card-header fw-semibold d-flex justify-content-between align-items-center">
-                        <span>💬 {{ $gettext('Mensagens em Tempo Real') }}</span>
-                        <span class="small text-body-secondary">{{ $gettext('Atualiza a cada 3s') }}</span>
+                        <span>💬 {{ $gettext('Real-Time Messages') }}</span>
+                        <span class="small text-body-secondary">{{ $gettext('Updates every 3s') }}</span>
                     </div>
                     <div class="card-body p-0">
                         <div v-if="loading" class="p-4 text-center text-body-secondary">
-                            {{ $gettext('Carregando...') }}
+                            {{ $gettext('Loading...') }}
                         </div>
                         <div v-else-if="state.messages.length === 0" class="p-4 text-center text-body-secondary small">
-                            {{ $gettext('Nenhuma mensagem no chat ainda.') }}
+                            {{ $gettext('No chat messages yet.') }}
                         </div>
                         <div v-else ref="$feed" style="max-height: 460px; overflow-y: auto;" class="list-group list-group-flush">
                             <div
@@ -97,11 +97,11 @@
                                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                                         <span class="fw-semibold small">{{ msg.author }}</span>
                                         <span v-if="msg.type === 'dj'" class="badge text-bg-primary">🎙️ {{ msg.badge || $gettext('Station') }}</span>
-                                        <span v-else-if="msg.type === 'ai_host' || msg.type === 'ai'" class="badge text-bg-warning">🤖🎙️ {{ msg.badge || $gettext('Locutor IA') }}</span>
-                                        <span v-else-if="msg.type === 'system'" class="badge text-bg-secondary">{{ $gettext('Evento') }}</span>
+                                        <span v-else-if="msg.type === 'ai_host' || msg.type === 'ai'" class="badge text-bg-warning">🤖🎙️ {{ msg.badge || $gettext('AI Announcer') }}</span>
+                                        <span v-else-if="msg.type === 'system'" class="badge text-bg-secondary">{{ $gettext('Event') }}</span>
                                         <span class="small text-body-secondary">{{ formatTime(msg.created_at) }}</span>
                                         <code v-if="msg.ip_masked" class="small text-body-secondary">{{ msg.ip_masked }}</code>
-                                        <span v-if="msg.queued_for_air" class="badge text-bg-success">✓ {{ $gettext('Na fila do ar') }}</span>
+                                        <span v-if="msg.queued_for_air" class="badge text-bg-success">✓ {{ $gettext('Queued for air') }}</span>
                                     </div>
                                     <div v-if="msg.text" class="small text-break">{{ msg.text }}</div>
                                     <audio
@@ -125,7 +125,7 @@
                                         :title="$gettext('Send to AI Announcer to comment on the next on-air break')"
                                         @click="queueOnAir(msg.id)"
                                     >
-                                        🎙️ {{ $gettext('Ler no ar') }}
+                                        🎙️ {{ $gettext('Read on air') }}
                                     </button>
                                     <button
                                         type="button"
@@ -140,7 +140,7 @@
                                             type="button"
                                             class="btn btn-sm btn-outline-secondary py-0 px-2"
                                             :disabled="busy"
-                                            :title="$gettext('Silenciar IP por 1 hora')"
+                                            :title="$gettext('Mute IP for 1 hour')"
                                             @click="muteIp(msg, 3600)"
                                         >
                                             🔇 1h
@@ -149,7 +149,7 @@
                                             type="button"
                                             class="btn btn-sm btn-outline-secondary py-0 px-2"
                                             :disabled="busy"
-                                            :title="$gettext('Silenciar IP por 24 horas')"
+                                            :title="$gettext('Mute IP for 24 hours')"
                                             @click="muteIp(msg, 86400)"
                                         >
                                             🔇 24h
@@ -158,7 +158,7 @@
                                             type="button"
                                             class="btn btn-sm btn-outline-danger py-0 px-2"
                                             :disabled="busy"
-                                            :title="$gettext('Banir IP permanentemente')"
+                                            :title="$gettext('Ban IP permanently')"
                                             @click="muteIp(msg, 0)"
                                         >
                                             🚫
@@ -188,7 +188,7 @@
                                 </p>
                                 <div class="d-flex flex-wrap gap-2">
                                     <label class="btn btn-sm btn-primary mb-0" :class="{ disabled: avatarBusy }">
-                                        {{ avatarBusy ? $gettext('Enviando...') : $gettext('Upload Default Image') }}
+                                        {{ avatarBusy ? $gettext('Uploading...') : $gettext('Upload Default Image') }}
                                         <input
                                             type="file"
                                             accept="image/jpeg,image/png,image/webp"
@@ -203,7 +203,7 @@
                                         :disabled="avatarBusy"
                                         @click="resetDefaultAvatar"
                                     >
-                                        {{ $gettext('Restaurar Fone 95') }}
+                                        {{ $gettext('Restore Default Avatar') }}
                                     </button>
                                 </div>
                                 <div class="small text-body-secondary mt-1" style="font-size: 0.75rem;">
@@ -232,7 +232,7 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="small text-body-secondary">{{ djDraft.length }}/220</span>
                                 <button type="submit" class="btn btn-sm btn-primary" :disabled="busy || !djDraft.trim()">
-                                    {{ $gettext('Enviar no Chat') }}
+                                    {{ $gettext('Send to Chat') }}
                                 </button>
                             </div>
                         </form>
@@ -241,11 +241,11 @@
 
                 <section class="card">
                     <div class="card-header fw-semibold">
-                        🔇 {{ $gettext('IPs Silenciados') }} ({{ state.mutes.length }})
+                        🔇 {{ $gettext('Muted IPs') }} ({{ state.mutes.length }})
                     </div>
                     <div class="card-body">
                         <div v-if="state.mutes.length === 0" class="small text-body-secondary">
-                            {{ $gettext('Nenhum IP silenciado no momento.') }}
+                            {{ $gettext('No muted IPs at the moment.') }}
                         </div>
                         <div v-else class="d-flex flex-column gap-2">
                             <div
@@ -256,7 +256,7 @@
                                 <div class="min-w-0">
                                     <div class="small fw-semibold"><code>{{ m.ip_masked || m.ip_hash }}</code></div>
                                     <div class="small text-body-secondary">
-                                        {{ m.expires_at > 0 ? ($gettext('Until') + ' ' + formatDateTime(m.expires_at)) : $gettext('Permanente') }}
+                                        {{ m.expires_at > 0 ? ($gettext('Until') + ' ' + formatDateTime(m.expires_at)) : $gettext('Permanent') }}
                                     </div>
                                 </div>
                                 <button
@@ -265,7 +265,7 @@
                                     :disabled="busy"
                                     @click="unmuteIp(m.ip_hash)"
                                 >
-                                    {{ $gettext('Desbloquear') }}
+                                    {{ $gettext('Unban') }}
                                 </button>
                             </div>
                         </div>
@@ -290,7 +290,7 @@
                                 </p>
                                 <div class="d-flex flex-wrap gap-2">
                                     <label class="btn btn-sm btn-primary mb-0" :class="{ disabled: avatarBusy }">
-                                        {{ avatarBusy ? $gettext('Enviando...') : $gettext('Upload Default Image') }}
+                                        {{ avatarBusy ? $gettext('Uploading...') : $gettext('Upload Default Image') }}
                                         <input
                                             type="file"
                                             accept="image/jpeg,image/png,image/webp"
@@ -305,7 +305,7 @@
                                         :disabled="avatarBusy"
                                         @click="resetDefaultAvatar"
                                     >
-                                        {{ $gettext('Restaurar Fone 95') }}
+                                        {{ $gettext('Restore Default Avatar') }}
                                     </button>
                                 </div>
                                 <div class="small text-body-secondary mt-1" style="font-size: 0.75rem;">
@@ -465,7 +465,7 @@ const sendDjReply = async () => {
         await axios.post(`${api.value}/reply`, { text: djDraft.value.trim() });
         djDraft.value = "";
         await load();
-        notifySuccess($gettext("Resposta enviada no chat."));
+        notifySuccess($gettext("Reply sent to chat."));
     } finally {
         busy.value = false;
     }
@@ -480,8 +480,8 @@ const savePin = async (text: string) => {
         await load();
         notifySuccess(
             text
-                ? $gettext("Mensagem fixada atualizada.")
-                : $gettext("Mensagem fixada removida."),
+                ? $gettext("Pinned message updated.")
+                : $gettext("Pinned message removed."),
         );
     } finally {
         busy.value = false;
@@ -506,7 +506,7 @@ const queueOnAir = async (id: number) => {
         await axios.post(`${api.value}/messages/${id}/on-air`);
         await load();
         notifySuccess(
-            $gettext("Mensagem enviada para o Locutor IA comentar no ar."),
+            $gettext("Message sent to AI Announcer to comment on air."),
         );
     } finally {
         busy.value = false;
@@ -524,7 +524,7 @@ const muteIp = async (msg: AdminChatMessage, durationSeconds: number) => {
             reason: `Chat: ${msg.author}`,
         });
         await load();
-        notifySuccess($gettext("IP silenciado."));
+        notifySuccess($gettext("IP muted."));
     } finally {
         busy.value = false;
     }
