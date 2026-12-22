@@ -39,6 +39,30 @@ final class SiteStore
         return $this->getBaseDir($station) . '/media';
     }
 
+    private function resolveSiteLang(Station $station): string
+    {
+        $raw = strtolower(trim((string)($station->backend_config->station_language ?? '')));
+        if (str_starts_with($raw, 'en')) {
+            return 'en';
+        }
+        if (str_starts_with($raw, 'es')) {
+            return 'es';
+        }
+        if (str_starts_with($raw, 'pt')) {
+            return 'pt';
+        }
+        return 'en';
+    }
+
+    private function tr(Station $station, string $en, string $pt, string $es): string
+    {
+        return match ($this->resolveSiteLang($station)) {
+            'pt' => $pt,
+            'es' => $es,
+            default => $en,
+        };
+    }
+
     /** @return array<string, mixed> */
     public function getDefaultConfig(Station $station): array
     {
@@ -84,17 +108,17 @@ final class SiteStore
                 'email' => '',
             ],
             'home_blocks' => [
-                ['id' => 'hero', 'label' => __('Hero / Live Player'), 'enabled' => true],
-                ['id' => 'blog', 'label' => __('Latest from the Blog'), 'enabled' => true],
-                ['id' => 'team', 'label' => __('Station Team'), 'enabled' => true],
+                ['id' => 'hero', 'label' => $this->tr($station, 'Hero / Live Player', 'Hero / Player Ao Vivo', 'Hero / Reproductor en Vivo'), 'enabled' => true],
+                ['id' => 'blog', 'label' => $this->tr($station, 'Latest from the Blog', 'Últimas do Blog', 'Últimas del Blog'), 'enabled' => true],
+                ['id' => 'team', 'label' => $this->tr($station, 'Station Team', 'Equipe da Rádio', 'Equipo de la Emisora'), 'enabled' => true],
             ],
             'menu' => [
-                ['label' => __('Home'), 'href' => './', 'external' => false, 'enabled' => true],
-                ['label' => __('About'), 'href' => 'sobre/', 'external' => false, 'enabled' => true],
-                ['label' => __('Schedule'), 'href' => 'programacao/', 'external' => false, 'enabled' => true],
-                ['label' => __('Live Chat'), 'href' => 'chat/', 'external' => false, 'enabled' => true],
+                ['label' => $this->tr($station, 'Home', 'Início', 'Inicio'), 'href' => './', 'external' => false, 'enabled' => true],
+                ['label' => $this->tr($station, 'About', 'Sobre', 'Acerca de'), 'href' => 'sobre/', 'external' => false, 'enabled' => true],
+                ['label' => $this->tr($station, 'Schedule', 'Programação', 'Programación'), 'href' => 'programacao/', 'external' => false, 'enabled' => true],
+                ['label' => $this->tr($station, 'Live Chat', 'Chat ao Vivo', 'Chat en Vivo'), 'href' => 'chat/', 'external' => false, 'enabled' => true],
                 ['label' => 'Blog', 'href' => 'blog/', 'external' => false, 'enabled' => true],
-                ['label' => __('Contact'), 'href' => 'contato/', 'external' => false, 'enabled' => true],
+                ['label' => $this->tr($station, 'Contact', 'Contato', 'Contacto'), 'href' => 'contato/', 'external' => false, 'enabled' => true],
             ],
             'seo' => [
                 'meta_title' => $name,
@@ -109,9 +133,9 @@ final class SiteStore
             ],
             'team' => [
                 'enabled' => false,
-                'eyebrow' => sprintf(__('Who makes %s today'), $name),
-                'title' => __('Our Team'),
-                'subtitle' => __('People like you, passionate about radio and communication.'),
+                'eyebrow' => sprintf($this->tr($station, 'Who makes %s today', 'Quem faz hoje a %s', 'Quién hace hoy %s'), $name),
+                'title' => $this->tr($station, 'Our Team', 'Nossa Equipe', 'Nuestro Equipo'),
+                'subtitle' => $this->tr($station, 'People like you, passionate about radio and communication.', 'Gente como você, apaixonados por rádio e comunicação.', 'Personas como tú, apasionadas por la radio y la comunicación.'),
                 'members' => [],
             ],
             'contact' => [
@@ -142,16 +166,21 @@ final class SiteStore
     /** @return list<array<string, mixed>> */
     public function getDefaultPages(Station $station): array
     {
-        $name = trim((string)$station->name) ?: __('My Radio');
+        $name = trim((string)$station->name) ?: $this->tr($station, 'My Radio', 'Minha Rádio', 'Mi Radio');
         $escapedName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
         return [
             [
                 'id' => 'sobre',
                 'slug' => 'sobre',
-                'title' => sprintf(__('About %s'), $name),
-                'excerpt' => __('Learn about the story and purpose of our station.'),
+                'title' => sprintf($this->tr($station, 'About %s', 'A %s', 'Acerca de %s'), $name),
+                'excerpt' => $this->tr($station, 'Learn about the story and purpose of our station.', 'Conheça a história e a proposta da nossa rádio.', 'Conoce la historia y el propósito de nuestra emisora.'),
                 'content_html' => sprintf(
-                    __('<p>Welcome to <strong>%s</strong>. Edit this text in the <em>Pages &amp; Menu</em> tab of the MCast panel.</p>'),
+                    $this->tr(
+                        $station,
+                        '<p>Welcome to <strong>%s</strong>. Edit this text in the <em>Pages &amp; Menu</em> tab of the MCast panel.</p>',
+                        '<p>Bem-vindo à <strong>%s</strong>. Edite este texto na aba <em>Páginas &amp; Menu</em> do painel MCast.</p>',
+                        '<p>Bienvenido a <strong>%s</strong>. Edita este texto en la pestaña <em>Páginas y Menú</em> del panel MCast.</p>'
+                    ),
                     $escapedName
                 ),
                 'cover_image' => '',
@@ -161,8 +190,8 @@ final class SiteStore
             [
                 'id' => 'programacao',
                 'slug' => 'programacao',
-                'title' => __('Program Schedule'),
-                'excerpt' => __('Follow our live shows and specials throughout the week.'),
+                'title' => $this->tr($station, 'Program Schedule', 'Grade de Programação', 'Programación'),
+                'excerpt' => $this->tr($station, 'Follow our live shows and specials throughout the week.', 'Acompanhe nossos programas ao vivo e especiais durante toda a semana.', 'Sigue nuestros programas en vivo y especiales durante toda la semana.'),
                 'content_html' => '',
                 'cover_image' => '',
                 'system' => true,
@@ -171,8 +200,8 @@ final class SiteStore
             [
                 'id' => 'chat',
                 'slug' => 'chat',
-                'title' => __('Live Chat & Song Requests'),
-                'excerpt' => __('Request your song, chat with the host, and interact with other listeners.'),
+                'title' => $this->tr($station, 'Live Chat & Song Requests', 'Bate-Papo & Pedidos Ao Vivo', 'Chat en Vivo y Pedidos Musicales'),
+                'excerpt' => $this->tr($station, 'Request your song, chat with the host, and interact with other listeners.', 'Peça sua música, converse com o locutor e interaja com outros ouvintes.', 'Pide tu canción, conversa con el locutor e interactúa con otros oyentes.'),
                 'content_html' => '',
                 'cover_image' => '',
                 'system' => true,
@@ -181,8 +210,8 @@ final class SiteStore
             [
                 'id' => 'blog',
                 'slug' => 'blog',
-                'title' => __('Blog'),
-                'excerpt' => sprintf(__('Articles, stories, and news from %s.'), $name),
+                'title' => 'Blog',
+                'excerpt' => sprintf($this->tr($station, 'Articles, stories, and news from %s.', 'Artigos, reflexões e novidades da %s.', 'Artículos, historias y novedades de %s.'), $name),
                 'content_html' => '',
                 'cover_image' => '',
                 'system' => true,
@@ -191,10 +220,15 @@ final class SiteStore
             [
                 'id' => 'contato',
                 'slug' => 'contato',
-                'title' => __('Contact'),
-                'excerpt' => __('Get in touch with our team, send suggestions, and join the show.'),
+                'title' => $this->tr($station, 'Contact', 'Contato', 'Contacto'),
+                'excerpt' => $this->tr($station, 'Get in touch with our team, send suggestions, and join the show.', 'Fale com a nossa equipe, envie sugestões e participe da programação.', 'Ponte en contacto con nuestro equipo, envía sugerencias y participa en la programación.'),
                 'content_html' => sprintf(
-                    __('<p>Contact the <strong>%s</strong> team through our social networks or live chat.</p>'),
+                    $this->tr(
+                        $station,
+                        '<p>Contact the <strong>%s</strong> team through our social networks or live chat.</p>',
+                        '<p>Entre em contato com a equipe da <strong>%s</strong> pelas nossas redes sociais ou pelo bate-papo ao vivo.</p>',
+                        '<p>Ponte en contacto con el equipo de <strong>%s</strong> a través de nuestras redes sociales o el chat en vivo.</p>'
+                    ),
                     $escapedName
                 ),
                 'cover_image' => '',
