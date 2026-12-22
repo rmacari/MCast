@@ -243,15 +243,26 @@ final class CreateDemoStationCommand extends CommandAbstract
         $this->em->persist($station);
         $this->em->flush();
 
+        if (!is_dir($mediaDir) && !@mkdir($mediaDir, 0775, true) && !is_dir($mediaDir)) {
+            $io->error('Não foi possível criar o diretório de mídia da estação Demo: ' . $mediaDir);
+            return self::FAILURE;
+        }
+
         $demoTracks = self::loadDemoTracks($demoSrcDir);
         $imported = 0;
         foreach ($demoTracks as $idx => $track) {
             $src = $demoSrcDir . '/' . $track['file'];
             if (!is_file($src)) {
-                continue;
+                $io->error('Arquivo de áudio da Demo ausente na imagem: ' . $src);
+                return self::FAILURE;
             }
             $dest = $mediaDir . '/' . $track['file'];
-            @copy($src, $dest);
+            if (!is_file($dest) || (int)@filesize($dest) !== (int)@filesize($src)) {
+                if (!@copy($src, $dest) || !is_file($dest) || (int)@filesize($dest) <= 0) {
+                    $io->error(sprintf('Falha ao copiar faixa da Demo para %s.', $dest));
+                    return self::FAILURE;
+                }
+            }
             @chmod($dest, 0644);
             $dur = (float)trim((string)@shell_exec(
                 'ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 ' . escapeshellarg($dest)
