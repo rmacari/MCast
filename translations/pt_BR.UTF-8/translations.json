@@ -2876,6 +2876,12 @@
         "Station Offline Message": "Mensagem de Estação Offline",
         "Set the text displayed on the public player when the station is offline. The default cover art and background are uploaded directly in the image cards above.": "Defina o texto exibido no player público quando a estação estiver fora do ar. A capa padrão e o fundo são enviados diretamente nos cards de imagem acima.",
         "Advanced Customization (CSS & JavaScript)": "Personalização Avançada (CSS & JavaScript)",
-        "For developers who want to apply custom CSS styles or scripts to the public player.": "Para desenvolvedores que desejam aplicar estilos CSS ou scripts personalizados no player público."
+        "For developers who want to apply custom CSS styles or scripts to the public player.": "Para desenvolvedores que desejam aplicar estilos CSS ou scripts personalizados no player público.",
+        "Fill in only if you want to change your access password.": "Preencha apenas se desejar trocar sua senha de acesso.",
+        "Hide ▴": "Ocultar ▴",
+        "Change Password ▾": "Trocar Senha ▾",
+        "Default": "Padrão",
+        "Please enter your current password and new password.": "Informe a senha atual e a nova senha.",
+        "New password confirmation does not match.": "A confirmação da nova senha não confere."
     }
 }

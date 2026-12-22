@@ -65,9 +65,9 @@
             >
                 <div class="d-flex align-items-center justify-content-between gap-2">
                     <div>
-                        <div class="fw-semibold small">{{ $gettext('Alterar Senha') }}</div>
+                        <div class="fw-semibold small">{{ $gettext('Change Password') }}</div>
                         <div class="small text-body-secondary" style="font-size: 0.78rem;">
-                            {{ $gettext('Preencha apenas se desejar trocar sua senha de acesso.') }}
+                            {{ $gettext('Fill in only if you want to change your access password.') }}
                         </div>
                     </div>
                     <button
@@ -75,7 +75,7 @@
                         class="btn btn-sm btn-outline-secondary"
                         @click="showPasswordSection = !showPasswordSection"
                     >
-                        {{ showPasswordSection ? $gettext('Ocultar ▴') : $gettext('Trocar Senha ▾') }}
+                        {{ showPasswordSection ? $gettext('Hide ▴') : $gettext('Change Password ▾') }}
                     </button>
                 </div>
 
@@ -202,6 +202,8 @@ const { show, hide } = useHasModal($modal);
 const { notifySuccess } = useNotify();
 const { axios } = useAxios();
 
+const initialLocale = ref<string>("default");
+
 const doOpen = async () => {
     clearContents();
 
@@ -212,6 +214,7 @@ const doOpen = async () => {
         if (!data.locale) {
             data.locale = "default";
         }
+        initialLocale.value = data.locale;
         r$.$reset({
             toState: mergeExisting(r$.$value, data),
         });
@@ -228,11 +231,11 @@ const open = () => {
 
 const { $gettext } = useTranslate();
 
-const timeDisplayOptions: Array<{ value: boolean | null; label: string }> = [
-    { value: null, label: $gettext("Padrão") },
+const timeDisplayOptions = computed<Array<{ value: boolean | null; label: string }>>(() => [
+    { value: null, label: $gettext("Default") },
     { value: false, label: $gettext("12h") },
     { value: true, label: $gettext("24h") },
-];
+]);
 
 const localeOptions = computed(() => {
     const localeOptions = objectToSimpleFormOptions(
@@ -261,11 +264,11 @@ const doSubmit = async () => {
 
     if (wantsPasswordChange) {
         if (!passwordForm.value.current_password || !passwordForm.value.new_password) {
-            error.value = $gettext("Informe a senha atual e a nova senha.");
+            error.value = $gettext("Please enter your current password and new password.");
             return;
         }
         if (passwordForm.value.new_password !== passwordForm.value.new_password2) {
-            error.value = $gettext("A confirmação da nova senha não confere.");
+            error.value = $gettext("New password confirmation does not match.");
             return;
         }
     }
@@ -287,9 +290,23 @@ const doSubmit = async () => {
             });
         }
 
+        const newLocale = postData.locale || "default";
+        const localeChanged = newLocale !== initialLocale.value;
+        if (localeChanged) {
+            if (newLocale === "default") {
+                document.cookie = "mcast_locale=; path=/; max-age=0; SameSite=Lax";
+            } else {
+                document.cookie = `mcast_locale=${encodeURIComponent(newLocale)}; path=/; max-age=31536000; SameSite=Lax`;
+            }
+        }
+
         notifySuccess();
         emit("reload");
         hide();
+
+        if (localeChanged) {
+            window.location.reload();
+        }
     } catch (e) {
         error.value = getErrorAsString(e);
     }

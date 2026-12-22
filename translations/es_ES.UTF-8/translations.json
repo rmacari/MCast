@@ -2647,6 +2647,12 @@
         "Station Offline Message": "Mensaje de Emisora Fuera de Línea",
         "Set the text displayed on the public player when the station is offline. The default cover art and background are uploaded directly in the image cards above.": "Define el texto que se muestra en el reproductor público cuando la emisora está fuera de línea. La portada predeterminada y el fondo se suben directamente en las tarjetas de imagen de arriba.",
         "Advanced Customization (CSS & JavaScript)": "Personalización Avanzada (CSS y JavaScript)",
-        "For developers who want to apply custom CSS styles or scripts to the public player.": "Para desarrolladores que desean aplicar estilos CSS o scripts personalizados al reproductor público."
+        "For developers who want to apply custom CSS styles or scripts to the public player.": "Para desarrolladores que desean aplicar estilos CSS o scripts personalizados al reproductor público.",
+        "Fill in only if you want to change your access password.": "Rellena solo si deseas cambiar tu contraseña de acceso.",
+        "Hide ▴": "Ocultar ▴",
+        "Change Password ▾": "Cambiar Contraseña ▾",
+        "Default": "Predeterminado",
+        "Please enter your current password and new password.": "Introduce tu contraseña actual y la nueva contraseña.",
+        "New password confirmation does not match.": "La confirmación de la nueva contraseña no coincide."
     }
 }
