@@ -9944,3 +9944,2877 @@ msgstr "Efectivo: Mezclada sobre la música"
 
 msgid "Effective: Separated (fallback)"
 msgstr "Efectivo: Separada (fallback)"
+
+msgid "All listed domain names should point to this AzuraCast installation. Separate multiple domain names with commas."
+msgstr "Todos los nombres de dominio listados deben apuntar a esta instalación de AzuraCast. Separa varios nombres de dominio con comas."
+
+msgid "AzuraCast First-Time Setup"
+msgstr "Configuración Inicial de AzuraCast"
+
+msgid "AzuraCast Instance Name"
+msgstr "Nombre de instancia de AzuraCast"
+
+msgid "AzuraCast ships with a built-in free IP geolocation database. You may prefer to use the MaxMind GeoLite service instead to achieve more accurate results. Using MaxMind GeoLite requires a license key, but once the key is provided, we will automatically keep the database updated."
+msgstr "AzuraCast incluye una base de datos de geolocalización IP gratuita. Es posible que prefiera utilizar el servicio MaxMind GeoLite en su lugar para obtener resultados más precisos. El uso de MaxMind GeoLite requiere una clave de licencia, pero una vez proporcionada la clave, mantendremos la base de datos actualizada automáticamente."
+
+msgid "AzuraCast Update Checks"
+msgstr "Comprobaciones de Actualización de AzuraCast"
+
+msgid "AzuraCast User"
+msgstr "Usuario de AzuraCast"
+
+msgid "AzuraCast uses a role-based access control system. Roles are given permissions to certain sections of the site, then users are assigned into those roles."
+msgstr "AzuraCast utiliza un sistema de control de acceso basado en roles. Los roles reciben permisos para ciertas secciones del sitio, luego los usuarios son asignados a esos roles."
+
+msgid "AzuraCast Wiki"
+msgstr "Wiki de AzuraCast"
+
+msgid "AzuraCast will scan the uploaded file for matches in this station's music library. Media should already be uploaded before running this step. You can re-run this tool as many times as needed."
+msgstr "AzuraCast escaneará el archivo subido en busca de coincidencias en la biblioteca de música de esta estación. Los medios deben ser cargados antes de ejecutar este paso. Puede volver a ejecutar esta herramienta tantas veces como sea necesario."
+
+msgid "AzuraRelay is a standalone service that connects to your AzuraCast instance, automatically relays your stations via its own server, then reports the listener details back to your main instance. This page shows all currently connected instances."
+msgstr "AzuraRelay es un servicio independiente que se conecta a tu instancia de AzuraCast. Transmite automáticamente tus emisoras a través de su propio servidor y luego reporta los detalles del oyente a tu instancia principal. Esta página muestra todas las instancias conectadas actualmente."
+
+msgid "Create a new application. Choose \"Scoped Access\", select your preferred level of access, then name your app. Do not name it \"AzuraCast\", but rather use a name specific to your installation."
+msgstr "Crear una nueva aplicación. Elige \"Acceso de Alcance\", selecciona tu nivel de acceso preferido y luego nombra tu aplicación. No lo llames \"AzuraCast\", sino más bien usa un nombre específico para tu instalación."
+
+msgid "Customize AzuraCast Settings"
+msgstr "Personalizar Ajustes de AzuraCast"
+
+msgid "Donate to support AzuraCast!"
+msgstr "¡Dona para apoyar a AzuraCast!"
+
+msgid "Enable to have AzuraCast automatically run nightly backups at the time specified."
+msgstr "Activar para que AzuraCast ejecute automáticamente copias de seguridad nocturnas en el momento especificado."
+
+msgid "Enter \"AzuraCast\" as the application name. You can leave the URL fields unchanged. For \"Scopes\", only \"write:media\" and \"write:statuses\" are required."
+msgstr "Introduzca \"AzuraCast\" como nombre de la aplicación. Puede dejar los campos de URL sin cambios. Para \"Ámbitos\", solo se requieren \"escribir: medios\" y \"escribir: estados\"."
+
+msgid "Hide AzuraCast Branding on Public Pages"
+msgstr "Ocultar la Marca AzuraCast en Páginas Públicas"
+
+msgid "If a visitor is not signed in and visits the AzuraCast homepage, you can automatically redirect them to the URL specified here. Leave blank to redirect them to the login screen by default."
+msgstr "Si un visitante no ha iniciado sesión y visita la página de inicio de AzuraCast, puede redirigirlo automáticamente a la URL especificada aquí. Déjelo en blanco para redirigirlos a la pantalla de inicio de sesión de forma predeterminada."
+
+msgid "If enabled, AzuraCast will automatically record any live broadcasts made to this station to per-broadcast recordings."
+msgstr "Si está activado, AzuraCast grabará automáticamente cualquier transmisión en directo realizada en esta emisora para grabaciones por emisión en directo."
+
+msgid "If enabled, AzuraCast will connect to the MusicBrainz database to attempt to find an ISRC for any files where one is missing. Disabling this may improve performance."
+msgstr "Si está habilitado, AzuraCast se conectará a la base de datos de MusicBrainz para intentar encontrar un ISRC para cualquier archivo donde falte uno. Deshabilitar esto puede mejorar el rendimiento."
+
+msgid "If selected, this will remove the AzuraCast branding from public-facing pages."
+msgstr "Si se selecciona, se eliminará la marca AzuraCast de las páginas públicas."
+
+msgid "Learn more about release channels in the AzuraCast docs."
+msgstr "Obtenga más información sobre los canales de liberación en la documentación de AzuraCast."
+
+msgid "Note: This should be the public-facing homepage of the radio station, not the AzuraCast URL. It will be included in broadcast details."
+msgstr "Nota: Esta debe ser la página de inicio pública de la estación de radio, no la URL de AzuraCast. Se incluirá en los detalles de la transmisión."
+
+msgid "Powered by AzuraCast"
+msgstr "Desarrollado por AzuraCast"
+
+msgid "Setup instructions for broadcasting software are available on the AzuraCast wiki."
+msgstr "Las instrucciones de configuración para el software de transmisión están disponibles en la wiki de AzuraCast."
+
+msgid "Shoutcast 2 DNAS is not free software, and its restrictive license does not allow AzuraCast to distribute the Shoutcast binary."
+msgstr "El DNAS de Shoutcast 2 no es software gratuito y su licencia restrictiva no permite que AzuraCast distribuya el binario de Shoutcast."
+
+msgid "Show new releases within your update channel on the AzuraCast homepage."
+msgstr "Mostrar nuevas versiones dentro de su canal de actualizaciones en la página de inicio de AzuraCast."
+
+msgid "Stereo Tool is not free software, and its restrictive license does not allow AzuraCast to distribute the Stereo Tool binary."
+msgstr "Stereo Tool no es software gratuito y su licencia restrictiva no permite que AzuraCast distribuya el binario Stereo Tool."
+
+msgid "The editable text boxes are areas where you can insert custom configuration code. The non-editable sections are automatically generated by AzuraCast."
+msgstr "Los cuadros de texto editables son áreas donde puede insertar código de configuración personalizado. Las secciones no editables son generadas automáticamente por AzuraCast."
+
+msgid "This is an advanced feature and custom code is not officially supported by AzuraCast. You may break your station by adding custom code, but removing it should fix any issues."
+msgstr "Esta es una característica avanzada y el código personalizado no está soportado oficialmente por AzuraCast. Puede romper su estación añadiendo código personalizado, pero eliminarlo debería arreglar cualquier problema."
+
+msgid "This mode disables AzuraCast's AutoDJ management, using Liquidsoap itself to manage song playback. \"next song\" and some other features will not be available."
+msgstr "Este modo desactiva la gestión AutoDJ de AzuraCast, utilizando el propio Liquidsoap para gestionar la reproducción de canciones. \"Siguiente Tema\" y algunas otras funciones no estarán disponibles."
+
+msgid "This name will appear as a sub-header next to the AzuraCast logo, to help identify this server."
+msgstr "Este nombre aparecerá como un sub encabezado junto al logotipo de AzuraCast, para ayudar a identificar este servidor."
+
+msgid "This queue contains the remaining tracks in the order they will be queued by the AzuraCast AutoDJ (if the tracks are eligible to be played)."
+msgstr "Esta cola contiene las pistas restantes en el orden en que AzuraCast AutoDJ las pondrá en cola (si las pistas son elegibles para reproducirse)."
+
+msgid "Update AzuraCast"
+msgstr "Actualizar AzuraCast"
+
+msgid "Update AzuraCast via Web"
+msgstr "Actualizar AzuraCast vía Web"
+
+msgid "Update AzuraCast? Your installation will restart."
+msgstr "¿Actualizar AzuraCast? Su instalación se reiniciará."
+
+msgid "Use API keys to authenticate with the AzuraCast API using the same permissions as your user account."
+msgstr "Utilice las claves API para autenticarse con la API de AzuraCast usando los mismos permisos que su cuenta de usuario."
+
+msgid "Welcome to AzuraCast!"
+msgstr "¡Bienvenido a AzuraCast!"
+
+msgid "Set Up AzuraCast"
+msgstr "Configurar AzuraCast"
+
+msgid "AzuraCast Application Log"
+msgstr "Log de aplicación de AzuraCast"
+
+msgid "AzuraCast Now Playing Log"
+msgstr "Registro de Reproducción en Curso de AzuraCast"
+
+msgid "AzuraCast Synchronized Task Log"
+msgstr "Registro de Tarea Sincronizada de AzuraCast"
+
+msgid "AzuraCast Queue Worker Log"
+msgstr "Registro de Trabajadores de Cola de AzuraCast"
+
+msgid "This is a test message from AzuraCast. If you are receiving this message, it means your e-mail settings are configured correctly."
+msgstr "Este es un mensaje de prueba de AzuraCast. Si está recibiendo este mensaje, significa que su configuración de correo electrónico está configurada correctamente."
+
+msgid "AzuraCast Settings"
+msgstr "Configuración de AzuraCast"
+
+msgid "AzuraCast Backup"
+msgstr "Copia de seguridad de AzuraCast"
+
+msgid "AzuraCast Initializing..."
+msgstr "Inicializando AzuraCast..."
+
+msgid "AzuraCast Setup"
+msgstr "Configurar AzuraCast"
+
+msgid "Welcome to AzuraCast. Please wait while some key dependencies of AzuraCast are set up..."
+msgstr "Bienvenido a AzuraCast. Por favor, espere mientras se configuran algunas dependencias clave de AzuraCast..."
+
+msgid "AzuraCast is now updated to the latest version!"
+msgstr "AzuraCast ha sido actualizado a la versión mas reciente!"
+
+msgid "AzuraCast installation complete!"
+msgstr "¡Instalación completa de AzuraCast!"
+
+msgid "New AzuraCast Stable Release Available"
+msgstr "Disponible Nueva Versión Estable de AzuraCast"
+
+msgid "New AzuraCast Rolling Release Available"
+msgstr "Disponible Nueva Versión de AzuraCast"
+
+msgid "You can track the execution time and memory usage of any AzuraCast page or application from the profiler page."
+msgstr "Puede rastrear el tiempo de ejecución y el uso de la memoria de cualquier página o aplicación de AzuraCast desde la página del generador de perfiles."
+
+msgid "If you regularly use different URLs to access AzuraCast, you should enable the \"Prefer Browser URL\" setting."
+msgstr "Si utiliza regularmente diferentes URL´s para acceder a AzuraCast, debe habilitar la configuración \"Preferir URL del navegador\"."
+
+msgid "AzuraCast is free and open-source software."
+msgstr "AzuraCast es un software gratuito y de código abierto."
+
+msgid "If you are enjoying AzuraCast, please consider donating to support our work. We depend on donations to build new features, fix bugs, and keep AzuraCast modern, accessible and free."
+msgstr "Si está disfrutando de AzuraCast, por favor considere donar para apoyar nuestro trabajo. Dependemos de donaciones para construir nuevas características, corregir errores y mantener AzuraCast moderno, accesible y gratuito."
+
+msgid "Donate to AzuraCast"
+msgstr "Donar a AzuraCast"
+
+msgid "AzuraCast Installer"
+msgstr "Instalador de AzuraCast"
+
+msgid "Welcome to AzuraCast! Complete the initial server setup by answering a few questions."
+msgstr "¡Bienvenido a AzuraCast! Complete la configuración inicial del servidor respondiendo a algunas preguntas."
+
+msgid "AzuraCast Updater"
+msgstr "Actualizador AzuraCast"
+
+msgid "AzuraCast is currently configured to listen on the following ports:"
+msgstr "AzuraCast está configurado para escuchar en los siguientes puertos:"
+
+msgid "Customize ports used for AzuraCast?"
+msgstr "¿Personalizar los puertos utilizados para AzuraCast?"
+
+msgid "This file was automatically generated by AzuraCast."
+msgstr "Este archivo fue generado automáticamente por AzuraCast."
+
+msgid "The main port AzuraCast listens to for insecure HTTP connections."
+msgstr "El puerto principal que AzuraCast escucha en busca de conexiones HTTP inseguras."
+
+msgid "The main port AzuraCast listens to for secure HTTPS connections."
+msgstr "El puerto principal que AzuraCast escucha en busca de conexiones HTTPS seguras."
+
+msgid "The port AzuraCast listens to for SFTP file management connections."
+msgstr "El puerto que AzuraCast escucha para las conexiones de administración de archivos SFTP."
+
+msgid "The ports AzuraCast should listen to for station broadcasts and incoming DJ connections."
+msgstr "Los puertos que AzuraCast debe escuchar para las emisiones de la estación y las conexiones entrantes de DJ."
+
+msgid "This is the total size any single request body can be. AzuraCast chunks its uploads into smaller file sizes, so this only applies when doing custom uploads via the API. Sizes should be listed in a format like \"100K\", \"128M\", \"1G\" for kilobytes, megabytes, and gigabytes respectively."
+msgstr "Este es el tamaño total que puede tener cualquier cuerpo de solicitud. AzuraCast divide sus cargas en tamaños de archivos más pequeños, por lo que esto solo se aplica cuando se realizan cargas personalizadas a través de la API. Los tamaños deben aparecer en un formato como \"100K\", \"128M\", \"1G\" para kilobytes, megabytes y gigabytes respectivamente."
+
+msgid "Weather & Traffic"
+msgstr "Clima y Tráfico"
+
+msgid "Include Weather & Traffic Bulletin"
+msgstr "Incluir Boletín de Clima y Tráfico"
+
+msgid "Weather Forecast"
+msgstr "Pronóstico del Tiempo"
+
+msgid "Traffic Conditions"
+msgstr "Condiciones de Tráfico"
+
+msgid "Schedule Icon Style"
+msgstr "Estilo de íconos de la Programación"
+
+msgid "Schedule Layout"
+msgstr "Organización de la Programación"
+
+msgid "Station Language"
+msgstr "Idioma de la Estación"
+
+msgid "Language used for the station public website, live chat, AI announcers, and weather/traffic bulletins (independent of admin panel language)."
+msgstr "Idioma usado en el sitio público, chat en vivo, locutores IA y boletines de clima/tráfico (independiente del idioma del panel admin)."
+
+msgid "Traffic"
+msgstr "Tráfico"
+
+msgid "In mixed mode, the voice enters at the chosen delay (0s = track start after cue-in) and may overlap vocals."
+msgstr "En modo mezclado, la voz entra tras la espera elegida (0s = inicio tras cue-in) y puede cubrir la voz cantada."
+
+msgid "Auto-selects next queue/library track if empty"
+msgstr "Elige automáticamente la siguiente de la cola/biblioteca si está vacío"
+
+msgid "Effective: Separated"
+msgstr "Efectivo: Separada"
+
+msgid "Delay"
+msgstr "Espera"
+
+msgid "Voice"
+msgstr "Voz"
+
+msgid "Voice-only preview"
+msgstr "Vista previa (solo voz)"
+
+msgid "Playback mode"
+msgstr "Forma de reproducción"
+
+msgid "Over music"
+msgstr "Sobre la música"
+
+msgid "Uses Automation & Time settings"
+msgstr "Usa los ajustes de Automatización y Hora"
+
+msgid "Background volume"
+msgstr "Volumen de fondo"
+
+msgid "Rendering mixed preview..."
+msgstr "Renderizando vista previa mezclada..."
+
+msgid "Preview mixed with real music"
+msgstr "Escuchar vista previa mezclada con música real"
+
+msgid "Voice break bound to play over the target song."
+msgstr "Locución vinculada para sonar sobre la canción."
+
+msgid "No eligible music track is available in the queue to mix over."
+msgstr "No hay una canción elegible en la cola para mezclar."
+
+msgid "Schedule gaps without an active announcer:"
+msgstr "Intervalos en la programación sin locutor activo:"
+
+msgid "AI announcements and top-of-hour voice breaks will stay silent during these intervals."
+msgstr "Las locuciones automáticas y la hora exacta permanecerán en silencio en estos horarios."
+
+msgid "Every day"
+msgstr "Todos los días"
+
+msgid "over this song"
+msgstr "sobre esta canción"
+
+msgid "Waiting"
+msgstr "Esperando"
+
+msgid "Sent to AutoDJ"
+msgstr "Enviada"
+
+msgid "Unavailable"
+msgstr "No disponible"
+
+msgid "Stop mixed voice preview"
+msgstr "Detener vista previa de locución mezclada"
+
+msgid "Play mixed voice preview"
+msgstr "Escuchar vista previa de locución mezclada"
+
+msgid "Mixed over music"
+msgstr "Mezclada sobre la música"
+
+msgid "Separated"
+msgstr "Separada"
+
+msgid "Plays over the start of the target song"
+msgstr "Suena sobre el inicio de la canción elegida"
+
+msgid "Plays as a standalone break between songs without overlapping."
+msgstr "Suena como una pausa independiente entre canciones, sin superponerse."
+
+msgid "Voice break bound to play over"
+msgstr "Locución vinculada para sonar sobre"
+
+msgid "No free eligible music track is available in the queue to mix over."
+msgstr "No hay una canción libre en la cola (todas las elegibles ya tienen locución vinculada)."
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Mixed over music (default)"
+msgstr "Mezclada sobre la música (predeterminado)"
+
+msgid "Mode by interaction type"
+msgstr "Modo por tipo de interacción"
+
+msgid "All types default to the station mode above (Mixed over music) unless overridden here."
+msgstr "Todos los tipos siguen el modo de la estación (Mezclada sobre la música), salvo elección explícita aquí."
+
+msgid "Station default"
+msgstr "Predeterminado de la estación"
+
+msgid "Mixed"
+msgstr "Mezclada"
+
+msgid "Music talk"
+msgstr "Charla sobre música"
+
+msgid "News"
+msgstr "Noticias"
+
+msgid "Sports"
+msgstr "Deportes"
+
+msgid "Events"
+msgstr "Eventos"
+
+msgid "Campaigns"
+msgstr "Campañas"
+
+msgid "Curiosities"
+msgstr "Curiosidades"
+
+msgid "Listener requests"
+msgstr "Pedidos de oyentes"
+
+msgid "Time check"
+msgstr "Hora exacta"
+
+msgid "Shift opening"
+msgstr "Apertura de turno"
+
+msgid "Shift farewell"
+msgstr "Despedida de turno"
+
+msgid "AI voice output gain (dB)"
+msgstr "Volumen de la voz IA (dB)"
+
+msgid "Station Blog"
+msgstr "Blog de la Estación"
+
+msgid "articles published on the website"
+msgstr "artículos publicados en el sitio web"
+
+msgid "Max age:"
+msgstr "Máximo de días:"
+
+msgid "days"
+msgstr "días"
+
+msgid "Cite the station blog as source and invite listeners to visit the website for more news"
+msgstr "Citar el blog de la estación como fuente e invitar al oyente a visitar el sitio web para ver más noticias"
+
+msgid "Internal Processing"
+msgstr "Procesamiento Interno"
+
+msgid "What is Clive Audio Processor?"
+msgstr "¿Qué es Clive Audio Processor?"
+
+msgid "Clive Audio Processor is an online real-time audio processing service designed specifically for web radio stations. With proprietary dynamics and broadcast finishing technology, Clive enriches your live station signal and delivers a fuller, balanced, studio-quality sound to listeners — without physical hardware."
+msgstr "Clive Audio Processor es un servicio en línea de procesamiento de audio en tiempo real diseñado especialmente para radios por internet. Con tecnología propia de dinámica y acabado broadcast, Clive enriquece la señal en vivo de tu emisora y entrega a los oyentes un sonido más potente, equilibrado y con calidad profesional de estudio — sin equipos físicos."
+
+msgid "How to subscribe:"
+msgstr "Cómo contratar:"
+
+msgid "this is a subscription service by Clive. To activate it on your station, contact Clive to subscribe and receive your dedicated return stream URL."
+msgstr "este es un servicio por suscripción de Clive. Para activarlo en tu emisora, contacta a Clive para suscribirte y recibir tu URL exclusiva de retorno."
+
+msgid "Request Clive Subscription ↗"
+msgstr "Solicitar Suscripción Clive ↗"
+
+msgid "Signal Sent to Processor"
+msgstr "Señal Enviada al Procesador"
+
+msgid "Clean / Raw Audio (Recommended)"
+msgstr "Audio Limpio / Raw (Recomendado)"
+
+msgid "Processed Audio (with Internal Processing)"
+msgstr "Audio Procesado (con Procesamiento Interno)"
+
+msgid "Choose Raw to send unprocessed audio to Clive (while internal processing acts as fallback), or Processed to send pre-processed audio."
+msgstr "Elige Raw para enviar audio puro a Clive (mientras el procesamiento interno actúa como respaldo), o Procesado para enviar audio ya preprocesado."
+
+msgid "Diagnostics:"
+msgstr "Diagnóstico:"
+
+msgid "Restarting..."
+msgstr "Reiniciando..."
+
+msgid "↻ Restart Station Now"
+msgstr "↻ Reiniciar Estación Ahora"
+
+msgid "ON AIR via External Processor"
+msgstr "AL AIRE vía Procesador Externo"
+
+msgid "Automatic Direct Fallback (Processor Offline)"
+msgstr "Respaldo Directo Automático (Procesador Offline)"
+
+msgid "Disabled (Direct Audio)"
+msgstr "Desactivado (Audio Directo)"
+
+msgid "/_processor_in Feed ON AIR · Waiting for Return URL"
+msgstr "Feed /_processor_in AL AIRE · Esperando URL de Retorno"
+
+msgid "Waiting for Station Restart"
+msgstr "Esperando Reinicio de la Estación"
+
+msgid "Not Configured"
+msgstr "No Configurado"
+
+msgid "Failed to load external processor settings."
+msgstr "Error al cargar la configuración del procesador externo."
+
+msgid "Applied live with zero listener drops!"
+msgstr "¡Aplicado en vivo sin cortes para los oyentes!"
+
+msgid "Settings saved."
+msgstr "Configuración guardada."
+
+msgid "Failed to save external processor settings."
+msgstr "Error al guardar la configuración del procesador externo."
+
+msgid "Station restarted! Waiting for Liquidsoap to respond..."
+msgstr "¡Estación reiniciada! Esperando respuesta de Liquidsoap..."
+
+msgid "Processor synchronized successfully!"
+msgstr "¡Procesador sincronizado con éxito!"
+
+msgid "Failed to restart the station."
+msgstr "Error al reiniciar la estación."
+
+msgid "Station:"
+msgstr "Estación:"
+
+msgid "Active with .sts Preset"
+msgstr "Activo con Preset .sts"
+
+msgid "Stereo Tool — Local Processing & Fallback"
+msgstr "Stereo Tool — Procesamiento Local y Respaldo"
+
+msgid "Native in-memory library inside Liquidsoap. Acts as the primary processor or automatic fallback for Clive."
+msgstr "Biblioteca nativa en memoria dentro de Liquidsoap. Actúa como procesador principal o respaldo automático de Clive."
+
+msgid "Enable on this Station"
+msgstr "Activar en esta Estación"
+
+msgid "✓ Stereo Tool ready with MCast Default Preset"
+msgstr "✓ Stereo Tool listo con Preset Predeterminado MCast"
+
+msgid ".sts preset not yet applied on this station"
+msgstr "Preset .sts aún no aplicado en esta estación"
+
+msgid "Automatically installed and configured with the calibrated FM preset mcast-default.sts."
+msgstr "Instalado y configurado automáticamente con el preset FM calibrado mcast-default.sts."
+
+msgid "Applying..."
+msgstr "Aplicando..."
+
+msgid "↻ Restore MCast Default Preset"
+msgstr "↻ Restaurar Preset Predeterminado MCast"
+
+msgid "⚡ Install & Apply MCast Preset"
+msgstr "⚡ Instalar y Aplicar Preset MCast"
+
+msgid "Thimeo License Key (optional)"
+msgstr "Clave de Licencia Thimeo (opcional)"
+
+msgid "Paste your Thimeo license key..."
+msgstr "Pega tu clave de licencia Thimeo..."
+
+msgid "A Thimeo license is required only for commercial use. Without a key, only free features remain active."
+msgstr "La licencia de Thimeo solo se requiere para uso comercial. Sin clave, solo permanecen activas las funciones gratuitas."
+
+msgid "Saving..."
+msgstr "Guardando..."
+
+msgid "Save Settings"
+msgstr "Guardar Configuración"
+
+msgid "Preset File (.sts)"
+msgstr "Archivo de Preset (.sts)"
+
+msgid "Upload a custom .sts preset exported from Stereo Tool:"
+msgstr "Subir un preset .sts personalizado exportado de Stereo Tool:"
+
+msgid "Active preset on this station"
+msgstr "Preset activo en esta estación"
+
+msgid "No .sts file configured on this station."
+msgstr "Ningún archivo .sts configurado en esta estación."
+
+msgid "MCast default preset applied! Restart the station to apply."
+msgstr "¡Preset predeterminado MCast aplicado! Reinicia la estación para aplicar."
+
+msgid "Failed to apply the default Stereo Tool preset."
+msgstr "Error al aplicar el preset predeterminado de Stereo Tool."
+
+msgid "Stereo Tool settings saved! Restart the station to apply."
+msgstr "¡Configuración de Stereo Tool guardada! Reinicia la estación para aplicar."
+
+msgid "Failed to save Stereo Tool settings."
+msgstr "Error al guardar la configuración de Stereo Tool."
+
+msgid "Station restarted successfully!"
+msgstr "¡Estación reiniciada con éxito!"
+
+msgid "Internal Audio Processing"
+msgstr "Procesamiento Interno de Audio"
+
+msgid "You can keep an internal processor (Master_me or Normalization) active alongside Clive: Clive continues receiving clean audio on /_processor_in, and internal processing acts as a safety fallback if Clive goes offline."
+msgstr "Puedes mantener un procesador interno (Master_me o Normalización) activo junto con Clive: Clive sigue recibiendo el audio limpio en /_processor_in, y el procesamiento interno actúa como respaldo de seguridad si Clive se desconecta."
+
+msgid "Processing Method"
+msgstr "Método de Procesamiento"
+
+msgid "Apply post-processing to live broadcasts"
+msgstr "Aplicar posprocesamiento a las transmisiones en vivo"
+
+msgid "Also processes live DJs/broadcasters in addition to AutoDJ."
+msgstr "Procesa también locutores/DJs en vivo, además del AutoDJ."
+
+msgid "Values between -14 and -18 LUFS are ideal for web radio."
+msgstr "Los valores entre -14 y -18 LUFS son ideales para radios por internet."
+
+msgid "Changes to internal processing require restarting the station to apply in Liquidsoap."
+msgstr "Los cambios en el procesamiento interno requieren reiniciar la estación para aplicarse en Liquidsoap."
+
+msgid "Enable & Save Master_me"
+msgstr "Activar y Guardar Master_me"
+
+msgid "Enable Master_me (Automatic Mastering)"
+msgstr "Activar Master_me (Masterización Automática)"
+
+msgid "Open-source automatic mastering plugin with LUFS control (replaces Stereo Tool and acts as fallback if Clive goes offline)."
+msgstr "Plugin open-source de masterización automática con control de LUFS (reemplaza a Stereo Tool y actúa como respaldo si Clive se desconecta)."
+
+msgid "Basic Normalization & Compression"
+msgstr "Normalización y Compresión Básica"
+
+msgid "Lightweight compression built into Liquidsoap with low CPU usage."
+msgstr "Compresión ligera integrada en Liquidsoap con bajo uso de CPU."
+
+msgid "Raw audio without internal processing."
+msgstr "Audio sin procesar sin procesamiento interno."
+
+msgid "Failed to load processing settings."
+msgstr "Error al cargar la configuración de procesamiento."
+
+msgid "Internal processing saved! Restart the station to apply."
+msgstr "¡Procesamiento interno guardado! Reinicia la estación para aplicar."
+
+msgid "Failed to save internal processing."
+msgstr "Error al guardar el procesamiento interno."
+
+msgid "Live / DJs"
+msgstr "En Vivo / DJs"
+
+msgid "Overrides AutoDJ"
+msgstr "Reemplaza al AutoDJ"
+
+msgid "External studio / live DJs enabled (takes over on air)"
+msgstr "Estudio externo / DJs en vivo habilitados (toma el aire)"
+
+msgid "Enable for DJs or external studio to take over on air completely"
+msgstr "Activa para que DJs o un estudio externo tomen el aire por completo"
+
+msgid "Listeners can request songs from the player"
+msgstr "Los oyentes pueden pedir canciones desde el reproductor"
+
+msgid "Song requests disabled on the public player"
+msgstr "Solicitudes de canciones desactivadas en el reproductor público"
+
+msgid "Automatic scheduling active"
+msgstr "Programación automática activa"
+
+msgid "Broadcast Credentials"
+msgstr "Credenciales de Transmisión"
+
+msgid "Clive in Auto-Bypass — audio on internal processing (Stereo Tool)"
+msgstr "Clive en Auto-Bypass — audio en procesamiento interno (Stereo Tool)"
+
+msgid "Audio being processed by Clive Audio Processor"
+msgstr "Audio siendo procesado por Clive Audio Processor"
+
+msgid "Clive audio processing off"
+msgstr "Procesamiento de audio Clive apagado"
+
+msgid "Last attempt:"
+msgstr "Último intento:"
+
+msgid "Clears automatically when the next speech is generated."
+msgstr "Desaparece automáticamente al generar la próxima locución."
+
+msgid "AI is still returning an error."
+msgstr "La IA sigue devolviendo un error."
+
+msgid "Skip current song?"
+msgstr "¿Saltar la canción actual?"
+
+msgid "Stop preview"
+msgstr "Detener vista previa"
+
+msgid "Listen to audio preview"
+msgstr "Escuchar vista previa del audio"
+
+msgid "Listen to voiceover preview"
+msgstr "Escuchar vista previa de la locución"
+
+msgid "Remove attached voiceover"
+msgstr "Eliminar locución adjunta"
+
+msgid "Remove voiceover only (keeps song in queue)"
+msgstr "Eliminar solo la locución (mantiene la canción en la cola)"
+
+msgid "Regenerate audio for this voiceover"
+msgstr "Regenerar audio de esta locución"
+
+msgid "Replace this audio keeping its queue position"
+msgstr "Reemplazar este audio manteniendo su posición en la cola"
+
+msgid "Replace Audio in Queue"
+msgstr "Reemplazar Audio en la Cola"
+
+msgid "Replace"
+msgstr "Reemplazar"
+
+msgid "Add to Queue"
+msgstr "Añadir a la Cola"
+
+msgid "Voiceover audio not found (404). Click Regenerate."
+msgstr "Audio de la locución no encontrado (404). Haz clic en Regenerar."
+
+msgid "⇄ Audio replaced keeping its queue position!"
+msgstr "⇄ ¡Audio reemplazado manteniendo su posición en la cola!"
+
+msgid "Could not replace the audio in the queue."
+msgstr "No se pudo reemplazar el audio en la cola."
+
+msgid "Audio added to queue!"
+msgstr "¡Audio añadido a la cola!"
+
+msgid "Could not add the audio to the queue."
+msgstr "No se pudo añadir el audio a la cola."
+
+msgid "⚡ Audio queued to play next (before #1)!"
+msgstr "⚡ ¡Audio enviado para sonar a continuación (antes del #1)!"
+
+msgid "Could not queue the audio to play next."
+msgstr "No se pudo enviar el audio para sonar a continuación."
+
+msgid "Voiceover removed! The song remains in the queue."
+msgstr "¡Locución eliminada! La canción permanece en la cola."
+
+msgid "Could not remove the attached voiceover."
+msgstr "No se pudo eliminar la locución adjunta."
+
+msgid "Voiceover regenerated successfully."
+msgstr "Locución regenerada con éxito."
+
+msgid "Could not regenerate the voiceover."
+msgstr "No se pudo regenerar la locución."
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Will be saved to the library and MP3 file upon saving."
+msgstr "Se guardará en la biblioteca y en el archivo MP3 al guardar."
+
+msgid "Also save correction to the library file"
+msgstr "Guardar también la corrección en el archivo de la biblioteca"
+
+msgid "No album art found online for this song."
+msgstr "No se encontró portada en línea para esta canción."
+
+msgid "Public player"
+msgstr "Reproductor público"
+
+msgid "Public page layouts, song requests, and sharing."
+msgstr "Diseños, solicitudes de canciones y uso compartido de la página pública."
+
+msgid "Enable Public Page"
+msgstr "Activar Página Pública"
+
+msgid "Turns the station's public page (Web Player) on or off."
+msgstr "Activa o desactiva la página pública (Reproductor Web) de la emisora."
+
+msgid "Mobile Public Player Layout"
+msgstr "Diseño del Reproductor Público en Móvil"
+
+msgid "Hero Cover fills the mobile screen in native app style (default). Compact Classic keeps the compact horizontal card."
+msgstr "Portada Hero llena la pantalla móvil estilo app nativa (predeterminado). Clásico compacto mantiene la tarjeta horizontal reducida."
+
+msgid "Mobile Song Request Layout"
+msgstr "Diseño de Solicitud de Canciones en Móvil"
+
+msgid "Zero-Scroll Bottom Sheet shows search + shuffle + 3 suggestions (default). Direct Tap uses a minimalist list where tapping a song requests it immediately."
+msgstr "Bottom Sheet Sin Desplazamiento muestra búsqueda + aleatorio + 3 sugerencias (predeterminado). Toque Directo usa una lista minimalista donde tocar una canción la solicita al instante."
+
+msgid "Desktop Public Player Layout"
+msgstr "Diseño del Reproductor Público en Escritorio"
+
+msgid "Widescreen Split (P1) shows large cover art on the left and controls on the right (default). Studio + History (P2) shows recently played tracks live beside the player."
+msgstr "Widescreen Split (P1) muestra una portada grande a la izquierda y controles a la derecha (predeterminado). Studio + Historial (P2) muestra las últimas reproducidas en vivo junto al reproductor."
+
+msgid "Desktop Song Request Layout"
+msgstr "Diseño de Solicitud de Canciones en Escritorio"
+
+msgid "2×3 Grid + Surprise (R1) shows 6 suggestions in 2 columns (default). A–Z Index (R2) adds a quick alphabetical bar above the 2-column list."
+msgstr "Cuadrícula 2×3 + Sorpresa (R1) muestra 6 sugerencias en 2 columnas (predeterminado). Índice A–Z (R2) añade una barra alfabética rápida sobre la lista en 2 columnas."
+
+msgid "Share Message (Public Player)"
+msgstr "Frase para Compartir (Reproductor Público)"
+
+msgid "Sets the default text used when sharing the public page via the Share button (WhatsApp, Telegram, X, and native mobile share menu)."
+msgstr "Define el texto predeterminado usado al compartir la página pública con el botón Compartir (WhatsApp, Telegram, X y menú nativo del móvil)."
+
+msgid "Open Graph Card Description (WhatsApp / social media)"
+msgstr "Descripción de la tarjeta Open Graph (WhatsApp / redes)"
+
+msgid "Optional. Appears in the preview card when pasting the station link on WhatsApp/social media. If empty, uses the station description."
+msgstr "Opcional. Aparece en la tarjeta de vista previa al pegar el enlace de la emisora en WhatsApp/redes. Si está vacío, usa la descripción de la emisora."
+
+msgid "Available placeholders: {station} (station name), {song} (current song), and {url} (page link)."
+msgstr "Marcadores disponibles: {station} (nombre de la emisora), {song} (canción actual) y {url} (enlace de la página)."
+
+msgid "Public player equalizer"
+msgstr "Ecualizador en el reproductor público"
+
+msgid "Controls the EQ shown on the public page. Listeners can adjust it directly in the player."
+msgstr "Controla el ecualizador mostrado en la página pública. El oyente puede ajustarlo en el propio reproductor."
+
+msgid "Show EQ button in player"
+msgstr "Mostrar botón de EQ en el reproductor"
+
+msgid "Disable to hide the EQ button from the public page."
+msgstr "Desactiva para ocultar el botón de EQ de la página pública."
+
+msgid "EQ enabled by default"
+msgstr "EQ activado por defecto"
+
+msgid "Sets whether the equalizer starts active for new listeners."
+msgstr "Define si el ecualizador comienza activo para nuevos oyentes."
+
+msgid "Default EQ preset"
+msgstr "Preajuste predeterminado de EQ"
+
+msgid "Default EQ theme"
+msgstr "Tema predeterminado de EQ"
+
+msgid "Play button"
+msgstr "Botón de reproducción"
+
+msgid "Size and color of the main button on the public player."
+msgstr "Tamaño y color del botón principal del reproductor público."
+
+msgid "Play button size"
+msgstr "Tamaño del botón de reproducción"
+
+msgid "Play button color"
+msgstr "Color del botón de reproducción"
+
+msgid "Studio + Live History (P2)"
+msgstr "Studio + Historial en vivo (P2)"
+
+msgid "A–Z Index + 2 Columns (R2)"
+msgstr "Índice A–Z + 2 Columnas (R2)"
+
+msgid "Compact Classic"
+msgstr "Clásico compacto"
+
+msgid "Default: 🎧 I'm listening now on {station}: [Song]. Listen live with me:"
+msgstr "Predeterminado: 🎧 Estoy escuchando ahora en {station}: [Canción]. Escucha en vivo conmigo:"
+
+msgid "Option 2: 🎧 Now playing on {station}: [Song]. Listen live:"
+msgstr "Opción 2: 🎧 Sonando ahora en {station}: [Canción]. Escucha en vivo:"
+
+msgid "Medium (88 px)"
+msgstr "Mediano (88 px)"
+
+msgid "Large (104 px, default)"
+msgstr "Grande (104 px, predeterminado)"
+
+msgid "Public Player Settings"
+msgstr "Configuración del Reproductor Público"
+
+msgid "Station Images"
+msgstr "Imágenes de la Emisora"
+
+msgid "Customize the background and default cover art shown on the Public Player when a track has no artwork of its own."
+msgstr "Personaliza el fondo y la portada predeterminada que se muestran en el Reproductor Público cuando una pista no tiene carátula propia."
+
+msgid "Recommended: 1920×1080 px (JPG, PNG, or WebP)"
+msgstr "Recomendado: 1920×1080 px (JPG, PNG o WebP)"
+
+msgid "Recommended: 800×800 px (1:1 square format)"
+msgstr "Recomendado: 800×800 px (formato cuadrado 1:1)"
+
+msgid "Upload New Image"
+msgstr "Subir Nueva Imagen"
+
+msgid "Station Offline Message"
+msgstr "Mensaje de Emisora Fuera de Línea"
+
+msgid "Set the text displayed on the public player when the station is offline. The default cover art and background are uploaded directly in the image cards above."
+msgstr "Define el texto que se muestra en el reproductor público cuando la emisora está fuera de línea. La portada predeterminada y el fondo se suben directamente en las tarjetas de imagen de arriba."
+
+msgid "Advanced Customization (CSS & JavaScript)"
+msgstr "Personalización Avanzada (CSS y JavaScript)"
+
+msgid "For developers who want to apply custom CSS styles or scripts to the public player."
+msgstr "Para desarrolladores que desean aplicar estilos CSS o scripts personalizados al reproductor público."
+
+msgid "Fill in only if you want to change your access password."
+msgstr "Rellena solo si deseas cambiar tu contraseña de acceso."
+
+msgid "Hide ▴"
+msgstr "Ocultar ▴"
+
+msgid "Change Password ▾"
+msgstr "Cambiar Contraseña ▾"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+msgid "Please enter your current password and new password."
+msgstr "Introduce tu contraseña actual y la nueva contraseña."
+
+msgid "New password confirmation does not match."
+msgstr "La confirmación de la nueva contraseña no coincide."
+
+msgid "Music Thermometer"
+msgstr "Termómetro Musical"
+
+msgid "Time Signal"
+msgstr "Señal horaria"
+
+msgid "Station Time Signal"
+msgstr "Señal horaria de la emisora"
+
+msgid "Station feature, independent of AI announcers. The signal keeps playing even if AI is disabled or misconfigured."
+msgstr "Función de la emisora, independiente de los locutores IA. La señal sigue sonando incluso si la IA está desactivada o mal configurada."
+
+msgid "Enable time signal (beep or custom audio)"
+msgstr "Activar señal horaria (pitido o audio propio)"
+
+msgid "Signal audio"
+msgstr "Audio de la señal"
+
+msgid "Choose audio from library or upload new"
+msgstr "Elegir audio de la biblioteca o subir uno nuevo"
+
+msgid "Window start"
+msgstr "Inicio de la ventana"
+
+msgid "Main Information"
+msgstr "Información Principal"
+
+msgid "How your station appears in the public player, directories, and apps."
+msgstr "Cómo aparece tu emisora en el reproductor público, directorios y aplicaciones."
+
+msgid "Region, Timezone & History"
+msgstr "Región, Zona Horaria e Historial"
+
+msgid "Sets the schedule clock and how many recent songs appear in the player."
+msgstr "Define el reloj de la programación y cuántas canciones recientes aparecen en el reproductor."
+
+msgid "Features & Public Player"
+msgstr "Funciones y Reproductor Público"
+
+msgid "Enable or disable features available to your listeners."
+msgstr "Activa o desactiva las funciones disponibles para tus oyentes."
+
+msgid "Allows listeners without logging in to access this station's public pages (Player, Requests, On-Demand, etc.)."
+msgstr "Permite que los oyentes sin iniciar sesión accedan a las páginas públicas de esta emisora (Reproductor, Pedidos, On-Demand, etc.)."
+
+msgid "Enable Playlist Groups on this Station"
+msgstr "Habilitar Grupos de Playlists en esta Emisora"
+
+msgid "Shows the Playlist Groups tab in playlist management (requires Playlist Groups enabled in Administration › System Settings)."
+msgstr "Muestra la pestaña Grupos de Playlists en la gestión de playlists (requiere Grupos de Playlists activado en Administración › Configuración del Sistema)."
+
+msgid "Technical Options (Short URL)"
+msgstr "Opciones Técnicas (URL Corta)"
+
+msgid "Countdown timer shown on the \"On Air\" card during the final seconds of a song."
+msgstr "Cuenta regresiva mostrada en la tarjeta \"Al aire\" durante los últimos segundos de la canción."
+
+msgid "Final seconds (5 to 99)"
+msgstr "Últimos segundos (5 a 99)"
+
+msgid "Default: 30 seconds."
+msgstr "Predeterminado: 30 segundos."
+
+msgid "Off by default."
+msgstr "Desactivado por defecto."
+
+msgid "Medium"
+msgstr "Media"
+
+msgid "Live Chat"
+msgstr "Chat en Vivo"
+
+msgid "Live Chat on Public Page"
+msgstr "Chat en Vivo en la Página Pública"
+
+msgid "Allows listeners to chat live on the station's public page, with rule + AI moderation, anti-flood, and optional AI announcer participation."
+msgstr "Permite que los oyentes chateen en vivo en la página pública de la emisora, con moderación por reglas + IA, anti-flood y participación opcional del locutor IA."
+
+msgid "Enable Live Chat on Public Page"
+msgstr "Activar Chat en Vivo en la Página Pública"
+
+msgid "Shows the chat to listeners on the public player and enables the moderation panel in the station sidebar."
+msgstr "Muestra el chat a los oyentes en el reproductor público y activa el panel de moderación en el menú lateral de la emisora."
+
+msgid "Drawer starts open and can be minimized/reopened with the 💬 button (default). Docked beside keeps chat always visible next to the player."
+msgstr "El cajón inicia abierto y puede minimizarse/reabrirse con el botón 💬 (predeterminado). Fijo al lado mantiene el chat siempre visible junto al reproductor."
+
+msgid "Bottom Sheet opens over the player without interrupting audio (default). Embedded displays the chat directly below the player."
+msgstr "Bottom Sheet se abre sobre el reproductor sin interrumpir el audio (predeterminado). Integrado muestra el chat justo debajo del reproductor."
+
+msgid "Minimum time between messages from the same listener (0 = no limit, default: 5s)."
+msgstr "Tiempo mínimo entre mensajes del mismo oyente (0 = sin límite, predeterminado: 5s)."
+
+msgid "Show Song Request notices in chat"
+msgstr "Mostrar avisos de Solicitudes de Canciones en el chat"
+
+msgid "Automatically posts a subtle notice in chat when a listener submits an approved request."
+msgstr "Publica automáticamente una notificación discreta en el chat cuando un oyente envía una solicitud aprobada."
+
+msgid "Restrict chat operating hours"
+msgstr "Restringir horario de funcionamiento del chat"
+
+msgid "When enabled, automatically closes message sending outside the configured time window (e.g., overnight)."
+msgstr "Cuando está activado, cierra automáticamente el envío de mensajes fuera de la franja horaria configurada (ej.: madrugada)."
+
+msgid "Chat opening time"
+msgstr "Hora de apertura del chat"
+
+msgid "Closing time (00:00 = midnight)"
+msgstr "Hora de cierre (00:00 = medianoche)"
+
+msgid "Smart AI Moderation (DeepSeek)"
+msgstr "Moderación inteligente por IA (DeepSeek)"
+
+msgid "Analyzes messages beyond keywords to block harassment, disguised puns, and spam before going live."
+msgstr "Analiza mensajes más allá de las palabras clave para bloquear acoso, juegos de palabras disfrazados y spam antes de salir al aire."
+
+msgid "Minimum interval between AI chat replies (seconds)"
+msgstr "Intervalo mínimo entre respuestas de la IA en el chat (segundos)"
+
+msgid "Cooldown between automatic AI announcer chat replies so conversation isn't flooded (default: 45s)."
+msgstr "Tiempo de espera entre respuestas automáticas del locutor IA en el chat para no saturar la conversación (predeterminado: 45s)."
+
+msgid "AI participation mode"
+msgstr "Modo de participación de la IA"
+
+msgid "Only when mentioned (@ or name)"
+msgstr "Solo cuando se menciona (@ o nombre)"
+
+msgid "Require email verification for new chat accounts"
+msgstr "Requerir verificación de correo electrónico para nuevas cuentas del chat"
+
+msgid "When enabled (requires SMTP configured), new accounts can log in but can only send messages and react after confirming the emailed link. Existing accounts remain verified."
+msgstr "Cuando está activado (requiere SMTP configurado), las nuevas cuentas pueden iniciar sesión pero solo pueden enviar mensajes y reaccionar tras confirmar el enlace enviado por correo. Las cuentas existentes permanecen verificadas."
+
+msgid "100 = replies whenever cooldown allows; lower values make conversation more spontaneous."
+msgstr "100 = responde siempre que el tiempo de espera lo permita; valores menores hacen la conversación más espontánea."
+
+msgid "Discuss daily news in chat"
+msgstr "Hablar de noticias del día en el chat"
+
+msgid "Uses configured news sources; cites only the summary without URLs and respects the interval below."
+msgstr "Usa las fuentes de noticias configuradas; cita solo el resumen, sin URL, y respeta el intervalo siguiente."
+
+msgid "Minimum interval between news in chat (minutes)"
+msgstr "Intervalo mínimo entre noticias en el chat (minutos)"
+
+msgid "Default: 120 minutes. Avoids turning the chat into a news broadcast."
+msgstr "Predeterminado: 120 minutos. Evita convertir la conversación en un noticiero."
+
+msgid "Send on-air voiceover to chat"
+msgstr "Enviar locución al aire al chat"
+
+msgid "Automatically posts the on-air AI announcer speech in chat (text, audio player, or both)."
+msgstr "Publica automáticamente en el chat la locución del locutor IA que salió al aire (texto, reproductor de audio o ambos)."
+
+msgid "Delay before posting voiceover to chat (seconds)"
+msgstr "Retraso para publicar la locución en el chat (segundos)"
+
+msgid "Compensates for streaming delay so the message/audio appears in chat right when the listener hears it (default: 15s)."
+msgstr "Compensa el retraso del streaming para que el mensaje/audio aparezca en el chat justo cuando el oyente lo escucha (predeterminado: 15s)."
+
+msgid "Chat account button label"
+msgstr "Texto del botón de cuenta en el chat"
+
+msgid "Text displayed for visitors to create or sign in to their chat account (default: Sign In)."
+msgstr "Texto mostrado al visitante para crear o acceder a su cuenta en el chat (predeterminado: Iniciar Sesión)."
+
+msgid "Allows VIP/Ambassador listeners to use a command hidden from public chat that places a song at the front of the queue. Chat only shows the confirmation emoji."
+msgstr "Permite a oyentes VIP/Embajador usar un comando que no aparece en el chat público y coloca una canción al frente de la cola. El chat solo muestra el emoji de confirmación."
+
+msgid "Off by default. Only authenticated accounts with VIP or Ambassador status can use it."
+msgstr "Desactivado por defecto. Solo cuentas autenticadas con nivel VIP o Embajador pueden usarlo."
+
+msgid "Without the slash. E.g.: playnext → /playnext Artist Song."
+msgstr "Sin la barra. Ej.: colar → /colar Artista Canción."
+
+msgid "0 = no limit. Default: 30s."
+msgstr "0 = sin límite. Predeterminado: 30s."
+
+msgid "When the song plays, the AI announcer introduces it as a special request and mentions the listener who used the command."
+msgstr "Cuando suene la canción, el locutor IA la presenta como un pedido especial y menciona al oyente que usó el comando."
+
+msgid "Confirmation"
+msgstr "Confirmación"
+
+msgid "Confirmation text"
+msgstr "Texto de confirmación"
+
+msgid "Denial"
+msgstr "Denegación"
+
+msgid "Denial text"
+msgstr "Texto de denegación"
+
+msgid "Option A — On-demand drawer (💬 button)"
+msgstr "Opción A — Cajón bajo demanda (botón 💬)"
+
+msgid "Option B — Docked chat beside player"
+msgstr "Opción B — Chat fijo junto al reproductor"
+
+msgid "Option A — On-demand Bottom Sheet (💬 button)"
+msgstr "Opción A — Bottom Sheet bajo demanda (botón 💬)"
+
+msgid "Option B — Embedded chat below player"
+msgstr "Opción B — Chat integrado debajo del reproductor"
+
+msgid "Voiceover text only"
+msgstr "Solo texto de la locución"
+
+msgid "Audio player only"
+msgstr "Solo reproductor de audio"
+
+msgid "Text + audio player"
+msgstr "Texto + reproductor de audio"
+
+msgid "Music Thermometer & Repertoire"
+msgstr "Termómetro Musical y Repertorio"
+
+msgid "Listener approval (👍/👎), zero-result searches, and song suggestions."
+msgstr "Aprobación de oyentes (👍/👎), búsquedas sin resultados y sugerencias de canciones."
+
+msgid "Overall Approval"
+msgstr "Aprobación General"
+
+msgid "Pending Suggestions"
+msgstr "Sugerencias Pendientes"
+
+msgid "Not Found & Suggestions"
+msgstr "No Encontradas y Sugerencias"
+
+msgid "Approval"
+msgstr "Aprobación"
+
+msgid "No votes recorded in this period."
+msgstr "No se registraron votos en este período."
+
+msgid "Listener Song Suggestions"
+msgstr "Sugerencias de Inclusión de Oyentes"
+
+msgid "No suggestions received yet."
+msgstr "Aún no se han recibido sugerencias."
+
+msgid "Could not load the Music Thermometer."
+msgstr "No se pudo cargar el Termómetro Musical."
+
+msgid "Zero-Result Searches"
+msgstr "Búsquedas sin Resultados"
+
+msgid "Searches"
+msgstr "Búsquedas"
+
+msgid "All"
+msgstr "Todo"
+
+msgid "Phoneme (optional, ElevenLabs Turbo/Flash)"
+msgstr "Fonema (opcional, ElevenLabs Turbo/Flash)"
+
+msgid "Phoneme alphabet"
+msgstr "Alfabeto del fonema"
+
+msgid "With a phoneme, the term becomes a <phoneme> tag in TTS. Works only on Turbo/Flash models; others use the written pronunciation."
+msgstr "Con fonema, el término se convierte en una etiqueta <phoneme> en TTS. Solo funciona en modelos Turbo/Flash; los demás usan la pronunciación escrita."
+
+msgid "Listen to a sample phrase with the pronunciation rule before saving."
+msgstr "Escucha una frase de ejemplo con la regla de pronunciación antes de guardar."
+
+msgid "e.g. My Radio 95 FM"
+msgstr "ej.: Mi Radio 95 FM"
+
+msgid "Station Website"
+msgstr "Sitio de la Emisora"
+
+msgid "Edit appearance, layout, pages, blog, and publish locally or to an external server (FTP/FTPS)."
+msgstr "Edita apariencia, diseño, páginas, blog y publica localmente o en un servidor externo (FTP/FTPS)."
+
+msgid "Open Preview"
+msgstr "Abrir Vista Previa"
+
+msgid "Publishing…"
+msgstr "Publicando…"
+
+msgid "Publish / Sync"
+msgstr "Publicar / Sincronizar"
+
+msgid "Save & Publish Locally"
+msgstr "Guardar y Publicar Localmente"
+
+msgid "Site Name"
+msgstr "Nombre del Sitio"
+
+msgid "Slogan"
+msgstr "Eslogan"
+
+msgid "Theme & Visual Layout (12 options — live preview)"
+msgstr "Tema y Diseño Visual (12 opciones — vista previa en vivo)"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Home & Layout"
+msgstr "Inicio y Diseño"
+
+msgid "Pages & Menu"
+msgstr "Páginas y Menú"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Hosting & SEO"
+msgstr "Alojamiento y SEO"
+
+msgid "1. Studio (Default)"
+msgstr "1. Studio (Predeterminado)"
+
+msgid "Balanced layout with top bar, horizontal hero, and 3-column grid."
+msgstr "Diseño equilibrado con barra superior, hero horizontal y cuadrícula de 3 columnas."
+
+msgid "2. Editorial Magazine"
+msgstr "2. Editorial Magazine"
+
+msgid "Cultural magazine style: warm paper, serifs, and fine dividers."
+msgstr "Estilo revista cultural: papel cálido, serifas y divisores finos."
+
+msgid "3. Neon Cyber Radio"
+msgstr "3. Neon Cyber Radio"
+
+msgid "Obsidian night look with glassmorphism and cyan/magenta neon glows."
+msgstr "Estilo nocturno obsidian con glassmorphism y brillos neón cian/magenta."
+
+msgid "4. Indie Brutalist"
+msgstr "4. Indie Brutalist"
+
+msgid "Bold Swiss visual with thick borders and solid shadows."
+msgstr "Visual suizo audaz con bordes gruesos y sombras sólidas."
+
+msgid "5. Vinyl Warm Studio"
+msgstr "5. Vinyl Warm Studio"
+
+msgid "Cozy analog studio in charcoal, golden amber, and cream."
+msgstr "Estudio analógico cálido en carbón, ámbar dorado y crema."
+
+msgid "6. Minimal Air"
+msgstr "6. Minimal Air"
+
+msgid "Ultra-clean with frosted glass, 24px corners, and generous whitespace."
+msgstr "Ultra limpio con vidrio esmerilado, esquinas de 24px y amplio espacio visual."
+
+msgid "7. Split Studio (Sidebar)"
+msgstr "7. Split Studio (Barra lateral)"
+
+msgid "Fixed left sidebar in Spotify/Web App style with scrolling feed on the right."
+msgstr "Barra lateral fija a la izquierda estilo Spotify/Web App con feed desplazable a la derecha."
+
+msgid "8. Full-Bleed Cinema"
+msgstr "8. Full-Bleed Cinema"
+
+msgid "Dramatic full-screen panoramic banner and asymmetric news grid."
+msgstr "Banner panorámico dramático a pantalla completa y cuadrícula asimétrica de noticias."
+
+msgid "9. Bento Modular"
+msgstr "9. Bento Modular"
+
+msgid "Apple Bento-style asymmetric mosaic with combined cards above the fold."
+msgstr "Mosaico asimétrico estilo Apple Bento con tarjetas combinadas en el primer pliegue."
+
+msgid "10. 3-Column Portal"
+msgstr "10. Portal 3 Columnas"
+
+msgid "Centered magazine/newspaper header with fine dividers and serif typography."
+msgstr "Encabezado centrado de revista/periódico con divisores finos y tipografía con serifa."
+
+msgid "11. Player-First (NTS)"
+msgstr "11. Player-First (NTS)"
+
+msgid "100% focus on centered audio at the top with a clean article list below."
+msgstr "Enfoque 100% en el audio centrado arriba con una lista limpia de artículos debajo."
+
+msgid "12. Broadcast Deck"
+msgstr "12. Broadcast Deck"
+
+msgid "FM studio with top highlight strip and horizontal editorial blog list."
+msgstr "Estudio FM con franja destacada arriba y blog en lista editorial horizontal."
+
+msgid "Song requests will automatically resume when the next block goes on air."
+msgstr "Las solicitudes de canciones volverán automáticamente cuando el próximo bloque salga al aire."
+
+msgid "Search song or artist..."
+msgstr "Buscar canción o artista..."
+
+msgid "Surprise me — pick a random song now"
+msgstr "Sorpréndeme — elegir una canción al azar ahora"
+
+msgid "Tap a song to request"
+msgstr "Toca una canción para pedirla"
+
+msgid "Suggestions for you"
+msgstr "Sugerencias para ti"
+
+msgid "More suggestions"
+msgstr "Otras sugerencias"
+
+msgid "Loading songs..."
+msgstr "Cargando canciones..."
+
+msgid "No songs found in the library."
+msgstr "No se encontraron canciones en la biblioteca."
+
+msgid "Didn't find your song? Suggest it!"
+msgstr "¿No encontraste tu canción? ¡Pide incluirla!"
+
+msgid "Suggest a song for the station library"
+msgstr "Sugerir canción para la biblioteca de la emisora"
+
+msgid "Suggestion sent! Our team will review it for inclusion in the playlist."
+msgstr "¡Sugerencia enviada! Nuestro equipo la evaluará para incluirla en la programación."
+
+msgid "Song name *"
+msgstr "Nombre de la canción *"
+
+msgid "Version, album, or message (optional)"
+msgstr "Versión, álbum o mensaje (opcional)"
+
+msgid "Send suggestion"
+msgstr "Enviar sugerencia"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Automatic mixing, cue points, fade, and gain adjustments between tracks. For audio processors (Clive, Master_me, Normalization, or Stereo Tool), use the Audio Processor section in the sidebar."
+msgstr "Ajustes automáticos de mezcla, puntos de corte (cue), fundido y ganancia entre pistas. Para procesadores de audio (Clive, Master_me, Normalización o Stereo Tool), usa la sección Procesador de Audio en el menú lateral."
+
+msgid "Share Encoders Between Broadcasts"
+msgstr "Compartir Codificadores Entre Transmisiones"
+
+msgid "If you have multiple streams in the same format and bitrate, enabling this option can significantly reduce CPU usage. Disable if you encounter issues with shared encoding."
+msgstr "Si tienes múltiples transmisiones en el mismo formato y bitrate, activar esta opción puede reducir significativamente el uso de CPU. Desactívala si encuentras problemas con la codificación compartida."
+
+msgid "By default, sequential playlists resume where they left off when the station restarts. Enable this option to reset their order from the beginning. Individual playlists can be excluded from this rule."
+msgstr "Por defecto, las playlists secuenciales continúan donde quedaron al reiniciar la emisora. Activa esta opción para reiniciar su orden desde el principio. Las playlists individuales pueden excluirse de esta regla."
+
+msgid "Upcoming Queue Indicator"
+msgstr "Indicador en la Cola de Próximos Audios"
+
+msgid "Choose whether the Live panel shows the estimated play time or the position (#1, #2...) of each item in the queue."
+msgstr "Elige si el panel En Vivo muestra la hora estimada de reproducción o la posición (#1, #2...) de cada elemento en la cola."
+
+msgid "Holds listener requests near the top of the hour (:00), hourly events, and show/shift transitions, playing the request right after without disrupting the schedule."
+msgstr "Retiene pedidos de oyentes cerca de la hora en punto (:00), eventos horarios y cambios de programa/turno, reproduciendo el pedido justo después sin interrumpir la programación."
+
+msgid "Transition protection margin (minutes)"
+msgstr "Margen de protección de cambio (minutos)"
+
+msgid "How many minutes before and after the top of the hour (:00) and before show/shift changes requests wait (default: 4 min)."
+msgstr "Cuántos minutos antes y después de la hora en punto (:00) y antes de cambios de programa/turno esperan los pedidos (predeterminado: 4 min)."
+
+msgid "Hourly limit for out-of-schedule playlist requests"
+msgstr "Límite por hora de pedidos de playlists fuera de horario"
+
+msgid "Maximum public requests per hour from themed playlists outside the current block (e.g., requesting Love Songs during the day). 0 = no limit. Does not affect the internal MCast panel."
+msgstr "Máximo de pedidos públicos por hora de playlists temáticas fuera del bloque actual (ej.: pedir Love Songs durante el día). 0 = sin límite. No afecta al panel interno de MCast."
+
+msgid "Artist Duplicate Prevention Interval (Minutes)"
+msgstr "Intervalo de Prevención de Repetición de Artistas (Minutos)"
+
+msgid "Sets the time window (in minutes) in play history where the algorithm avoids repeating the same artist. Stations with many tracks by the same artists can use a shorter interval. Leave blank to use the default interval."
+msgstr "Define el intervalo de tiempo (en minutos) en el historial durante el cual el algoritmo evita repetir el mismo artista. Emisoras con muchas pistas de los mismos artistas pueden usar un intervalo menor. Déjalo vacío para usar el predeterminado."
+
+msgid "Allows talking over the broadcast while automatically ducking the background music — directly from the browser or via external apps."
+msgstr "Permite hablar sobre la programación bajando la música de fondo automáticamente — tanto desde el navegador como desde aplicaciones externas."
+
+msgid "Enable BG Talk-Over on station"
+msgstr "Activar Talk-Over de fondo en la emisora"
+
+msgid "Initial BG Music Volume"
+msgstr "Volumen inicial de la música de fondo"
+
+msgid "Starts at 20% and can be adjusted live on the On Air card."
+msgstr "Comienza en 20% y se puede ajustar en vivo en la tarjeta Al Aire."
+
+msgid "Low-Latency Buffer (seconds)"
+msgstr "Búfer de Baja Latencia (segundos)"
+
+msgid "Recommended default: 0.4s for quick response when speaking."
+msgstr "Predeterminado recomendado: 0,4s para respuesta rápida al hablar."
+
+msgid "Use only if you want to connect broadcasters via external apps (BUTT, Mixxx, mobile) for BG talk-over. You do not need a channel here to talk from the browser."
+msgstr "Úsalo solo si quieres conectar locutores desde apps externas (BUTT, Mixxx, móvil) hablando en fondo. Para hablar desde el navegador no necesitas crear canal aquí."
+
+msgid "No external channel configured — the direct browser microphone already works automatically."
+msgstr "Ningún canal externo configurado — el micrófono directo desde el navegador ya funciona automáticamente."
+
+msgid "Estimated time (HH:MM)"
+msgstr "Hora estimada (HH:MM)"
+
+msgid "Queue position (#1, #2...)"
+msgstr "Posición en la cola (#1, #2...)"
+
+msgid "Not installed on this server"
+msgstr "No instalado en este servidor"
+
+msgid "Automatically installed from the official Thimeo package. Shared across all stations on this server."
+msgstr "Instalado automáticamente desde el paquete oficial de Thimeo. Compartido entre todas las emisoras de este servidor."
+
+msgid "About the License"
+msgstr "Acerca de la Licencia"
+
+msgid "MCast does not bundle the Stereo Tool binary — the button above downloads the official library directly from download.thimeo.com. A Thimeo license is required only for commercial use (configured per station under Audio Processor → Stereo Tool)."
+msgstr "MCast no empaqueta el binario de Stereo Tool — el botón de arriba descarga la biblioteca oficial directamente desde download.thimeo.com. La licencia de Thimeo solo se requiere para uso comercial (configurada por emisora en Procesador de Audio → Stereo Tool)."
+
+msgid "Include currently playing song"
+msgstr "Incluir la canción que suena ahora"
+
+msgid "Link copied!"
+msgstr "¡Enlace copiado!"
+
+msgid "Copy station link"
+msgstr "Copiar enlace de la emisora"
+
+msgid "Station QR Code"
+msgstr "Código QR de la emisora"
+
+msgid "Listen on mobile (QR Code)"
+msgstr "Escuchar en el móvil (Código QR)"
+
+msgid "Point your camera to open the player directly on iPhone or Android."
+msgstr "Apunta la cámara para abrir el reproductor directamente en iPhone o Android."
+
+msgid "Free catalogs, Spotify link, or direct URL — folder, playlists, and tags in one step."
+msgstr "Catálogos libres, enlace de Spotify o URL directa — carpeta, playlists y etiquetas en un solo paso."
+
+msgid "not configured"
+msgstr "no configurado"
+
+msgid "Paste your cookies.txt content here (Netscape format)"
+msgstr "Pega aquí el contenido de cookies.txt (formato Netscape)"
+
+msgid "Keys and cookies are stored in the station private file (0600) and are never displayed back."
+msgstr "Las claves y cookies se guardan en el archivo privado de la emisora (0600) y nunca se vuelven a mostrar."
+
+msgid "Artist, song, or album..."
+msgstr "Artista, canción o álbum..."
+
+msgid "Accepts song, album, or playlist. Audio is resolved on the server and passes the quality gate."
+msgstr "Acepta canción, álbum o playlist. El audio se resuelve en el servidor y pasa el control de calidad."
+
+msgid "Spotify not configured yet."
+msgstr "Spotify aún no configurado."
+
+msgid "Title (required if the file has no tag)"
+msgstr "Título (obligatorio si el archivo no tiene etiqueta)"
+
+msgid "http(s) only. Can be an audio file or a page exposing audio (og:audio, <audio>, or .mp3 link). Validated with ffprobe before entering the library."
+msgstr "Solo http(s). Puede ser un archivo de audio o una página que exponga audio (og:audio, <audio> o enlace .mp3). Validado con ffprobe antes de entrar a la biblioteca."
+
+msgid "Listen to preview"
+msgstr "Escuchar vista previa"
+
+msgid "Preview unavailable for this source"
+msgstr "Vista previa no disponible para esta fuente"
+
+msgid "Import"
+msgstr "Importación"
+
+msgid "Minimum accepted quality (192 kbps)"
+msgstr "Calidad mínima aceptada (192 kbps)"
+
+msgid "Add to playlists"
+msgstr "Añadir a playlists"
+
+msgid "No playlists available."
+msgstr "No hay playlists disponibles."
+
+msgid "Could not play this preview."
+msgstr "No se pudo reproducir esta vista previa."
+
+msgid "Catalogs"
+msgstr "Catálogos"
+
+msgid "Spotify Link"
+msgstr "Enlace de Spotify"
+
+msgid "By URL"
+msgstr "Por URL"
+
+msgid "license"
+msgstr "licencia"
+
+msgid "Already exists"
+msgstr "Ya existe"
+
+msgid "Spotify not configured."
+msgstr "Spotify no configurado."
+
+msgid "Spotify link not found."
+msgstr "Enlace de Spotify no encontrado."
+
+msgid "Paste the cookies.txt content before saving."
+msgstr "Pega el contenido de cookies.txt antes de guardar."
+
+msgid "Fill in Spotify client_id and client_secret."
+msgstr "Completa client_id y client_secret de Spotify."
+
+msgid "Live Chat — Moderation & DJ"
+msgstr "Chat en Vivo — Moderación y DJ"
+
+msgid "messages in history (last 24h / max 200)"
+msgstr "mensajes en el historial (últimas 24h / máx. 200)"
+
+msgid "Live Chat is disabled on this station. Enable it in Edit Station → Live Chat tab."
+msgstr "El Chat en Vivo está desactivado en esta emisora. Actívalo en Editar Emisora → pestaña Chat en Vivo."
+
+msgid "E.g.: Tonight at 10 PM is Love Songs — request your track!"
+msgstr "Ej.: Hoy a las 22h hay Love Songs — ¡pide tu canción!"
+
+msgid "Send to AI Announcer to comment on the next on-air break"
+msgstr "Enviar al Locutor IA para comentar en la próxima salida al aire"
+
+msgid "Default Listener Avatar"
+msgstr "Avatar Predeterminado de Oyentes"
+
+msgid "Order: 1. User photo → 2. Gravatar → 3. Default image below."
+msgstr "Orden: 1. Foto del usuario → 2. Gravatar → 3. Imagen predeterminada abajo."
+
+msgid "Upload Default Image"
+msgstr "Subir Imagen Predeterminada"
+
+msgid "JPG, PNG, or WebP (up to 2 MB)."
+msgstr "JPG, PNG o WebP (hasta 2 MB)."
+
+msgid "Reply as Station / DJ"
+msgstr "Responder como la Emisora / DJ"
+
+msgid "Write an official reply (shown with the station badge)..."
+msgstr "Escribe una respuesta oficial (aparece con la insignia de la emisora)..."
+
+msgid "Until"
+msgstr "Hasta"
+
+msgid "Could not load live chat."
+msgstr "No se pudo cargar el chat en vivo."
+
+msgid "Chat history cleared."
+msgstr "Historial del chat borrado."
+
+msgid "Image too large (max 2 MB)."
+msgstr "Imagen demasiado grande (máx. 2 MB)."
+
+msgid "Default avatar updated."
+msgstr "Avatar predeterminado actualizado."
+
+msgid "Failed to upload default avatar."
+msgstr "Error al subir el avatar predeterminado."
+
+msgid "Default avatar restored."
+msgstr "Avatar predeterminado restaurado."
+
+msgid "Failed to restore default avatar."
+msgstr "Error al restaurar el avatar predeterminado."
+
+msgid "Wish a good lunch on opening"
+msgstr "Desear buen provecho en la apertura"
+
+msgid "to"
+msgstr "hasta"
+
+msgid "Mentions per hour:"
+msgstr "Menciones por hora:"
+
+msgid "Voiceover Naturalness (Human FM Style)"
+msgstr "Naturalidad de la locución (Estilo FM Humano)"
+
+msgid "Optional settings to make voiceovers more spontaneous and varied."
+msgstr "Ajustes opcionales para hacer las intervenciones más espontáneas y variadas."
+
+msgid "Comment on previous song (back-sell)"
+msgstr "Comentar la canción anterior (back-sell)"
+
+msgid "Day-of-week awareness"
+msgstr "Conciencia del día de la semana"
+
+msgid "Respect intro time (ramp)"
+msgstr "Respetar el tiempo de introducción (ramp)"
+
+msgid "Creative hooks with the song title"
+msgstr "Ganchos creativos con el título de la canción"
+
+msgid "Default voiceover tone"
+msgstr "Tono predeterminado de la locución"
+
+msgid "Casual / Upbeat"
+msgstr "Relajado / Animado"
+
+msgid "Serious / Sober"
+msgstr "Serio / Sobrio"
+
+msgid "Spontaneity level"
+msgstr "Nivel de espontaneidad"
+
+msgid "Balanced (default)"
+msgstr "Equilibrado (predeterminado)"
+
+msgid "Spontaneous (more creative)"
+msgstr "Espontáneo (más creativo)"
+
+msgid "Request Filters (Moderation)"
+msgstr "Filtros de Pedidos (Moderación)"
+
+msgid "Blocks profanity, prank puns, and blocked terms before going on air."
+msgstr "Bloquea groserías, bromas de doble sentido y términos bloqueados antes de salir al aire."
+
+msgid "Automatic profanity and prank filter"
+msgstr "Filtro automático de groserías y bromas"
+
+msgid "Block request and notify listener (default)"
+msgstr "Bloquear pedido y avisar al oyente (predeterminado)"
+
+msgid "Accept song without voiceover and notify listener"
+msgstr "Aceptar la canción sin locución y avisar al oyente"
+
+msgid "No manual terms added (the automatic filter already covers profanity and classic pranks)."
+msgstr "Ningún término manual añadido (el filtro automático ya cubre groserías y bromas clásicas)."
+
+msgid "Voice and/or chime at :00 — music is never interrupted."
+msgstr "Voz y/o señal sonora a las :00 — la música nunca se interrumpe."
+
+msgid "Tolerance (min)"
+msgstr "Tolerancia (min)"
+
+msgid "At :00, over the music"
+msgstr "A las :00, sobre la música"
+
+msgid "Audio is pre-generated at :58/:59 and enters right at :00. Music keeps playing, just ducked."
+msgstr "El audio se pregenera a :58/:59 y entra exactamente a :00. La música sigue sonando, solo baja el volumen (ducking)."
+
+msgid "At the next track transition"
+msgstr "En el cambio de la próxima pista"
+
+msgid "Voiceover is generated on the spot and plays in the break after the hour without overlapping music."
+msgstr "La locución se genera al momento y entra en la pausa después de la hora sin superponerse a la música."
+
+msgid "voice is pre-generated at :58/:59 and enters right at :00 over the music; music keeps playing, just ducked."
+msgstr "la voz se pregenera a :58/:59 y entra exactamente a :00 sobre la música; la música sigue sonando, solo baja el volumen."
+
+msgid "Release year"
+msgstr "Año de lanzamiento"
+
+msgid "Chart position"
+msgstr "Posición en listas"
+
+msgid "Checked types are excluded from the fact and the prompt forbids mentioning them in this break. All unchecked = default behavior."
+msgstr "Los tipos marcados se excluyen del dato y el prompt prohíbe citarlos en esta pausa. Todo desmarcado = comportamiento actual."
+
+msgid "Save fact options"
+msgstr "Guardar opciones de datos"
+
+msgid "Today-in-history filter"
+msgstr "Filtro de efemérides"
+
+msgid "Notable cultural events only (no random births)"
+msgstr "Solo eventos culturales destacados (sin nacimientos aleatorios)"
+
+msgid "Music, cinema, and pop culture only"
+msgstr "Solo música, cine y cultura pop"
+
+msgid "Do not repeat news for (hours)"
+msgstr "No repetir noticias durante (horas)"
+
+msgid "Avoid repeating by topic (similar headlines)"
+msgstr "Evitar repetición por tema (titulares similares)"
+
+msgid "Balance (Current / Tomorrow)"
+msgstr "Balance (Actual / Mañana)"
+
+msgid "Current + Tomorrow forecast"
+msgstr "Actual + Pronóstico de mañana"
+
+msgid "Alternate (50% current / 50% tomorrow)"
+msgstr "Alternar (50% actual / 50% mañana)"
+
+msgid "Current conditions only"
+msgstr "Solo condiciones actuales"
+
+msgid "Tomorrow forecast only"
+msgstr "Solo pronóstico de mañana"
+
+msgid "Max cities"
+msgstr "Máx. ciudades"
+
+msgid "Only cities in the station's country"
+msgstr "Solo ciudades del mismo país de la emisora"
+
+msgid "Weather for nearby cities (up to 3 cities)"
+msgstr "Clima de ciudades cercanas (hasta 3 ciudades)"
+
+msgid "Real-Time Traffic"
+msgstr "Tráfico en Tiempo Real"
+
+msgid "Could not remove the TomTom API key."
+msgstr "No se pudo eliminar la clave API de TomTom."
+
+msgid "Close Advanced"
+msgstr "Cerrar Avanzado"
+
+msgid "Open Advanced"
+msgstr "Abrir Avanzado"
+
+msgid "Show settings"
+msgstr "Configuración del programa"
+
+msgid "Romantic Preset"
+msgstr "Preajuste Romántico"
+
+msgid "Romantic / Narrative"
+msgstr "Romántico / Narrativo"
+
+msgid "Show language / vocabulary guidelines"
+msgstr "Directrices de lenguaje / vocabulario del programa"
+
+msgid "E.g.: Avoid slang and loud greetings. Use an elegant, calm, and poetic tone."
+msgstr "Ej.: Evitar jerga y saludos agitados. Usar un tono elegante, tranquilo y poético."
+
+msgid "Medium and long breaks"
+msgstr "Locuciones medias y largas"
+
+msgid "Announcer interaction in this show"
+msgstr "Interacción del locutor en este programa"
+
+msgid "Station default (inherit)"
+msgstr "Predeterminado de la emisora (heredar)"
+
+msgid "When not set to \"Station default\", this value overrides the global frequency during this show."
+msgstr "Cuando no es \"Predeterminado de la emisora\", este valor reemplaza la frecuencia global durante este programa."
+
+msgid "Co-host / quick banter"
+msgstr "Segundo locutor / charla rápida"
+
+msgid "None (solo announcer)"
+msgstr "Ninguno (locutor único)"
+
+msgid "breaks"
+msgstr "locuciones"
+
+msgid "When set, both announcers have a brief banter in some breaks. If the second fails, the primary continues solo."
+msgstr "Cuando se configura, ambos locutores hacen una breve charla en algunas salidas. Si el segundo falla, el principal continúa solo."
+
+msgid "Blocked content in this show"
+msgstr "Contenidos bloqueados en este programa"
+
+msgid "Reset all settings for this show to defaults?"
+msgstr "¿Restablecer toda la configuración de este programa a los valores predeterminados?"
+
+msgid "Show settings saved."
+msgstr "Configuración del programa guardada."
+
+msgid "Close chat"
+msgstr "Cerrar chat"
+
+msgid "Please wait..."
+msgstr "Por favor espera..."
+
+msgid "Create free account"
+msgstr "Crear cuenta gratis"
+
+msgid "Enter your registered email. We will send a link valid for 1 hour."
+msgstr "Introduce tu correo registrado. Enviaremos un enlace válido por 1 hora."
+
+msgid "Sending..."
+msgstr "Enviando..."
+
+msgid "Send reset link"
+msgstr "Enviar enlace de restablecimiento"
+
+msgid "Uploading..."
+msgstr "Subiendo..."
+
+msgid "Upload photo"
+msgstr "Subir foto"
+
+msgid "Sign in or create an account to send messages"
+msgstr "Inicia sesión o crea una cuenta para enviar mensajes"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Initial Color Mode"
+msgstr "Modo de Color Inicial"
+
+msgid "Allow listener to toggle Light/Dark"
+msgstr "Permitir al oyente cambiar Claro/Oscuro"
+
+msgid "Quick Color Palettes"
+msgstr "Paletas Rápidas"
+
+msgid "Primary Color (Accent)"
+msgstr "Color Principal (Accent)"
+
+msgid "Secondary Color"
+msgstr "Color Secundario"
+
+msgid "Dark Background"
+msgstr "Fondo Oscuro"
+
+msgid "Light Background"
+msgstr "Fondo Claro"
+
+msgid "Logo (Dark Theme)"
+msgstr "Logotipo (Tema Oscuro)"
+
+msgid "Logo (Light Theme)"
+msgstr "Logotipo (Tema Claro)"
+
+msgid "Upload Logo"
+msgstr "Subir Logo"
+
+msgid "Upload Favicon"
+msgstr "Subir Favicon"
+
+msgid "Home Page Banner / Hero"
+msgstr "Banner / Hero de la Página de Inicio"
+
+msgid "Main Title (Hero)"
+msgstr "Título Principal (Hero)"
+
+msgid "Subtitle (Hero)"
+msgstr "Subtítulo (Hero)"
+
+msgid "Primary Button Text"
+msgstr "Texto del Botón Principal"
+
+msgid "Hero Background Image"
+msgstr "Imagen de Fondo del Hero"
+
+msgid "Upload Image"
+msgstr "Subir Imagen"
+
+msgid "Home Page Blocks"
+msgstr "Bloques de la Página de Inicio"
+
+msgid "Social Media & Contact"
+msgstr "Redes Sociales y Contacto"
+
+msgid "Navigation Menu"
+msgstr "Menú de Navegación"
+
+msgid "Add Item"
+msgstr "Añadir Elemento"
+
+msgid "Institutional Pages"
+msgstr "Páginas Institucionales"
+
+msgid "New Page"
+msgstr "Nueva Página"
+
+msgid "Save Page"
+msgstr "Guardar Página"
+
+msgid "Delete Page"
+msgstr "Eliminar Página"
+
+msgid "Blog Posts"
+msgstr "Publicaciones del Blog"
+
+msgid "New Post"
+msgstr "Nueva Publicación"
+
+msgid "Save Post"
+msgstr "Guardar Artículo"
+
+msgid "Delete Post"
+msgstr "Eliminar Artículo"
+
+msgid "Import from WordPress"
+msgstr "Importar desde WordPress"
+
+msgid "Publishing Mode"
+msgstr "Modo de Publicación"
+
+msgid "Local Hosting (on this MCast server)"
+msgstr "Alojamiento Local (en este servidor MCast)"
+
+msgid "External Server (FTP / FTPS)"
+msgstr "Servidor Externo (FTP / FTPS)"
+
+msgid "Public Site URL"
+msgstr "URL Pública del Sitio"
+
+msgid "Test FTP Connection"
+msgstr "Probar Conexión FTP"
+
+msgid "Export Static ZIP"
+msgstr "Exportar ZIP Estático"
+
+msgid "Site settings saved and published!"
+msgstr "¡Configuración del sitio guardada y publicada!"
+
+msgid "Failed to publish the site."
+msgstr "Error al publicar el sitio."
+
+msgid "Failed to load site settings."
+msgstr "Error al cargar la configuración del sitio."
+
+msgid "Primary Color"
+msgstr "Color Principal"
+
+msgid "Default Day / Night Mode"
+msgstr "Modo Día / Noche predeterminado"
+
+msgid "🖥️ Automatic (System)"
+msgstr "🖥️ Automático (Sistema)"
+
+msgid "Station Logo (Header & OpenGraph)"
+msgstr "Logo de la Emisora (Encabezado y OpenGraph)"
+
+msgid "Station Chat Profile Photo:"
+msgstr "Foto de perfil de la emisora en el Chat:"
+
+msgid "Use station logo"
+msgstr "Usar el logo de la emisora"
+
+msgid "Upload another photo"
+msgstr "Subir otra foto"
+
+msgid "Footer Alignment"
+msgstr "Alineación del Pie de Página"
+
+msgid "Left"
+msgstr "A la izquierda"
+
+msgid "Right"
+msgstr "A la derecha"
+
+msgid "Extra Listeners (public)"
+msgstr "Oyentes Extras (público)"
+
+msgid "Save Appearance"
+msgstr "Guardar Apariencia"
+
+msgid "Hero Title"
+msgstr "Título del Hero"
+
+msgid "Hero Subtitle"
+msgstr "Subtítulo del Hero"
+
+msgid "CTA Button"
+msgstr "Botón CTA"
+
+msgid "Home Sections (enable/disable and reorder)"
+msgstr "Secciones de Inicio (activar/desactivar y ordenar)"
+
+msgid "Team Section on Home"
+msgstr "Sección Equipo en Inicio"
+
+msgid "Save Home & Layout"
+msgstr "Guardar Inicio y Diseño"
+
+msgid "Page:"
+msgstr "Página:"
+
+msgid "+ New Page"
+msgstr "+ Nueva Página"
+
+msgid "Save Pages"
+msgstr "Guardar Páginas"
+
+msgid "Navigation Menu (order and visible items)"
+msgstr "Menú de Navegación (orden y elementos visibles)"
+
+msgid "Visible"
+msgstr "Visible"
+
+msgid "Save Menu"
+msgstr "Guardar Menú"
+
+msgid "+ New Post"
+msgstr "+ Nueva Entrada"
+
+msgid "Automatic (last X posts)"
+msgstr "Automático (últimos X artículos)"
+
+msgid "Post title"
+msgstr "Título del artículo"
+
+msgid "Friendly URL (SEO)"
+msgstr "URL amigable (SEO)"
+
+msgid "Categories (comma-separated)"
+msgstr "Categorías (separadas por coma)"
+
+msgid "Publish date and time"
+msgstr "Fecha y hora de publicación"
+
+msgid "Save & Publish"
+msgstr "Guardar y Publicar"
+
+msgid "Save as Draft"
+msgstr "Guardar como Borrador"
+
+msgid "Public site URL"
+msgstr "URL pública del sitio"
+
+msgid "Public MCast API URL"
+msgstr "URL pública de la API MCast"
+
+msgid "Open"
+msgstr "Abierto"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "AI Moderator ON"
+msgstr "IA Moderadora ON"
+
+msgid "AI Announcer in Chat ON"
+msgstr "Locutor IA en el Chat ON"
+
+msgid "listening"
+msgstr "escuchando"
+
+msgid "Configure Live Chat Tab"
+msgstr "Configurar pestaña Chat en Vivo"
+
+msgid "Clear Chat"
+msgstr "Limpiar Chat"
+
+msgid "Pinned Message (Top of Chat)"
+msgstr "Mensaje Fijado (Parte Superior del Chat)"
+
+msgid "Unpin"
+msgstr "Desfijar"
+
+msgid "Pin"
+msgstr "Fijar"
+
+msgid "Real-Time Messages"
+msgstr "Mensajes en Tiempo Real"
+
+msgid "Updates every 3s"
+msgstr "Actualiza cada 3s"
+
+msgid "No chat messages yet."
+msgstr "Aún no hay mensajes en el chat."
+
+msgid "AI Announcer"
+msgstr "Locutor IA"
+
+msgid "Queued for air"
+msgstr "En cola para el aire"
+
+msgid "Read on air"
+msgstr "Leer al aire"
+
+msgid "Mute IP for 1 hour"
+msgstr "Silenciar IP por 1 hora"
+
+msgid "Mute IP for 24 hours"
+msgstr "Silenciar IP por 24 horas"
+
+msgid "Ban IP permanently"
+msgstr "Bloquear IP permanentemente"
+
+msgid "Restore Default Avatar"
+msgstr "Restaurar Avatar Predeterminado"
+
+msgid "Send to Chat"
+msgstr "Enviar al Chat"
+
+msgid "Muted IPs"
+msgstr "IPs Silenciadas"
+
+msgid "No muted IPs at the moment."
+msgstr "No hay IPs silenciadas en este momento."
+
+msgid "Permanent"
+msgstr "Permanente"
+
+msgid "Unban"
+msgstr "Desbloquear"
+
+msgid "Reply sent to chat."
+msgstr "Respuesta enviada al chat."
+
+msgid "Pinned message updated."
+msgstr "Mensaje fijado actualizado."
+
+msgid "Pinned message removed."
+msgstr "Mensaje fijado eliminado."
+
+msgid "Message sent to AI Announcer to comment on air."
+msgstr "Mensaje enviado al Locutor IA para comentar al aire."
+
+msgid "IP muted."
+msgstr "IP silenciada."
+
+msgid "Developed by"
+msgstr "Desarrollado por"
+
+msgid "Fork of"
+msgstr "Fork de"
+
+msgid "Hide Upload"
+msgstr "Ocultar Subida"
+
+msgid "Upload Audio"
+msgstr "Subir Audios"
+
+msgid "Search Online"
+msgstr "Buscar en Línea"
+
+msgid "Detect Intro"
+msgstr "Detectar Intro"
+
+msgid "Drag MP3/OGG/FLAC files into this area to upload"
+msgstr "Arrastra archivos MP3/OGG/FLAC a esta área para subir"
+
+msgid "Weight %{w}"
+msgstr "Peso %{w}"
+
+msgid "Search this term in Search Online"
+msgstr "Buscar este término en Buscar en Línea"
+
+msgid "Could not copy automatically. Press Ctrl+C / Cmd+C to copy the selected URL."
+msgstr "No se pudo copiar automáticamente. Presiona Ctrl+C / Cmd+C para copiar la URL seleccionada."
+
+msgid "MCast Demo station (CC BY 4.0 music by Kevin MacLeod — incompetech.com)."
+msgstr "Estación de demostración MCast (música CC BY 4.0 por Kevin MacLeod — incompetech.com)."
+
+msgid "My Radio"
+msgstr "Mi Radio"
+
+msgid "Music, information, and live company 24/7."
+msgstr "Música, información y compañía en vivo las 24 horas."
+
+msgid "Listen Live"
+msgstr "Escuchar en Vivo"
+
+msgid "© %s %s. All rights reserved."
+msgstr "© %s %s. Todos los derechos reservados."
+
+msgid "Hero / Live Player"
+msgstr "Hero / Reproductor en Vivo"
+
+msgid "Latest from the Blog"
+msgstr "Últimas del Blog"
+
+msgid "Station Team"
+msgstr "Equipo de la Emisora"
+
+msgid "About"
+msgstr "La Emisora"
+
+msgid "Live chat is disabled on this station."
+msgstr "El chat en vivo está desactivado en esta emisora."
+
+msgid "You have been temporarily muted by station moderation."
+msgstr "Has sido silenciado temporalmente por la moderación de la emisora."
+
+msgid "This nickname is reserved by a registered listener. Choose another or sign in to your account."
+msgstr "Este apodo está reservado por un oyente registrado. Elige otro o inicia sesión en tu cuenta."
+
+msgid "Invalid message or reaction."
+msgstr "Mensaje o reacción no válidos."
+
+msgid "Invalid IP address to mute."
+msgstr "Dirección IP no válida para silenciar."
+
+msgid "Message not found."
+msgstr "Mensaje no encontrado."
+
+msgid "This nickname is not allowed by station moderation."
+msgstr "Este apodo no está permitido por la moderación de la emisora."
+
+msgid "Email verification is enabled on this station, but email delivery (SMTP) is not configured."
+msgstr "La verificación de correo está activa en esta emisora, pero el envío de correo (SMTP) no está configurado."
+
+msgid "Configure the site Public URL or system Base URL to use email verification."
+msgstr "Configura la URL pública del sitio o la URL base del sistema para usar la verificación de correo."
+
+msgid "Sign in to resend the confirmation email."
+msgstr "Inicia sesión para reenviar la confirmación."
+
+msgid "Your email is already verified."
+msgstr "Tu correo electrónico ya está verificado."
+
+msgid "Email delivery is not configured on this station."
+msgstr "El envío de correo electrónico no está configurado en esta emisora."
+
+msgid "Could not generate a new confirmation link."
+msgstr "No se pudo generar un nuevo enlace de confirmación."
+
+msgid "New confirmation email sent."
+msgstr "Nuevo correo de confirmación enviado."
+
+msgid "Configure the site Public URL or system Base URL to use password recovery."
+msgstr "Configura la URL pública del sitio o la URL base del sistema para usar la recuperación de contraseña."
+
+msgid "Could not send the email right now. Please try again shortly."
+msgstr "No se pudo enviar el correo en este momento. Inténtalo de nuevo en unos instantes."
+
+msgid "Invalid session. Please sign in again."
+msgstr "Sesión no válida. Inicia sesión nuevamente."
+
+msgid "Sign in to upload a photo."
+msgstr "Inicia sesión para subir una foto."
+
+msgid "Please upload a valid PNG, JPG, or WebP image."
+msgstr "Sube una imagen PNG, JPG o WebP válida."
+
+msgid "The image must be at most 4 MB."
+msgstr "La imagen debe tener como máximo 4 MB."
+
+msgid "Could not read the uploaded image."
+msgstr "No se pudo leer la imagen subida."
+
+msgid "Invalid chunk index."
+msgstr "Índice de parte no válido."
+
+msgid "Chunk exceeds the 16 MB limit."
+msgstr "La parte excede el límite de 16 MB."
+
+msgid "Content conflict for chunk "
+msgstr "Conflicto de contenido para la parte "
+
+msgid "Could not acquire the global quota lock. Please try again."
+msgstr "No se pudo obtener el bloqueo global de cuota. Inténtalo de nuevo."
+
+msgid "Global upload limit exceeded."
+msgstr "Límite global de carga excedido."
+
+msgid "Failed to write upload chunk."
+msgstr "Error al escribir la parte de la carga."
+
+msgid "Upload not found."
+msgstr "Carga no encontrada."
+
+msgid "Incomplete upload: invalid total_chunks."
+msgstr "Carga incompleta: total_chunks no válido."
+
+msgid "Incomplete upload: missing chunk "
+msgstr "Carga incompleta: falta la parte "
+
+msgid "Backup exceeds the allowed size limit."
+msgstr "La copia de seguridad supera el tamaño permitido."
+
+msgid "Incomplete upload: size mismatch."
+msgstr "Carga incompleta: tamaño divergente."
+
+msgid "Insufficient global space to assemble the backup."
+msgstr "Espacio global insuficiente para ensamblar la copia de seguridad."
+
+msgid "Failed to assemble the backup."
+msgstr "Error al ensamblar la copia de seguridad."
+
+msgid "Invalid payload."
+msgstr "Carga útil no válida."
+
+msgid "Invalid post."
+msgstr "Publicación no válida."
+
+msgid "Please select a valid image."
+msgstr "Selecciona una imagen válida."
+
+msgid "Unsupported format. Use JPG, PNG, WebP, GIF, or SVG."
+msgstr "Formato no compatible. Usa JPG, PNG, WebP, GIF o SVG."
+
+msgid "Invalid SVG file or contains disallowed content."
+msgstr "Archivo SVG no válido o contiene contenido no permitido."
+
+msgid "Unauthorized origin."
+msgstr "Origen no autorizado."
+
+msgid "Invalid data."
+msgstr "Datos no válidos."
+
+msgid "Please fill in your name, a valid email, and a message."
+msgstr "Completa nombre, correo válido y mensaje."
+
+msgid "One or more fields exceed the maximum allowed length."
+msgstr "Uno o más campos exceden la longitud máxima permitida."
+
+msgid "Please complete the Cloudflare anti-spam check before submitting."
+msgstr "Completa la verificación antispam de Cloudflare antes de enviar."
+
+msgid "Cloudflare anti-spam verification failed. Please try again."
+msgstr "Falló la verificación antispam de Cloudflare. Inténtalo de nuevo."
+
+msgid "Please enter a valid URL (http:// or https://)."
+msgstr "Introduce una URL válida (http:// o https://)."
+
+msgid "URL blocked for security reasons."
+msgstr "URL bloqueada por seguridad."
+
+msgid "Port blocked for security reasons (80/443 only)."
+msgstr "Puerto bloqueado por seguridad (solo 80/443)."
+
+msgid "The page exceeded the maximum allowed size (5 MB)."
+msgstr "La página excedió el tamaño máximo permitido (5 MB)."
+
+msgid "Could not access this URL ("
+msgstr "No se pudo acceder a esta URL ("
+
+msgid "Insufficient content extracted from this page."
+msgstr "Contenido insuficiente extraído de esta página."
+
+msgid "AI could not generate the article ("
+msgstr "La IA no pudo generar el artículo ("
+
+msgid "Please enter at least the article title or summary before generating the cover."
+msgstr "Introduce al menos el título o resumen del artículo antes de generar la portada."
+
+msgid "Could not generate the AI image ("
+msgstr "No se pudo generar la imagen con IA ("
+
+msgid "Invalid article."
+msgstr "Artículo no válido."
+
+msgid "Article not found."
+msgstr "Artículo no encontrado."
+
+msgid "Invalid vote."
+msgstr "Voto no válido."
+
+msgid "AI connection verified and alert cleared!"
+msgstr "¡Conexión con IA verificada y alerta limpiada!"
+
+msgid "No shows scheduled at the moment."
+msgstr "No hay programas registrados en la programación por el momento."
+
+msgid "No articles published yet."
+msgstr "Aún no hay artículos publicados."
+
+msgid "Program Schedule"
+msgstr "Programación"
+
+msgid "Request your song and interact live."
+msgstr "Pide tu canción e interactúa en vivo."
+
+msgid "Request your song and interact live with the station."
+msgstr "Pide tu canción e interactúa en vivo con la emisora."
+
+msgid "🎵 Request Song"
+msgstr "🎵 Pedir Canción"
+
+msgid "📅 Schedule"
+msgstr "📅 Programación"
+
+msgid "📅 View Schedule"
+msgstr "📅 Ver Programación"
+
+msgid "Live Radio"
+msgstr "Radio en Vivo"
+
+msgid "Contact our team, send suggestions, and join the broadcast."
+msgstr "Contacta a nuestro equipo, envía sugerencias y participa en la programación."
+
+msgid "Open slot"
+msgstr "Horario libre"
+
+msgid "Daily"
+msgstr "Diario"
+
+msgid "Stereo Tool is already installed (%s)."
+msgstr "Stereo Tool ya está instalado (%s)."
+
+msgid "Downloading and installing official Stereo Tool library (Thimeo)..."
+msgstr "Descargando e instalando la biblioteca oficial de Stereo Tool (Thimeo)..."
+
+msgid "Stereo Tool installed successfully (%s)."
+msgstr "Stereo Tool instalado con éxito (%s)."
+
+msgid "Failed to install Stereo Tool: %s"
+msgstr "Error al instalar Stereo Tool: %s"
+
+msgid "Installing official Stereo Tool library (Thimeo)..."
+msgstr "Instalando biblioteca oficial Stereo Tool (Thimeo)..."
+
+msgid "Stereo Tool installed (%s)."
+msgstr "Stereo Tool instalado (%s)."
+
+msgid "Stereo Tool could not be installed automatically: %s"
+msgstr "Stereo Tool no pudo instalarse automáticamente: %s"
+
+msgid "Station \"MCast Demo\" already exists and is provisioned (idempotent, preserving user settings)."
+msgstr "La emisora \"MCast Demo\" ya existe y está aprovisionada (idempotente, preservando la configuración del usuario)."
+
+msgid "Interrupted provisioning of \"MCast Demo\" (ID %d, %d tracks already present); resuming on the same ID..."
+msgstr "Aprovisionamiento interrumpido de \"MCast Demo\" (ID %d, %d pistas ya presentes); reanudando en el mismo ID..."
+
+msgid "Station \"MCast Demo\" already exists (legacy with media, preserving user settings)."
+msgstr "La emisora \"MCast Demo\" ya existe (legada con medios, preservando la configuración del usuario)."
+
+msgid "Stations already exist; skipping demo station creation."
+msgstr "Ya existen emisoras registradas; se omite la creación de la emisora de demostración."
+
+msgid "Demo audio directory not found: "
+msgstr "Carpeta de audio de demostración no encontrada: "
+
+msgid "Could not create Demo station media directory: "
+msgstr "No se pudo crear el directorio de medios de la emisora Demo: "
+
+msgid "Demo audio file missing from image: "
+msgstr "Archivo de audio de la Demo ausente en la imagen: "
+
+msgid "Failed to copy Demo track to %s."
+msgstr "Error al copiar la pista de la Demo a %s."
+
+msgid "No demo tracks were imported."
+msgstr "No se importó ninguna pista de demostración."
+
+msgid "Failed to reload MCast Demo station after creation."
+msgstr "Error al recargar la emisora MCast Demo tras su creación."
+
+msgid "Station \"MCast Demo\" created with %d CC BY 4.0 tracks and AutoDJ started."
+msgstr "Emisora \"MCast Demo\" creada con %d pistas CC BY 4.0 y AutoDJ iniciado."
+
+msgid "Importing track %d of %d: %s"
+msgstr "Importando pista %d de %d: %s"
+
+msgid "Imported %d of %d tracks and linked to playlist."
+msgstr "Se importaron %d de %d pistas y se vincularon a la lista de reproducción."
+
+msgid "Building AutoDJ queue and starting station services (Icecast & Liquidsoap)..."
+msgstr "Armando la cola del AutoDJ e iniciando los servicios de la emisora (Icecast y Liquidsoap)..."
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Who makes %s today"
+msgstr "Quién hace hoy %s"
+
+msgid "Our Team"
+msgstr "Nuestro Equipo"
+
+msgid "People like you, passionate about radio and communication."
+msgstr "Personas como tú, apasionadas por la radio y la comunicación."
+
+msgid "About %s"
+msgstr "Acerca de %s"
+
+msgid "Learn about the story and purpose of our station."
+msgstr "Conoce la historia y el propósito de nuestra emisora."
+
+msgid "<p>Welcome to <strong>%s</strong>. Edit this text in the <em>Pages &amp; Menu</em> tab of the MCast panel.</p>"
+msgstr "<p>Bienvenido a <strong>%s</strong>. Edita este texto en la pestaña <em>Páginas y Menú</em> del panel MCast.</p>"
+
+msgid "Follow our live shows and specials throughout the week."
+msgstr "Sigue nuestros programas en vivo y especiales durante toda la semana."
+
+msgid "Live Chat & Song Requests"
+msgstr "Chat en Vivo y Pedidos Musicales"
+
+msgid "Request your song, chat with the host, and interact with other listeners."
+msgstr "Pide tu canción, conversa con el locutor e interactúa con otros oyentes."
+
+msgid "Articles, stories, and news from %s."
+msgstr "Artículos, historias y novedades de %s."
+
+msgid "Get in touch with our team, send suggestions, and join the show."
+msgstr "Ponte en contacto con nuestro equipo, envía sugerencias y participa en la programación."
+
+msgid "<p>Contact the <strong>%s</strong> team through our social networks or live chat.</p>"
+msgstr "<p>Ponte en contacto con el equipo de <strong>%s</strong> a través de nuestras redes sociales o el chat en vivo.</p>"
+
+msgid "Station logo"
+msgstr "Logo de la emisora"
+
+msgid "No logo"
+msgstr "Sin logo"
+
+msgid "Header (px):"
+msgstr "Encabezado (px):"
+
+msgid "Hero (px):"
+msgstr "Destacado (px):"
+
+msgid "Appears at the top of the website and is automatically used as the OpenGraph share image (WhatsApp/social media) if no specific OG image is set."
+msgstr "Aparece en la parte superior del sitio y se usa automáticamente como imagen compartida en OpenGraph (WhatsApp/redes sociales) si no se define una imagen OG específica."
+
+msgid "Chat avatar"
+msgstr "Avatar del chat"
+
+msgid "Upload Photo"
+msgstr "Subir Foto"
+
+msgid "Center"
+msgstr "Centrado"
+
+msgid "Added to public counter (+10 default; 0 = real)."
+msgstr "Se suma al contador público (+10 por defecto; 0 = real)."
+
+msgid "Android App Link (APK or Google Play)"
+msgstr "Enlace de la App Android (APK o Google Play)"
+
+msgid "https://... or Google Play Store link"
+msgstr "https://... o enlace de Google Play Store"
+
+msgid "Optional. If empty, uses PWA installation on Android."
+msgstr "Opcional. Si está vacío, usa instalación PWA en Android."
+
+msgid "iOS App Link (App Store)"
+msgstr "Enlace de la App iOS (App Store)"
+
+msgid "Optional. If empty, guides users to install as Web App in Safari."
+msgstr "Opcional. Si está vacío, guía para instalar como Web App en Safari."
+
+msgid "MORNING"
+msgstr "MAÑANA"
+
+msgid "NIGHT"
+msgstr "NOCHE"
+
+msgid "Broadcast LED (FM Studio)"
+msgstr "Broadcast LED (Estudio FM)"
+
+msgid "Mon–Fri"
+msgstr "Lun–Vie"
+
+msgid "Sat"
+msgstr "Sáb"
+
+msgid "Sun"
+msgstr "Dom"
+
+msgid "Daily Tabs"
+msgstr "Pestañas por Día"
+
+msgid "MAIN SCHEDULE"
+msgstr "PROGRAMACIÓN PRINCIPAL"
+
+msgid "SPECIALS & SEGMENTS"
+msgstr "ESPECIALES Y SEGMENTOS"
+
+msgid "3 Clear Sections"
+msgstr "3 Secciones Claras"
+
+msgid "24h Timeline + Sidebar"
+msgstr "Línea de tiempo 24h + Lateral"
+
+msgid "+ Member"
+msgstr "+ Miembro"
+
+msgid "Eyebrow text above title"
+msgstr "Texto superior al título"
+
+msgid "Title (e.g., Our Team)"
+msgstr "Título (ej.: Nuestro Equipo)"
+
+msgid "Member hidden on website"
+msgstr "Miembro oculto en el sitio"
+
+msgid "Member visible on website"
+msgstr "Miembro visible en el sitio"
+
+msgid "Role (e.g., Host)"
+msgstr "Rol (ej.: Locutor)"
+
+msgid "Uploading photo..."
+msgstr "Subiendo foto..."
+
+msgid "Change Photo"
+msgstr "Cambiar Foto"
+
+msgid "Short bio"
+msgstr "Biografía corta"
+
+msgid "Untitled"
+msgstr "Sin título"
+
+msgid "slug"
+msgstr "slug"
+
+msgid "Short summary"
+msgstr "Resumen corto"
+
+msgid "Page cover image"
+msgstr "Imagen de portada de la página"
+
+msgid "No cover set"
+msgstr "Sin portada definida"
+
+msgid "Change Cover"
+msgstr "Cambiar Portada"
+
+msgid "Upload Cover"
+msgstr "Subir Portada"
+
+msgid "New Link"
+msgstr "Nuevo Enlace"
+
+msgid "+ Menu Item"
+msgstr "+ Elemento de Menú"
+
+msgid "Move up"
+msgstr "Subir"
+
+msgid "Move down"
+msgstr "Bajar"
+
+msgid "Label"
+msgstr "Etiqueta"
+
+msgid "sobre/ or https://..."
+msgstr "sobre/ o https://..."
+
+msgid "Remove item"
+msgstr "Eliminar elemento"
+
+msgid "Manage articles or generate new AI-adapted posts from any link."
+msgstr "Administra artículos o genera nuevas publicaciones adaptadas por IA desde cualquier enlace."
+
+msgid "Search post..."
+msgstr "Buscar publicación..."
+
+msgid "Create from URL (AI)"
+msgstr "Crear desde URL (IA)"
+
+msgid "Horizontal Blog Highlight:"
+msgstr "Destacado horizontal del Blog:"
+
+msgid "Manual (pinned posts with 📌)"
+msgstr "Manual (artículos fijados con 📌)"
+
+msgid "Count:"
+msgstr "Cantidad:"
+
+msgid "Click 📌 on the articles below to pin them to the horizontal highlight."
+msgstr "Haz clic en 📌 en los artículos de abajo para fijarlos en el destacado horizontal."
+
+msgid "Save Highlight"
+msgstr "Guardar Destacado"
+
+msgid "Create Post from a URL (AI rewrites and adapts it for your station blog)"
+msgstr "Crear publicación desde una URL (la IA la reescribe y adapta para el blog de la emisora)"
+
+msgid "Paste the article or news URL here (https://...)"
+msgstr "Pega aquí la URL del artículo o noticia (https://...)"
+
+msgid "Reading and rewriting..."
+msgstr "Leyendo y reescribiendo..."
+
+msgid "Generate Article"
+msgstr "Generar Artículo"
+
+msgid "AI reads the page content, rewrites it in your blog style, suggests title, summary, categories, and fetches the cover image automatically for you to review before saving."
+msgstr "La IA lee el contenido de la página, lo reescribe al estilo de tu blog, sugiere título, resumen, categorías y obtiene la portada automáticamente para que la revises antes de guardar."
+
+msgid "Edit Post"
+msgstr "Editar Publicación"
+
+msgid "auto-generated-from-title"
+msgstr "generada-automaticamente-del-titulo"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "e.g., Music, Culture, Games"
+msgstr "Ej.: Música, Cultura, Juegos"
+
+msgid "Article summary (shown on card and SEO)"
+msgstr "Resumen del artículo (mostrado en la tarjeta y SEO)"
+
+msgid "Write a short, engaging summary (1 to 2 sentences)..."
+msgstr "Escribe un resumen corto y atractivo (1 a 2 frases)..."
+
+msgid "Pin as Highlight at the top of the Blog"
+msgstr "Fijar como Destacado en la parte superior del Blog"
+
+msgid "Main image (post cover)"
+msgstr "Imagen principal (portada)"
+
+msgid "No image set"
+msgstr "Sin imagen definida"
+
+msgid "Uploading image..."
+msgstr "Subiendo imagen..."
+
+msgid "Change Image"
+msgstr "Cambiar Imagen"
+
+msgid "Generating cover with AI..."
+msgstr "Generando portada con IA..."
+
+msgid "Generate with AI"
+msgstr "Generar con IA"
+
+msgid "Image removed. Click Save to apply."
+msgstr "Imagen eliminada. Haz clic en Guardar para aplicar."
+
+msgid "No posts found."
+msgstr "No se encontraron publicaciones."
+
+msgid "Featured"
+msgstr "Destacado"
+
+msgid "Enable post (Publish)"
+msgstr "Activar publicación (Publicar)"
+
+msgid "Disable post (Draft)"
+msgstr "Desactivar publicación (Borrador)"
+
+msgid "Remove from highlights"
+msgstr "Quitar de destacados"
+
+msgid "Local website active on this server"
+msgstr "Sitio local activo en este servidor"
+
+msgid "Open Local Website ↗"
+msgstr "Abrir Sitio Local ↗"
+
+msgid "Where will the website run?"
+msgstr "¿Dónde se ejecutará el sitio?"
+
+msgid "Local (on this MCast server)"
+msgstr "Local (en este servidor MCast)"
+
+msgid "External Server Credentials"
+msgstr "Credenciales del Servidor Externo"
+
+msgid "Protocol"
+msgstr "Protocolo"
+
+msgid "FTPS (Secure FTP)"
+msgstr "FTPS (FTP Seguro)"
+
+msgid "Remote directory"
+msgstr "Directorio remoto"
+
+msgid "Passive"
+msgstr "Pasivo"
+
+msgid "Test Connection"
+msgstr "Probar Conexión"
+
+msgid "SEO, Google Analytics & Search Console"
+msgstr "SEO, Google Analytics y Search Console"
+
+msgid "Meta Title"
+msgstr "Meta Título"
+
+msgid "Meta Description"
+msgstr "Meta Descripción"
+
+msgid "Google Tag Manager (optional)"
+msgstr "Google Tag Manager (opcional)"
+
+msgid "Google Search Console (verification)"
+msgstr "Google Search Console (verificación)"
+
+msgid "google-site-verification meta code"
+msgstr "Código meta google-site-verification"
+
+msgid "Keywords (comma-separated)"
+msgstr "Palabras clave (separadas por comas)"
+
+msgid "online radio, music, live"
+msgstr "radio online, música, en vivo"
+
+msgid "OpenGraph Image (URL for social media)"
+msgstr "Imagen OpenGraph (URL para redes sociales)"
+
+msgid "Index on Google"
+msgstr "Indexar en Google"
+
+msgid "Extra scripts in <head> (Meta Pixel, Clarity, etc.)"
+msgstr "Scripts adicionales en <head> (Meta Pixel, Clarity, etc.)"
+
+msgid "<!-- Optional -->"
+msgstr "<!-- Opcional -->"
+
+msgid "Contact Form & Cloudflare Turnstile Anti-Spam"
+msgstr "Formulario de Contacto y Anti-Spam Cloudflare Turnstile"
+
+msgid "Recipient email (optional)"
+msgstr "Correo de destino (opcional)"
+
+msgid "Migration — Import posts and pages from WordPress"
+msgstr "Migración — Importar publicaciones y páginas desde WordPress"
+
+msgid "Last publish"
+msgstr "Última publicación"
+
+msgid "Publish / Sync Now"
+msgstr "Publicar / Sincronizar Ahora"
+
+msgid "Download Package (.zip)"
+msgstr "Descargar Paquete (.zip)"
+
+msgid "Could not load website settings."
+msgstr "No se pudo cargar la configuración del sitio."
+
+msgid "Website settings saved and preview updated!"
+msgstr "¡Configuración del sitio guardada y vista previa actualizada!"
+
+msgid "Error saving settings."
+msgstr "Error al guardar la configuración."
+
+msgid "Pages saved!"
+msgstr "¡Páginas guardadas!"
+
+msgid "Error saving pages."
+msgstr "Error al guardar las páginas."
+
+msgid "Content..."
+msgstr "Contenido..."
+
+msgid "Could not upload image."
+msgstr "No se pudo subir la imagen."
+
+msgid "Photo uploaded! Click Save Home & Layout to publish."
+msgstr "¡Foto subida! Haz clic en Guardar Inicio y Diseño para publicar."
+
+msgid "Generating cover image with AI... (may take 10–25 seconds)"
+msgstr "Generando imagen de portada con IA... (puede tardar 10–25 segundos)"
+
+msgid "Cover generated with AI and saved to your site! Click Save to apply."
+msgstr "¡Portada generada con IA y guardada en tu sitio! Haz clic en Guardar para aplicar."
+
+msgid "Cover generated with AI!"
+msgstr "¡Portada generada con IA!"
+
+msgid "Response without image."
+msgstr "Respuesta sin imagen."
+
+msgid "Could not generate cover with AI."
+msgstr "No se pudo generar la portada con IA."
+
+msgid "Reading page and rewriting article with AI... (may take 10–25 seconds)"
+msgstr "Leyendo la página y reescribiendo el artículo con IA... (puede tardar 10–25 segundos)"
+
+msgid "Article generated by AI! Review below and click Save & Publish or Save as Draft."
+msgstr "¡Artículo generado por IA! Revísalo abajo y haz clic en Guardar y Publicar o Guardar como Borrador."
+
+msgid "Article generated by AI! Review below and click Save."
+msgstr "¡Artículo generado por IA! Revísalo abajo y haz clic en Guardar."
+
+msgid "Could not import the article from this URL."
+msgstr "No se pudo importar el artículo desde esta URL."
+
+msgid "Post pinned as Highlight at the top of the Blog!"
+msgstr "¡Publicación fijada como Destacado en la parte superior del Blog!"
+
+msgid "Post removed from highlights."
+msgstr "Publicación quitada de destacados."
+
+msgid "Could not update post highlight."
+msgstr "No se pudo actualizar el destacado de la publicación."
+
+msgid "Post enabled (Published)."
+msgstr "Publicación activada (Publicado)."
+
+msgid "Post disabled (Draft)."
+msgstr "Publicación desactivada (Borrador)."
+
+msgid "Could not update post status."
+msgstr "No se pudo actualizar el estado de la publicación."
+
+msgid "Main image uploaded! Click Save to apply."
+msgstr "¡Imagen principal subida! Haz clic en Guardar para aplicar."
+
+msgid "Main image uploaded! Click Save Post to apply."
+msgstr "¡Imagen principal subida! Haz clic en Guardar Publicación para aplicar."
+
+msgid "Error uploading image."
+msgstr "Error al subir la imagen."
+
+msgid "Page cover uploaded! Click Save Pages to apply."
+msgstr "¡Portada de la página subida! Haz clic en Guardar Páginas para aplicar."
+
+msgid "Post saved!"
+msgstr "¡Publicación guardada!"
+
+msgid "Error saving post."
+msgstr "Error al guardar la publicación."
+
+msgid "Post deleted."
+msgstr "Publicación eliminada."
+
+msgid "Error deleting post."
+msgstr "Error al eliminar la publicación."
+
+msgid "Import completed: %{newPosts} new posts, %{updatedPosts} updated, %{pages} pages."
+msgstr "Importación completada: %{newPosts} publicaciones nuevas, %{updatedPosts} actualizadas, %{pages} páginas."
+
+msgid "Error importing from WordPress."
+msgstr "Error al importar desde WordPress."
+
+msgid "Error testing connection."
+msgstr "Error al probar la conexión."
+
+msgid "Saving website settings…"
+msgstr "Guardando configuración del sitio…"
+
+msgid "Connecting to SFTP and uploading changed files…"
+msgstr "Conectando a SFTP y subiendo los archivos modificados…"
+
+msgid "Publishing files to external server…"
+msgstr "Publicando los archivos en el servidor externo…"
+
+msgid "Website published successfully."
+msgstr "Sitio publicado con éxito."
+
+msgid "Website published!"
+msgstr "¡Sitio publicado!"
+
+msgid "Error publishing website"
+msgstr "Error al publicar el sitio"
+
+msgid "Host"
+msgstr "Host"

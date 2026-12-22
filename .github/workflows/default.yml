@@ -100,6 +100,7 @@ jobs:
           npm ci --include=dev
           backend/bin/console locale:import
           npm run build
+          python3 util/verify-i18n-catalogs.py
 
       - name: Build OpenAPI Docs
         run: backend/bin/console azuracast:api:docs
