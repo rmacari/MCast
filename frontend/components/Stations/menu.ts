@@ -98,7 +98,7 @@ export function useStationsMenu() {
         },
         {
             key: "public_page",
-            label: $gettext("Player Público"),
+            label: $gettext("Public Player"),
             icon: () => IconIcPublic,
             url: {
                 name: "stations:public_player_settings",
@@ -433,7 +433,7 @@ export function useStationsMenu() {
         { key: "playlists", label: $gettext("Playlists & Schedule") },
         { key: "podcasts", label: $gettext("Podcasts") },
 
-        { key: "public_page", section: $gettext("Player Público"), label: $gettext("Player Público") },
+        { key: "public_page", section: $gettext("Public Player"), label: $gettext("Public Player") },
         { key: "external_processor", label: $gettext("Audio Processor") },
         { key: "streaming", label: $gettext("Live DJs") },
         { key: "broadcasting", label: $gettext("Channels & Broadcasting") },

@@ -9,7 +9,7 @@
                 id="hdr_public_player_settings"
                 class="card-title"
             >
-                {{ $gettext('Player Público') }}
+                {{ $gettext('Public Player') }}
             </h3>
         </div>
         <div class="card-body">
