@@ -169,50 +169,6 @@
                         </div>
                     </div>
                 </section>
-
-                <section class="card">
-                    <div class="card-header fw-semibold">
-                        🎧 {{ $gettext('Default Listener Avatar') }}
-                    </div>
-                    <div class="card-body">
-                        <div class="d-flex align-items-center gap-3">
-                            <img
-                                :src="defaultAvatarPreviewUrl"
-                                alt="Avatar padrão"
-                                class="rounded-circle flex-shrink-0 border"
-                                style="width: 64px; height: 64px; object-fit: cover;"
-                            >
-                            <div class="flex-grow-1 min-w-0">
-                                <p class="small text-body-secondary mb-2">
-                                    {{ $gettext('Order: 1. User photo → 2. Gravatar → 3. Default image below.') }}
-                                </p>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <label class="btn btn-sm btn-primary mb-0" :class="{ disabled: avatarBusy }">
-                                        {{ avatarBusy ? $gettext('Uploading...') : $gettext('Upload Default Image') }}
-                                        <input
-                                            type="file"
-                                            accept="image/jpeg,image/png,image/webp"
-                                            class="d-none"
-                                            :disabled="avatarBusy"
-                                            @change="onDefaultAvatarFile"
-                                        >
-                                    </label>
-                                    <button
-                                        type="button"
-                                        class="btn btn-sm btn-outline-secondary"
-                                        :disabled="avatarBusy"
-                                        @click="resetDefaultAvatar"
-                                    >
-                                        {{ $gettext('Restore Default Avatar') }}
-                                    </button>
-                                </div>
-                                <div class="small text-body-secondary mt-1" style="font-size: 0.75rem;">
-                                    {{ $gettext('JPG, PNG, or WebP (up to 2 MB).') }}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
             </div>
 
             <div class="col-lg-4 d-flex flex-column gap-3">

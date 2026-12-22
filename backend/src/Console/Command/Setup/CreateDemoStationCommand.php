@@ -85,24 +85,32 @@ final class CreateDemoStationCommand extends CommandAbstract
 
         $recoveringStation = null;
         if ($existingDemo instanceof Station) {
-            $markerPath = $existingDemo->getRadioConfigDir() . '/.mcast_demo_provisioned';
+            $doneMarker = $existingDemo->getRadioConfigDir() . '/.mcast_demo_provisioned';
+            $inProgressMarker = $existingDemo->getRadioConfigDir() . '/.mcast_demo_provisioning';
             $existingMediaCount = (int)$this->em->createQuery(
                 'SELECT COUNT(m.id) FROM App\Entity\StationMedia m WHERE m.storage_location = :sl'
             )->setParameter('sl', $existingDemo->media_storage_location)->getSingleScalarResult();
 
-            // Once provisioned (marker exists or tracks were already imported), NEVER overwrite user edits
-            // (even if the user later stopped the station or changed audio processing).
-            if (is_file($markerPath) || $existingMediaCount > 0) {
+            // 1. Explicitly completed Demo -> preserve 100% untouched (including user edits/stops).
+            if (is_file($doneMarker)) {
                 $io->success('Estação "MCast Demo" já existe e está provisionada (idempotente, preservando configurações do usuário).');
                 return self::SUCCESS;
             }
 
-            // Interrupted initial provisioning (no marker and 0 tracks): recover IN-PLACE on the same station ID.
-            $io->note(sprintf(
-                'Estação "MCast Demo" (ID %d) interrompida antes da importação (0 faixas); recuperando no mesmo ID...',
-                (int)$existingDemo->id
-            ));
-            $recoveringStation = $existingDemo;
+            // 2. Explicitly interrupted provisioning (.mcast_demo_provisioning present, even after 1..10 tracks)
+            //    OR legacy partial with 0 tracks -> resume IN-PLACE on the same station ID without duplicating media.
+            if (is_file($inProgressMarker) || $existingMediaCount === 0) {
+                $io->note(sprintf(
+                    'Provisionamento interrompido da "MCast Demo" (ID %d, %d faixas já presentes); retomando no mesmo ID...',
+                    (int)$existingDemo->id,
+                    $existingMediaCount
+                ));
+                $recoveringStation = $existingDemo;
+            } else {
+                // 3. Legacy completed Demo (no markers, >0 tracks) -> preserve untouched.
+                $io->success('Estação "MCast Demo" já existe (legada com mídias, preservando configurações do usuário).');
+                return self::SUCCESS;
+            }
         }
 
         if (null === $recoveringStation && $input->getOption('if-empty')) {
@@ -186,6 +194,9 @@ final class CreateDemoStationCommand extends CommandAbstract
         $this->em->flush();
 
         $station->ensureDirectoriesExist();
+        // Record explicit in-progress provisioning state BEFORE importing tracks, so any crash
+        // (after 0, 1..9, or 10 tracks before completion) is reliably resumed in-place.
+        @file_put_contents($station->getRadioConfigDir() . '/.mcast_demo_provisioning', date(DATE_ATOM) . "\n");
         $this->configuration->initializeConfiguration($station);
 
         // Enable Stereo Tool with the official MCast default preset automatically,
@@ -233,21 +244,33 @@ final class CreateDemoStationCommand extends CommandAbstract
                 'ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 ' . escapeshellarg($dest)
             ));
 
-            $media = new StationMedia($slMedia, $track['file']);
-            $media->setSong(Song::createFromArray([
-                'artist' => 'Kevin MacLeod',
-                'title' => $track['title'],
-            ]));
-            $media->album = 'MCast Demo (CC BY 4.0)';
-            $media->isrc = $track['isrc'];
-            $media->length = $dur > 0 ? $dur : 180.0;
-            $media->mtime = filemtime($dest) ?: time();
-            $this->em->persist($media);
-            $this->em->flush();
+            $media = $this->em->createQuery(
+                'SELECT m FROM App\Entity\StationMedia m WHERE m.storage_location = :sl AND m.path = :path'
+            )->setParameter('sl', $slMedia)->setParameter('path', $track['file'])->setMaxResults(1)->getOneOrNullResult();
 
-            $spm = new StationPlaylistMedia($playlist, $media);
-            $spm->weight = $idx + 1;
-            $this->em->persist($spm);
+            if (!$media instanceof StationMedia) {
+                $media = new StationMedia($slMedia, $track['file']);
+                $media->setSong(Song::createFromArray([
+                    'artist' => 'Kevin MacLeod',
+                    'title' => $track['title'],
+                ]));
+                $media->album = 'MCast Demo (CC BY 4.0)';
+                $media->isrc = $track['isrc'];
+                $media->length = $dur > 0 ? $dur : 180.0;
+                $media->mtime = filemtime($dest) ?: time();
+                $this->em->persist($media);
+                $this->em->flush();
+            }
+
+            $existingLink = $this->em->createQuery(
+                'SELECT spm FROM App\Entity\StationPlaylistMedia spm WHERE spm.playlist = :pl AND spm.media = :m'
+            )->setParameter('pl', $playlist)->setParameter('m', $media)->setMaxResults(1)->getOneOrNullResult();
+
+            if (!$existingLink instanceof StationPlaylistMedia) {
+                $spm = new StationPlaylistMedia($playlist, $media);
+                $spm->weight = $idx + 1;
+                $this->em->persist($spm);
+            }
             $imported++;
         }
         $this->em->flush();
@@ -278,8 +301,9 @@ final class CreateDemoStationCommand extends CommandAbstract
         $this->adapters->getFrontendAdapter($station)->restart($station);
         $this->adapters->getBackendAdapter($station)->restart($station);
 
-        // Mark managed Demo provisioning as completed so future retries preserve any user edits.
+        // Mark managed Demo provisioning as completed and remove in-progress marker.
         @file_put_contents($station->getRadioConfigDir() . '/.mcast_demo_provisioned', date(DATE_ATOM) . "\n");
+        @unlink($station->getRadioConfigDir() . '/.mcast_demo_provisioning');
 
         $io->success(sprintf('Estação "MCast Demo" criada com %d faixas CC BY 4.0 e AutoDJ iniciado.', $imported));
         return self::SUCCESS;
