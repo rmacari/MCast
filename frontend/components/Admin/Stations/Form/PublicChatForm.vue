@@ -10,7 +10,7 @@
             </template>
             <template #description>
                 {{
-                    $gettext('Allows listeners to chat live on the station's public page, with rule + AI moderation, anti-flood, and optional AI announcer participation.')
+                    $gettext('Allows listeners to chat live on the station\'s public page, with rule + AI moderation, anti-flood, and optional AI announcer participation.')
                 }}
             </template>
 
@@ -157,7 +157,7 @@
                         input-type="number"
                         :input-attrs="{ min: '15', max: '600' }"
                         :label="$gettext('Minimum interval between AI chat replies (seconds)')"
-                        :description="$gettext('Cooldown between automatic AI announcer chat replies so conversation isn't flooded (default: 45s).')"
+                        :description="$gettext('Cooldown between automatic AI announcer chat replies so conversation isn\'t flooded (default: 45s).')"
                     />
 
                     <div class="col-md-6">

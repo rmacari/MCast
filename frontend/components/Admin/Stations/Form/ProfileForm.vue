@@ -127,7 +127,7 @@
                                 id="edit_form_enable_public_page"
                                 :field="r$.enable_public_page"
                                 :label="$gettext('Enable Public Pages')"
-                                :description="$gettext('Allows listeners without logging in to access this station's public pages (Player, Requests, On-Demand, etc.).')"
+                                :description="$gettext('Allows listeners without logging in to access this station\'s public pages (Player, Requests, On-Demand, etc.).')"
                             />
                         </div>
                     </div>

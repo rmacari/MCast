@@ -4,7 +4,7 @@
             <div class="mb-2" style="font-size: 2rem;">🎧</div>
             <div class="fw-semibold text-light mb-1">{{ pausedReason }}</div>
             <div class="small text-body-secondary">
-                {{ $gettext('Os pedidos voltam automaticamente quando o próximo bloco entrar no ar.') }}
+                {{ $gettext('Song requests will automatically resume when the next block goes on air.') }}
             </div>
         </div>
 
@@ -15,7 +15,7 @@
                 v-model="searchQuery"
                 type="search"
                 class="form-control mcast-req-search"
-                :placeholder="$gettext('Buscar música ou artista...')"
+                :placeholder="$gettext('Search song or artist...')"
                 @input="onSearchInput"
             >
             <button
@@ -57,7 +57,7 @@
                 :disabled="loading || rows.length === 0"
                 @click="surpriseMe"
             >
-                🎲 {{ $gettext('Me surpreenda — sortear uma música agora') }}
+                🎲 {{ $gettext('Surprise me — pick a random song now') }}
             </button>
         </div>
 
@@ -71,12 +71,12 @@
                 🎲 {{ $gettext('Surpresa') }}
             </button>
             <span class="small text-body-secondary" style="font-size: 0.78rem;">
-                {{ $gettext('Toque na música para pedir') }}
+                {{ $gettext('Tap a song to request') }}
             </span>
         </div>
 
         <div v-if="!searchQuery.trim() && layoutMode === 'sheet'" class="d-flex align-items-center justify-content-between mb-2">
-            <span class="small fw-semibold text-light opacity-75">{{ $gettext('Sugestões pra você') }}</span>
+            <span class="small fw-semibold text-light opacity-75">{{ $gettext('Suggestions for you') }}</span>
             <button
                 type="button"
                 class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold"
@@ -84,34 +84,34 @@
                 :disabled="loading"
                 @click="loadRandomSuggestions"
             >
-                ↻ {{ $gettext('Outras sugestões') }}
+                ↻ {{ $gettext('More suggestions') }}
             </button>
         </div>
 
         <div v-if="loading && displayRows.length === 0" class="text-center py-5 text-body-secondary small">
             <div class="spinner-border spinner-border-sm text-primary me-2" role="status" />
-            {{ $gettext('Carregando músicas...') }}
+            {{ $gettext('Loading songs...') }}
         </div>
 
         <div v-else-if="displayRows.length === 0" class="text-center py-4 text-body-secondary small">
-            <div class="mb-2">{{ $gettext('Nenhuma música encontrada no acervo.') }}</div>
+            <div class="mb-2">{{ $gettext('No songs found in the library.') }}</div>
             <button
                 v-if="!showSuggestForm"
                 type="button"
                 class="btn btn-sm btn-outline-warning"
                 @click="openSuggestForm"
             >
-                💡 {{ $gettext('Não encontrou sua música? Peça a inclusão!') }}
+                💡 {{ $gettext('Didn\'t find your song? Suggest it!') }}
             </button>
         </div>
 
         <div v-if="showSuggestForm" class="p-3 rounded-3 border mb-3" style="background: rgba(255,255,255,0.04);">
             <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-semibold small">💡 {{ $gettext('Sugerir música para o acervo da rádio') }}</span>
+                <span class="fw-semibold small">💡 {{ $gettext('Suggest a song for the station library') }}</span>
                 <button type="button" class="btn-close btn-close-white btn-sm" @click="showSuggestForm = false" />
             </div>
             <div v-if="suggestSent" class="alert alert-success py-2 small mb-0">
-                ✓ {{ $gettext('Sugestão enviada! Nossa equipe vai avaliar para incluir na programação.') }}
+                ✓ {{ $gettext('Suggestion sent! Our team will review it for inclusion in the playlist.') }}
             </div>
             <form v-else class="d-flex flex-column gap-2" @submit.prevent="submitSuggestion">
                 <div class="row g-2">
@@ -131,7 +131,7 @@
                             type="text"
                             class="form-control form-control-sm"
                             maxlength="140"
-                            :placeholder="$gettext('Nome da música *')"
+                            :placeholder="$gettext('Song name *')"
                             required
                         >
                     </div>
@@ -152,7 +152,7 @@
                             type="text"
                             class="form-control form-control-sm"
                             maxlength="240"
-                            :placeholder="$gettext('Versão, álbum ou recado (opcional)')"
+                            :placeholder="$gettext('Version, album, or message (optional)')"
                         >
                     </div>
                 </div>
@@ -162,7 +162,7 @@
                         {{ $gettext('Cancelar') }}
                     </button>
                     <button type="submit" class="btn btn-sm btn-warning fw-semibold" :disabled="suggestBusy">
-                        {{ suggestBusy ? $gettext('Enviando...') : $gettext('Enviar sugestão') }}
+                        {{ suggestBusy ? $gettext('Enviando...') : $gettext('Send suggestion') }}
                     </button>
                 </div>
             </form>
@@ -236,7 +236,7 @@
                 :disabled="currentPage >= totalPages || loading"
                 @click="goToPage(currentPage + 1)"
             >
-                {{ $gettext('Próxima') }} ›
+                {{ $gettext('Next') }} ›
             </button>
         </div>
         </template>

@@ -84,7 +84,7 @@
                 </template>
                 <template #description>
                     {{
-                        $gettext('Ajustes automáticos de mixagem, pontos de corte (cue), fade e ganho entre faixas. Para processadores de áudio (Clive, Master_me, Normalização ou Stereo Tool), utilize a seção Processador de Áudio no menu lateral.')
+                        $gettext('Automatic mixing, cue points, fade, and gain adjustments between tracks. For audio processors (Clive, Master_me, Normalization, or Stereo Tool), use the Audio Processor section in the sidebar.')
                     }}
                 </template>
 
@@ -138,8 +138,8 @@
                         id="edit_form_backend_config_share_encoders"
                         class="col-md-12"
                         :field="r$.backend_config.share_encoders"
-                        :label="$gettext('Compartilhar Codificadores Entre Transmissões')"
-                        :description="$gettext('Se você tiver múltiplas transmissões no mesmo formato e bitrate, ativar esta opção pode reduzir significativamente o uso de CPU. Desative caso encontre problemas com codificação compartilhada.')"
+                        :label="$gettext('Share Encoders Between Broadcasts')"
+                        :description="$gettext('If you have multiple streams in the same format and bitrate, enabling this option can significantly reduce CPU usage. Disable if you encounter issues with shared encoding.')"
                     />
 
                     <form-group-checkbox
@@ -160,7 +160,7 @@
                         class="col-md-12"
                         :field="r$.backend_config.reset_sequential_queues_on_restart"
                         :label="$gettext('Reiniciar Filas de Playlists Sequenciais ao Reiniciar')"
-                        :description="$gettext('Por padrão, playlists sequenciais continuam de onde pararam quando a estação é reiniciada. Ative esta opção para reiniciar a ordem delas do começo. Playlists individuais podem ser excluídas dessa regra.')"
+                        :description="$gettext('By default, sequential playlists resume where they left off when the station restarts. Enable this option to reset their order from the beginning. Individual playlists can be excluded from this rule.')"
                     />
 
                     <form-group-checkbox
@@ -198,8 +198,8 @@
                         :options="queueBadgeModeOptions"
                         stacked
                         radio
-                        :label="$gettext('Indicador na Fila dos Próximos Áudios')"
-                        :description="$gettext('Escolha se o painel Ao Vivo exibe o horário previsto de execução ou a posição (#1, #2...) de cada item na fila.')"
+                        :label="$gettext('Upcoming Queue Indicator')"
+                        :description="$gettext('Choose whether the Live panel shows the estimated play time or the position (#1, #2...) of each item in the queue.')"
                     />
 
                     <form-group-checkbox
@@ -207,7 +207,7 @@
                         class="col-md-6"
                         :field="r$.backend_config.request_top_of_hour_guard_enabled"
                         :label="$gettext('Proteger virada da hora e programas contra Pedidos')"
-                        :description="$gettext('Segura pedidos de ouvintes perto da hora cheia (:00), eventos horários e trocas de programa/turno, tocando o pedido logo em seguida sem atropelar a grade.')"
+                        :description="$gettext('Holds listener requests near the top of the hour (:00), hourly events, and show/shift transitions, playing the request right after without disrupting the schedule.')"
                     />
 
                     <form-group-field
@@ -217,8 +217,8 @@
                         :field="r$.backend_config.request_top_of_hour_guard_minutes"
                         input-type="number"
                         :input-attrs="{ min: '1', max: '15' }"
-                        :label="$gettext('Margem de proteção da virada (minutos)')"
-                        :description="$gettext('Quantos minutos antes e depois da hora cheia (:00) e antes de programas/trocas de turno os pedidos aguardam (padrão: 4 min).')"
+                        :label="$gettext('Transition protection margin (minutes)')"
+                        :description="$gettext('How many minutes before and after the top of the hour (:00) and before show/shift changes requests wait (default: 4 min).')"
                     />
 
                     <form-group-field
@@ -227,8 +227,8 @@
                         :field="r$.backend_config.request_off_block_limit_per_hour"
                         input-type="number"
                         :input-attrs="{ min: '0', max: '20' }"
-                        :label="$gettext('Limite/hora de pedidos de playlists fora do horário')"
-                        :description="$gettext('Máximo de pedidos públicos por hora vindos de playlists temáticas fora do bloco atual (ex.: pedir Love Songs durante o dia). 0 = sem limite. Não afeta o painel interno do MCast.')"
+                        :label="$gettext('Hourly limit for out-of-schedule playlist requests')"
+                        :description="$gettext('Maximum public requests per hour from themed playlists outside the current block (e.g., requesting Love Songs during the day). 0 = no limit. Does not affect the internal MCast panel.')"
                     />
 
                     <form-group-multi-check
@@ -269,8 +269,8 @@
                         :field="r$.backend_config.duplicate_prevention_artist_time_range"
                         input-type="number"
                         :input-attrs="{ min: '0', max: '1440' }"
-                        :label="$gettext('Intervalo de Prevenção de Repetição de Artistas (Minutos)')"
-                        :description="$gettext('Define o intervalo de tempo (em minutos) no histórico em que o algoritmo evita repetir o mesmo artista. Estações com muitas faixas dos mesmos artistas podem definir um intervalo menor. Deixe em branco para usar o intervalo padrão.')"
+                        :label="$gettext('Artist Duplicate Prevention Interval (Minutes)')"
+                        :description="$gettext('Sets the time window (in minutes) in play history where the algorithm avoids repeating the same artist. Stations with many tracks by the same artists can use a shorter interval. Leave blank to use the default interval.')"
                     />
                 </div>
             </form-fieldset>
@@ -280,7 +280,7 @@
                     🎙️ {{ $gettext('Talk-Over (Falar no Ar em BG)') }}
                 </template>
                 <template #description>
-                    {{ $gettext('Permite falar por cima da programação abaixando a música em BG automaticamente — tanto direto pelo navegador quanto por aplicativos externos.') }}
+                    {{ $gettext('Allows talking over the broadcast while automatically ducking the background music — directly from the browser or via external apps.') }}
                 </template>
 
                 <div class="row g-3">
@@ -294,7 +294,7 @@
                                 role="switch"
                             >
                             <label class="form-check-label fw-semibold" for="edit_form_talkover_enabled">
-                                {{ $gettext('Ativar Talk-Over em BG na estação') }}
+                                {{ $gettext('Enable BG Talk-Over on station') }}
                             </label>
                         </div>
                     </div>
@@ -302,7 +302,7 @@
                     <template v-if="form.backend_config.talkover_enabled">
                         <div class="col-md-6">
                             <label class="form-label fw-semibold small d-block">
-                                {{ $gettext('Volume inicial da Música em BG') }}:
+                                {{ $gettext('Initial BG Music Volume') }}:
                                 <span class="text-primary">{{ Math.round((form.backend_config.talkover_bg_volume ?? 0.2) * 100) }}%</span>
                             </label>
                             <input
@@ -313,12 +313,12 @@
                                 max="0.80"
                                 step="0.05"
                             >
-                            <div class="form-text">{{ $gettext('Começa em 20% e pode ser ajustado ao vivo no card No Ar.') }}</div>
+                            <div class="form-text">{{ $gettext('Starts at 20% and can be adjusted live on the On Air card.') }}</div>
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label fw-semibold small d-block">
-                                {{ $gettext('Buffer de Baixa Latência (segundos)') }}
+                                {{ $gettext('Low-Latency Buffer (seconds)') }}
                             </label>
                             <input
                                 v-model.number="form.backend_config.talkover_buffer"
@@ -328,7 +328,7 @@
                                 max="5"
                                 class="form-control form-control-sm"
                             >
-                            <div class="form-text">{{ $gettext('Padrão recomendado: 0,4s para resposta rápida ao falar.') }}</div>
+                            <div class="form-text">{{ $gettext('Recommended default: 0.4s for quick response when speaking.') }}</div>
                         </div>
 
                         <div class="col-12">
@@ -342,7 +342,7 @@
                                             🎧 {{ $gettext('Canais de Microfone Externos (Opcional)') }}
                                         </div>
                                         <div class="small text-body-secondary">
-                                            {{ $gettext('Use apenas se quiser conectar locutores por aplicativos externos (BUTT, Mixxx, celular) falando em BG. Para falar pelo navegador não precisa criar canal aqui.') }}
+                                            {{ $gettext('Use only if you want to connect broadcasters via external apps (BUTT, Mixxx, mobile) for BG talk-over. You do not need a channel here to talk from the browser.') }}
                                         </div>
                                     </div>
                                     <button
@@ -358,7 +358,7 @@
                                     v-if="!(form.backend_config.talkover_channels && form.backend_config.talkover_channels.length)"
                                     class="small text-body-secondary fst-italic pt-1"
                                 >
-                                    {{ $gettext('Nenhum canal externo cadastrado — o microfone direto pelo navegador já funciona automaticamente.') }}
+                                    {{ $gettext('No external channel configured — the direct browser microphone already works automatically.') }}
                                 </div>
 
                                 <template v-else>
@@ -487,11 +487,11 @@ const { $gettext } = useTranslate();
 const queueBadgeModeOptions = computed<SimpleFormOptionInput>(() => {
     return [
         {
-            text: $gettext("Horário previsto (HH:MM)"),
+            text: $gettext("Estimated time (HH:MM)"),
             value: "time",
         },
         {
-            text: $gettext("Posição na fila (#1, #2...)"),
+            text: $gettext("Queue position (#1, #2...)"),
             value: "position",
         },
     ];

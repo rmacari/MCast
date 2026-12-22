@@ -17,7 +17,7 @@
                         class="col-md-12"
                         :field="r$.enable_public_page"
                         :label="$gettext('Enable Public Page')"
-                        :description="$gettext('Turns the station's public page (Web Player) on or off.')"
+                        :description="$gettext('Turns the station\'s public page (Web Player) on or off.')"
                     />
 
                     <form-group-multi-check
@@ -215,7 +215,7 @@ const mobilePlayerLayoutOptions = computed<SimpleFormOptionInput>(() => [
 ]);
 
 const publicSharePresetOptions = computed<SimpleFormOptionInput>(() => [
-    { text: $gettext("Default: 🎧 I'm listening now on {station}: [Song]. Listen live with me:"), value: "listening" },
+    { text: $gettext("Default: 🎧 I\'m listening now on {station}: [Song]. Listen live with me:"), value: "listening" },
     { text: $gettext("Option 2: 🎧 Now playing on {station}: [Song]. Listen live:"), value: "now_playing" },
     { text: $gettext("Personalizada (definir frase abaixo)"), value: "custom" },
 ]);
