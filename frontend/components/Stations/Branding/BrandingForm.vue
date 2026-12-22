@@ -18,10 +18,10 @@
                 <div class="card-body">
                     <div class="mb-3 pb-2 border-bottom" style="border-color: var(--mc-border) !important;">
                         <h2 class="h6 fw-bold mb-1">
-                            {{ $gettext('Mensagem de Estação Offline') }}
+                            {{ $gettext('Station Offline Message') }}
                         </h2>
                         <p class="small text-body-secondary mb-0">
-                            {{ $gettext('Defina o texto exibido no player público quando a estação estiver fora do ar. A capa padrão e o fundo são enviados diretamente nos cards de imagem acima.') }}
+                            {{ $gettext('Set the text displayed on the public player when the station is offline. The default cover art and background are uploaded directly in the image cards above.') }}
                         </p>
                     </div>
 
@@ -53,7 +53,7 @@
                 <div class="card-body">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <div>
-                            <span class="fw-bold small">{{ $gettext('Personalização Avançada (CSS & JavaScript)') }}</span>
+                            <span class="fw-bold small">{{ $gettext('Advanced Customization (CSS & JavaScript)') }}</span>
                             <span
                                 class="badge ms-2"
                                 style="background: var(--mc-primary-soft); color: var(--mc-primary); font-size: 0.68rem;"
@@ -61,7 +61,7 @@
                                 {{ $gettext('Opcional') }}
                             </span>
                             <p class="small text-body-secondary mb-0 mt-1">
-                                {{ $gettext('Para desenvolvedores que desejam aplicar estilos CSS ou scripts personalizados no player público.') }}
+                                {{ $gettext('For developers who want to apply custom CSS styles or scripts to the public player.') }}
                             </p>
                         </div>
                         <button

@@ -11,10 +11,10 @@
                         id="hdr_custom_assets"
                         class="h6 fw-bold mb-1"
                     >
-                        {{ $gettext('Imagens da Estação') }}
+                        {{ $gettext('Station Images') }}
                     </h2>
                     <p class="small text-body-secondary mb-0">
-                        {{ $gettext('Personalize o plano de fundo e a capa exibida no Player Público quando uma faixa não tem arte própria.') }}
+                        {{ $gettext('Customize the background and default cover art shown on the Public Player when a track has no artwork of its own.') }}
                     </p>
                 </div>
 
@@ -24,7 +24,7 @@
                             id="asset_background"
                             :api-url="backgroundApiUrl"
                             :caption="$gettext('Public Page Background')"
-                            :hint="$gettext('Recomendado: 1920×1080 px (JPG, PNG ou WebP)')"
+                            :hint="$gettext('Recommended: 1920×1080 px (JPG, PNG, or WebP)')"
                         />
                     </div>
                     <div class="col-md-6">
@@ -32,7 +32,7 @@
                             id="asset_album_art"
                             :api-url="albumArtApiUrl"
                             :caption="$gettext('Default Album Art')"
-                            :hint="$gettext('Recomendado: 800×800 px (formato quadrado 1:1)')"
+                            :hint="$gettext('Recommended: 800×800 px (1:1 square format)')"
                         />
                     </div>
                 </div>

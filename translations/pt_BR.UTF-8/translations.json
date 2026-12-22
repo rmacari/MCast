@@ -2866,6 +2866,16 @@
         "Default: 🎧 I'm listening now on {station}: [Song]. Listen live with me:": "Padrão: 🎧 Estou ouvindo agora na {rádio}: [Música]. Ouça comigo ao vivo:",
         "Option 2: 🎧 Now playing on {station}: [Song]. Listen live:": "Opção 2: 🎧 Tocando agora na {rádio}: [Música]. Ouça ao vivo:",
         "Medium (88 px)": "Médio (88 px)",
-        "Large (104 px, default)": "Grande (104 px, padrão)"
+        "Large (104 px, default)": "Grande (104 px, padrão)",
+        "Public Player Settings": "Configurações do Player Público",
+        "Station Images": "Imagens da Estação",
+        "Customize the background and default cover art shown on the Public Player when a track has no artwork of its own.": "Personalize o plano de fundo e a capa exibida no Player Público quando uma faixa não tem arte própria.",
+        "Recommended: 1920×1080 px (JPG, PNG, or WebP)": "Recomendado: 1920×1080 px (JPG, PNG ou WebP)",
+        "Recommended: 800×800 px (1:1 square format)": "Recomendado: 800×800 px (formato quadrado 1:1)",
+        "Upload New Image": "Enviar Nova Imagem",
+        "Station Offline Message": "Mensagem de Estação Offline",
+        "Set the text displayed on the public player when the station is offline. The default cover art and background are uploaded directly in the image cards above.": "Defina o texto exibido no player público quando a estação estiver fora do ar. A capa padrão e o fundo são enviados diretamente nos cards de imagem acima.",
+        "Advanced Customization (CSS & JavaScript)": "Personalização Avançada (CSS & JavaScript)",
+        "For developers who want to apply custom CSS styles or scripts to the public player.": "Para desenvolvedores que desejam aplicar estilos CSS ou scripts personalizados no player público."
     }
 }

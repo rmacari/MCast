@@ -48,7 +48,7 @@
                     style="background: var(--mc-primary-soft); color: var(--mc-primary); border: 1px solid rgba(249,115,22,0.3);"
                     @click="triggerUpload"
                 >
-                    {{ $gettext('Enviar Nova Imagem') }}
+                    {{ $gettext('Upload New Image') }}
                 </button>
                 <button
                     v-if="isUploaded"

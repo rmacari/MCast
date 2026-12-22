@@ -106,7 +106,7 @@ export function useStationsMenu() {
             items: [
                 {
                     key: "public_player_settings",
-                    label: $gettext("Configurações do Player Público"),
+                    label: $gettext("Public Player Settings"),
                     url: {
                         name: "stations:public_player_settings",
                     },
