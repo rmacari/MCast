@@ -226,13 +226,13 @@
                                     <div class="col-md-5">
                                         <div class="form-check form-switch mb-0">
                                             <input id="ai-lunch-greeting" v-model="form.lunch_greeting_enabled" class="form-check-input" type="checkbox">
-                                            <label class="form-check-label small" for="ai-lunch-greeting">{{ $gettext('Desejar bom almoço na abertura') }}</label>
+                                            <label class="form-check-label small" for="ai-lunch-greeting">{{ $gettext('Wish a good lunch on opening') }}</label>
                                         </div>
                                     </div>
                                     <div v-if="form.lunch_greeting_enabled" class="col-md-7 d-flex align-items-center gap-2 small">
                                         <span class="text-body-secondary">{{ $gettext('Janela:') }}</span>
                                         <input v-model="form.lunch_greeting_start" type="time" class="form-control form-control-sm" style="width: 115px;">
-                                        <span class="text-body-secondary">{{ $gettext('até') }}</span>
+                                        <span class="text-body-secondary">{{ $gettext('to') }}</span>
                                         <input v-model="form.lunch_greeting_end" type="time" class="form-control form-control-sm" style="width: 115px;">
                                     </div>
                                 </div>
@@ -244,7 +244,7 @@
                                         </div>
                                     </div>
                                     <div v-if="form.program_mention_enabled" class="col-md-7 d-flex align-items-center gap-2 small">
-                                        <span class="text-body-secondary">{{ $gettext('Menções por hora:') }}</span>
+                                        <span class="text-body-secondary">{{ $gettext('Mentions per hour:') }}</span>
                                         <input v-model.number="form.program_mentions_per_hour" type="number" min="1" max="12" class="form-control form-control-sm" style="width: 80px;">
                                     </div>
                                 </div>
@@ -253,20 +253,20 @@
                         <div class="col-12">
                             <div class="p-3 rounded-3 border ai-surface">
                                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                    <strong class="small">{{ $gettext('Naturalidade da locução (Estilo FM Humano)') }}</strong>
-                                    <span class="small text-body-secondary">{{ $gettext('Ajustes opcionais para deixar as entradas mais espontâneas e variadas.') }}</span>
+                                    <strong class="small">{{ $gettext('Voiceover Naturalness (Human FM Style)') }}</strong>
+                                    <span class="small text-body-secondary">{{ $gettext('Optional settings to make voiceovers more spontaneous and varied.') }}</span>
                                 </div>
                                 <div class="row g-2">
                                     <div class="col-md-4">
                                         <div class="form-check form-switch mb-0">
                                             <input id="ai-backsell" v-model="form.backsell_enabled" class="form-check-input" type="checkbox">
-                                            <label class="form-check-label small" for="ai-backsell">{{ $gettext('Comentar música anterior (back-sell)') }}</label>
+                                            <label class="form-check-label small" for="ai-backsell">{{ $gettext('Comment on previous song (back-sell)') }}</label>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-check form-switch mb-0">
                                             <input id="ai-weekday" v-model="form.weekday_awareness_enabled" class="form-check-input" type="checkbox">
-                                            <label class="form-check-label small" for="ai-weekday">{{ $gettext('Consciência do dia da semana') }}</label>
+                                            <label class="form-check-label small" for="ai-weekday">{{ $gettext('Day-of-week awareness') }}</label>
                                         </div>
                                         <select v-if="form.weekday_awareness_enabled" v-model="form.weekday_awareness_frequency" class="form-select form-select-sm mt-1">
                                             <option value="low">{{ $gettext('Sutil (~1 a cada 6 falas)') }}</option>
@@ -283,7 +283,7 @@
                                     <div class="col-md-4">
                                         <div class="form-check form-switch mb-0">
                                             <input id="ai-intro-ramp" v-model="form.respect_intro_ramp_enabled" class="form-check-input" type="checkbox">
-                                            <label class="form-check-label small" for="ai-intro-ramp">{{ $gettext('Respeitar tempo de introdução (ramp)') }}</label>
+                                            <label class="form-check-label small" for="ai-intro-ramp">{{ $gettext('Respect intro time (ramp)') }}</label>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -301,27 +301,27 @@
                                     <div class="col-md-4">
                                         <div class="form-check form-switch mb-0">
                                             <input id="ai-title-hook" v-model="form.title_hook_enabled" class="form-check-input" type="checkbox">
-                                            <label class="form-check-label small" for="ai-title-hook">{{ $gettext('Ganchos criativos com o título da música') }}</label>
+                                            <label class="form-check-label small" for="ai-title-hook">{{ $gettext('Creative hooks with the song title') }}</label>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row g-2 align-items-end mt-2 pt-2 border-top">
                                     <div class="col-md-6">
-                                        <label class="form-label small mb-1" for="ai-tone-profile">{{ $gettext('Tom padrão da locução') }}</label>
+                                        <label class="form-label small mb-1" for="ai-tone-profile">{{ $gettext('Default voiceover tone') }}</label>
                                         <select id="ai-tone-profile" v-model="form.tone_profile" class="form-select form-select-sm">
                                             <option value="natural_fm">{{ $gettext('FM Natural (equilibrado)') }}</option>
-                                            <option value="relaxed_upbeat">{{ $gettext('Descontraído / Animado') }}</option>
+                                            <option value="relaxed_upbeat">{{ $gettext('Casual / Upbeat') }}</option>
                                             <option value="personal_intimate">{{ $gettext('Pessoal / Intimista') }}</option>
                                             <option value="informal_friend">{{ $gettext('Informal / Amigo') }}</option>
-                                            <option value="serious_sober">{{ $gettext('Sério / Sóbrio') }}</option>
+                                            <option value="serious_sober">{{ $gettext('Serious / Sober') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label small mb-1" for="ai-spontaneity">{{ $gettext('Nível de espontaneidade') }}</label>
+                                        <label class="form-label small mb-1" for="ai-spontaneity">{{ $gettext('Spontaneity level') }}</label>
                                         <select id="ai-spontaneity" v-model="form.spontaneity_level" class="form-select form-select-sm">
                                             <option value="restrained">{{ $gettext('Contido (mais direto)') }}</option>
-                                            <option value="balanced">{{ $gettext('Equilibrado (padrão)') }}</option>
-                                            <option value="spontaneous">{{ $gettext('Espontâneo (mais criativo)') }}</option>
+                                            <option value="balanced">{{ $gettext('Balanced (default)') }}</option>
+                                            <option value="spontaneous">{{ $gettext('Spontaneous (more creative)') }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -345,15 +345,15 @@
 
                                 <div class="mt-2 pt-3 border-top">
                                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                        <span class="fw-semibold small">🛡️ {{ $gettext('Filtros de Pedidos (Moderação)') }}</span>
-                                        <span class="small text-body-secondary">{{ $gettext('Bloqueia palavrões, trocadilhos de pegadinha e termos cadastrados antes de ir ao ar.') }}</span>
+                                        <span class="fw-semibold small">🛡️ {{ $gettext('Request Filters (Moderation)') }}</span>
+                                        <span class="small text-body-secondary">{{ $gettext('Blocks profanity, prank puns, and blocked terms before going on air.') }}</span>
                                     </div>
 
                                     <div class="row g-2 align-items-center mb-2">
                                         <div class="col-md-6">
                                             <div class="form-check form-switch mb-0">
                                                 <input id="ai-req-filter-auto" v-model="form.request_filter_auto_enabled" class="form-check-input" type="checkbox">
-                                                <label class="form-check-label small" for="ai-req-filter-auto">{{ $gettext('Filtro automático de palavrões e trocadilhos') }}</label>
+                                                <label class="form-check-label small" for="ai-req-filter-auto">{{ $gettext('Automatic profanity and prank filter') }}</label>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -368,8 +368,8 @@
                                         <div class="col-md-5">
                                             <label for="ai-req-filter-action" class="form-label small mb-1">{{ $gettext('Quando um termo for bloqueado:') }}</label>
                                             <select id="ai-req-filter-action" v-model="form.request_filter_action" class="form-select form-select-sm">
-                                                <option value="block_with_notice">{{ $gettext('Bloquear pedido e avisar o ouvinte (padrão)') }}</option>
-                                                <option value="strip_and_accept">{{ $gettext('Aceitar a música sem locução e avisar o ouvinte') }}</option>
+                                                <option value="block_with_notice">{{ $gettext('Block request and notify listener (default)') }}</option>
+                                                <option value="strip_and_accept">{{ $gettext('Accept song without voiceover and notify listener') }}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -453,7 +453,7 @@
                                             </div>
                                         </div>
                                         <div v-else class="small text-body-secondary">
-                                            {{ $gettext('Nenhum termo manual adicionado (o filtro automático já cobre palavrões e pegadinhas clássicas).') }}
+                                            {{ $gettext('No manual terms added (the automatic filter already covers profanity and classic pranks).') }}
                                         </div>
                                     </div>
                                 </div>
@@ -464,7 +464,7 @@
                                 <div class="mb-2">
                                     <h4 class="h6 mb-1 fw-semibold">{{ $gettext('Hora certa') }}</h4>
                                     <div class="small text-body-secondary">
-                                        {{ $gettext('Voz e/ou sinal sonoro no :00 — a música nunca é interrompida.') }}
+                                        {{ $gettext('Voice and/or chime at :00 — music is never interrupted.') }}
                                     </div>
                                 </div>
                                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -499,7 +499,7 @@
                                         <input id="ai-ta-end" v-model="form.time_announcement.end_time" type="time" class="form-control form-control-sm">
                                     </div>
                                     <div class="col-md-2">
-                                        <label for="ai-ta-tol" class="form-label small mb-1">{{ $gettext('Tolerância (min)') }}</label>
+                                        <label for="ai-ta-tol" class="form-label small mb-1">{{ $gettext('Tolerance (min)') }}</label>
                                         <input id="ai-ta-tol" v-model.number="toleranceMinutes" type="number" min="1" max="15" class="form-control form-control-sm">
                                     </div>
                                     <div class="col-12">
@@ -526,19 +526,19 @@
                                                     <div class="form-check">
                                                         <input id="ai-ta-timing-exact" v-model="timingMode" class="form-check-input" type="radio" value="exact">
                                                         <label class="form-check-label small fw-semibold" for="ai-ta-timing-exact">
-                                                            {{ $gettext('No :00, por cima da música') }}
+                                                            {{ $gettext('At :00, over the music') }}
                                                         </label>
                                                         <div class="small text-body-secondary" style="font-size: 0.72rem;">
-                                                            {{ $gettext('O áudio é pré-gerado em :58/:59 e entra exatamente no :00. A música continua tocando, apenas abaixa (ducking).') }}
+                                                            {{ $gettext('Audio is pre-generated at :58/:59 and enters right at :00. Music keeps playing, just ducked.') }}
                                                         </div>
                                                     </div>
                                                     <div class="form-check">
                                                         <input id="ai-ta-timing-break" v-model="timingMode" class="form-check-input" type="radio" value="break">
                                                         <label class="form-check-label small fw-semibold" for="ai-ta-timing-break">
-                                                            {{ $gettext('Na virada da próxima faixa') }}
+                                                            {{ $gettext('At the next track transition') }}
                                                         </label>
                                                         <div class="small text-body-secondary" style="font-size: 0.72rem;">
-                                                            {{ $gettext('A locução é gerada na hora e entra no break após a hora, sem sobrepor a música.') }}
+                                                            {{ $gettext('Voiceover is generated on the spot and plays in the break after the hour without overlapping music.') }}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -547,7 +547,7 @@
                                                     <div class="small">
                                                         <strong>{{ $gettext('O que vai acontecer:') }}</strong>
                                                         <span v-if="timingMode === 'exact'">
-                                                            {{ $gettext('a voz é pré-gerada em :58/:59 e entra exatamente no :00 por cima da música; a música continua, apenas abaixa.') }}
+                                                            {{ $gettext('voice is pre-generated at :58/:59 and enters right at :00 over the music; music keeps playing, just ducked.') }}
                                                         </span>
                                                         <span v-else>
                                                             {{ $gettext('a voz é gerada na hora e entra na virada da próxima faixa, dentro do break; a música atual não é sobreposta.') }}
@@ -1236,9 +1236,9 @@ const interactionLabel = (item: HistoryEntry): string => {
         shift_intro: $gettext("Abertura"),
         shift_farewell: $gettext("Despedida"),
         time: $gettext("Hora Certa"),
-        news: $gettext("Notícias"),
-        weather: $gettext("Clima"),
-        traffic: $gettext("Trânsito"),
+        news: $gettext("News"),
+        weather: $gettext("Weather"),
+        traffic: $gettext("Traffic"),
         sports: $gettext("Esportes"),
         trivia: $gettext("Curiosidade"),
         cultural_trivia: $gettext("Curiosidade cultural"),

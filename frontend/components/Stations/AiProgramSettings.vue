@@ -1,14 +1,14 @@
 <template>
     <div class="program-settings mt-3 w-100">
         <button type="button" class="btn btn-sm mcast-action-btn" @click="advancedOpen = !advancedOpen">
-            {{ advancedOpen ? $gettext('Fechar Avançado') : $gettext('Abrir Avançado') }}
+            {{ advancedOpen ? $gettext('Close Advanced') : $gettext('Open Advanced') }}
         </button>
         <div v-if="advancedOpen" class="program-settings-card mt-2 p-3 rounded-3 border w-100" style="border-color: var(--mc-border) !important;">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-            <strong class="small">⚙️ {{ $gettext('Configuração do programa') }}</strong>
+            <strong class="small">⚙️ {{ $gettext('Show settings') }}</strong>
             <div class="d-flex flex-wrap gap-1">
                 <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" @click="applyPreset('romantic')">
-                    🎵 {{ $gettext('Preset Romântico') }}
+                    🎵 {{ $gettext('Romantic Preset') }}
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" @click="applyPreset('delilah')">
                     🌙 {{ $gettext('Preset Delilah-inspired') }}
@@ -32,18 +32,18 @@
                 <select v-model="draft.tone_profile" class="form-select form-select-sm">
                     <option value="">{{ $gettext('Herdar do locutor') }}</option>
                     <option value="natural_fm">{{ $gettext('FM Natural (equilibrado)') }}</option>
-                    <option value="relaxed_upbeat">{{ $gettext('Descontraído / Animado') }}</option>
+                    <option value="relaxed_upbeat">{{ $gettext('Casual / Upbeat') }}</option>
                     <option value="personal_intimate">{{ $gettext('Pessoal / Intimista') }}</option>
                     <option value="informal_friend">{{ $gettext('Informal / Amigo') }}</option>
-                    <option value="serious_sober">{{ $gettext('Sério / Sóbrio') }}</option>
-                    <option value="romantic_narrative">{{ $gettext('Romântico / Narrativo') }}</option>
+                    <option value="serious_sober">{{ $gettext('Serious / Sober') }}</option>
+                    <option value="romantic_narrative">{{ $gettext('Romantic / Narrative') }}</option>
                     <option value="charm_groove">{{ $gettext('Charme / Groove Black & Soul') }}</option>
                 </select>
             </div>
 
             <div>
-                <label class="form-label small mb-1">{{ $gettext('Diretrizes de linguagem / vocabulário do programa') }}</label>
-                <textarea v-model="draft.language_guidelines" rows="2" maxlength="500" class="form-control form-control-sm" :placeholder="$gettext('Ex.: Evitar gírias e saudações agitadas (Opa, E aí). Usar português elegante, calmo e poético.')"></textarea>
+                <label class="form-label small mb-1">{{ $gettext('Show language / vocabulary guidelines') }}</label>
+                <textarea v-model="draft.language_guidelines" rows="2" maxlength="500" class="form-control form-control-sm" :placeholder="$gettext('E.g.: Avoid slang and loud greetings. Use an elegant, calm, and poetic tone.')"></textarea>
             </div>
 
             <div class="row g-2">
@@ -52,7 +52,7 @@
                     <select v-model="draft.speech_length_mode" class="form-select form-select-sm">
                         <option value="auto">{{ $gettext('Automático') }}</option>
                         <option value="short">{{ $gettext('Curta') }}</option>
-                        <option value="medium">{{ $gettext('Média') }}</option>
+                        <option value="medium">{{ $gettext('Medium') }}</option>
                         <option value="long">{{ $gettext('Longa / Narrativa') }}</option>
                         <option value="mix">{{ $gettext('Mix ponderado') }}</option>
                     </select>
@@ -61,7 +61,7 @@
                     <label class="form-label small mb-1">{{ $gettext('Pesos do mix (%) — soma:') }} {{ weightsSum }}%</label>
                     <div class="d-flex gap-1">
                         <input v-model.number="draft.speech_mix_weights.short" type="number" min="0" max="100" class="form-control form-control-sm" :title="$gettext('Curta')">
-                        <input v-model.number="draft.speech_mix_weights.medium" type="number" min="0" max="100" class="form-control form-control-sm" :title="$gettext('Média')">
+                        <input v-model.number="draft.speech_mix_weights.medium" type="number" min="0" max="100" class="form-control form-control-sm" :title="$gettext('Medium')">
                         <input v-model.number="draft.speech_mix_weights.long" type="number" min="0" max="100" class="form-control form-control-sm" :title="$gettext('Longa')">
                     </div>
                 </div>
@@ -87,7 +87,7 @@
                         <select v-model="draft.music_bed.apply_to" class="form-select form-select-sm">
                             <option value="intro_short_fallback">{{ $gettext('Quando a intro for curta (fallback)') }}</option>
                             <option value="long_only">{{ $gettext('Somente falas longas') }}</option>
-                            <option value="medium_and_long">{{ $gettext('Falas médias e longas') }}</option>
+                            <option value="medium_and_long">{{ $gettext('Medium and long breaks') }}</option>
                             <option value="all">{{ $gettext('Todas as falas') }}</option>
                         </select>
                     </div>
@@ -107,12 +107,12 @@
             </div>
 
             <div class="border-top pt-2">
-                <label class="form-label small fw-semibold mb-1">{{ $gettext('Interação do locutor neste programa') }}</label>
+                <label class="form-label small fw-semibold mb-1">{{ $gettext('Announcer interaction in this show') }}</label>
                 <div class="row g-2">
                     <div class="col-md-6">
                         <select v-model="draft.interaction_mode" class="form-select form-select-sm">
-                            <option value="inherit">{{ $gettext('Padrão da rádio (herdar)') }}</option>
-                            <option value="songs">{{ $gettext('A cada X músicas') }}</option>
+                            <option value="inherit">{{ $gettext('Station default (inherit)') }}</option>
+                            <option value="songs">{{ $gettext('Every X songs') }}</option>
                             <option value="minutes">{{ $gettext('A cada X minutos') }}</option>
                         </select>
                     </div>
@@ -121,16 +121,16 @@
                     </div>
                 </div>
                 <div class="form-text small">
-                    {{ $gettext('Quando não for “Padrão da rádio”, este valor substitui a frequência global durante este programa.') }}
+                    {{ $gettext('When not set to "Station default", this value overrides the global frequency during this show.') }}
                 </div>
             </div>
 
             <div class="border-top pt-2">
-                <label class="form-label small fw-semibold mb-1">{{ $gettext('Segundo locutor / conversa rápida') }}</label>
+                <label class="form-label small fw-semibold mb-1">{{ $gettext('Co-host / quick banter') }}</label>
                 <div class="row g-2">
                     <div class="col-md-7">
                         <select v-model="draft.second_announcer_id" class="form-select form-select-sm">
-                            <option value="">{{ $gettext('Nenhum (locutor único)') }}</option>
+                            <option value="">{{ $gettext('None (solo announcer)') }}</option>
                             <option v-for="item in announcers" :key="item.id" :value="item.id">{{ item.name }}</option>
                         </select>
                     </div>
@@ -138,17 +138,17 @@
                         <div class="input-group input-group-sm">
                             <span class="input-group-text">{{ $gettext('A cada') }}</span>
                             <input v-model.number="draft.dialogue_every" type="number" min="1" max="20" class="form-control">
-                            <span class="input-group-text">{{ $gettext('locuções') }}</span>
+                            <span class="input-group-text">{{ $gettext('breaks') }}</span>
                         </div>
                     </div>
                 </div>
                 <div class="form-text small">
-                    {{ $gettext('Quando definido, os dois locutores fazem uma conversa curta em algumas locuções. Se o segundo falhar, o principal segue sozinho.') }}
+                    {{ $gettext('When set, both announcers have a brief banter in some breaks. If the second fails, the primary continues solo.') }}
                 </div>
             </div>
 
             <div class="border-top pt-2">
-                <label class="form-label small fw-semibold mb-1">{{ $gettext('Conteúdos bloqueados neste programa') }}</label>
+                <label class="form-label small fw-semibold mb-1">{{ $gettext('Blocked content in this show') }}</label>
                 <div class="d-flex flex-wrap gap-2">
                     <label v-for="mod in moduleOptions" :key="mod.key" class="form-check form-check-inline small mb-0">
                         <input v-model="draft.blocked_modules" type="checkbox" class="form-check-input" :value="mod.key">
@@ -282,14 +282,14 @@ const weightsSum = computed(() => {
 });
 
 const moduleOptions = [
-    { key: "news", label: $gettext("Notícias") },
+    { key: "news", label: $gettext("News") },
     { key: "sports", label: $gettext("Esportes") },
     { key: "music_facts", label: $gettext("Curiosidades musicais") },
     { key: "cultural_trivia", label: $gettext("Cultura") },
-    { key: "weather", label: $gettext("Clima") },
+    { key: "weather", label: $gettext("Weather") },
     { key: "events", label: $gettext("Eventos") },
     { key: "station_campaigns", label: $gettext("Campanhas") },
-    { key: "traffic", label: $gettext("Trânsito") },
+    { key: "traffic", label: $gettext("Traffic") },
 ];
 
 const PRESETS: Record<"romantic" | "delilah" | "puro_charme", Partial<ProgramSettings>> = {
@@ -328,7 +328,7 @@ const applyPreset = (key: "romantic" | "delilah" | "puro_charme") => {
 };
 
 const resetProgram = async () => {
-    if (!window.confirm($gettext("Resetar toda a configuração deste programa para o padrão?"))) {
+    if (!window.confirm($gettext("Reset all settings for this show to defaults?"))) {
         return;
     }
     Object.assign(draft, blank());
@@ -343,7 +343,7 @@ const save = async () => {
             settings: draft,
         });
         emit("updated", data);
-        notifySuccess($gettext("Configuração do programa salva."));
+        notifySuccess($gettext("Show settings saved."));
     } finally {
         saving.value = false;
     }

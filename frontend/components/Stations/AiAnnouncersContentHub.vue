@@ -64,16 +64,16 @@
                         <div class="fw-semibold mb-1">{{ $gettext('O que evitar nos fatos musicais') }}</div>
                         <div class="d-flex flex-wrap gap-3">
                             <label class="form-check-label"><input v-model="localModules.music_facts.ignore_album" type="checkbox" class="form-check-input me-1"> {{ $gettext('Álbum') }}</label>
-                            <label class="form-check-label"><input v-model="localModules.music_facts.ignore_release_year" type="checkbox" class="form-check-input me-1"> {{ $gettext('Ano de lançamento') }}</label>
+                            <label class="form-check-label"><input v-model="localModules.music_facts.ignore_release_year" type="checkbox" class="form-check-input me-1"> {{ $gettext('Release year') }}</label>
                             <label class="form-check-label"><input v-model="localModules.music_facts.ignore_label" type="checkbox" class="form-check-input me-1"> {{ $gettext('Gravadora') }}</label>
                             <label class="form-check-label"><input v-model="localModules.music_facts.ignore_producer" type="checkbox" class="form-check-input me-1"> {{ $gettext('Produtor') }}</label>
-                            <label class="form-check-label"><input v-model="localModules.music_facts.ignore_chart_position" type="checkbox" class="form-check-input me-1"> {{ $gettext('Posição em parada') }}</label>
+                            <label class="form-check-label"><input v-model="localModules.music_facts.ignore_chart_position" type="checkbox" class="form-check-input me-1"> {{ $gettext('Chart position') }}</label>
                         </div>
                         <div class="small text-body-secondary mt-1">
-                            {{ $gettext('Os tipos marcados não entram no fato e o prompt proíbe citá-los neste break. Tudo desmarcado = comportamento atual.') }}
+                            {{ $gettext('Checked types are excluded from the fact and the prompt forbids mentioning them in this break. All unchecked = default behavior.') }}
                         </div>
                         <button type="button" class="btn btn-sm btn-outline-secondary mt-2" :disabled="saving" @click="saveModules">
-                            {{ $gettext('Salvar opções dos fatos') }}
+                            {{ $gettext('Save fact options') }}
                         </button>
                     </div>
                 </div>
@@ -81,10 +81,10 @@
                 <div v-if="localSources.cultural_trivia" class="p-3 rounded border">
                     <strong class="d-block mb-2">{{ $gettext('Cultural trivia') }}</strong>
                     <div class="d-flex flex-wrap gap-3 align-items-center">
-                        <label>{{ $gettext('Filtro de efemérides') }}:
+                        <label>{{ $gettext('Today-in-history filter') }}:
                             <select v-model="localSources.cultural_trivia.mode" class="form-select form-select-sm d-inline-block w-auto ms-1">
-                                <option value="events_only">{{ $gettext('Apenas eventos culturais marcantes (sem nascimentos aleatórios)') }}</option>
-                                <option value="music_pop_only">{{ $gettext('Somente música, cinema e cultura pop') }}</option>
+                                <option value="events_only">{{ $gettext('Notable cultural events only (no random births)') }}</option>
+                                <option value="music_pop_only">{{ $gettext('Music, cinema, and pop culture only') }}</option>
                                 <option value="all">{{ $gettext('Todos (eventos e nascimentos)') }}</option>
                             </select>
                         </label>
@@ -101,7 +101,7 @@
                                 <option value="both">{{ $gettext('Both') }}</option>
                             </select>
                         </label>
-                        <label>{{ $gettext('Não repetir notícia por (horas)') }}:
+                        <label>{{ $gettext('Do not repeat news for (hours)') }}:
                             <input
                                 v-model.number="localSources.news.no_repeat_hours"
                                 type="number"
@@ -114,7 +114,7 @@
                         </label>
                         <label class="form-check-label">
                             <input v-model="localSources.news.topic_dedupe_enabled" type="checkbox" class="form-check-input me-1">
-                            {{ $gettext('Evitar repetição por tema (manchetes parecidas)') }}
+                            {{ $gettext('Avoid repeating by topic (similar headlines)') }}
                         </label>
                         <span class="text-body-secondary">{{ $gettext('Sensitive topics (politics, health, crime, tragedies) always require human approval.') }}</span>
                     </div>
@@ -191,12 +191,12 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label mb-1">{{ $gettext('Balanço (Atual / Amanhã)') }}</label>
+                            <label class="form-label mb-1">{{ $gettext('Balance (Current / Tomorrow)') }}</label>
                             <select v-model="localSources.weather.forecast_balance" class="form-select form-select-sm">
-                                <option value="both">{{ $gettext('Atual + Previsão de amanhã') }}</option>
-                                <option value="mix">{{ $gettext('Alternar (50% atual / 50% amanhã)') }}</option>
-                                <option value="current_only">{{ $gettext('Somente condições atuais') }}</option>
-                                <option value="forecast_only">{{ $gettext('Somente previsão para amanhã') }}</option>
+                                <option value="both">{{ $gettext('Current + Tomorrow forecast') }}</option>
+                                <option value="mix">{{ $gettext('Alternate (50% current / 50% tomorrow)') }}</option>
+                                <option value="current_only">{{ $gettext('Current conditions only') }}</option>
+                                <option value="forecast_only">{{ $gettext('Tomorrow forecast only') }}</option>
                             </select>
                         </div>
                         <div class="col-md-4">
@@ -253,12 +253,12 @@
                         </div>
                         <div v-if="localSources.weather.listener_cities_enabled" class="d-flex flex-wrap align-items-center gap-3 mb-2 ps-1 small">
                             <label class="d-inline-flex align-items-center gap-1 mb-0">
-                                {{ $gettext('Máx. cidades') }}:
+                                {{ $gettext('Max cities') }}:
                                 <input v-model.number="localSources.weather.listener_cities_max" type="number" min="1" max="3" class="form-control form-control-sm" style="width:64px">
                             </label>
                             <label class="form-check-label d-inline-flex align-items-center gap-1 mb-0">
                                 <input v-model="localSources.weather.listener_cities_same_country" type="checkbox" class="form-check-input">
-                                {{ $gettext('Apenas cidades do mesmo país da estação') }}
+                                {{ $gettext('Only cities in the station\'s country') }}
                             </label>
                             <span class="text-body-secondary">Usa o mesmo provedor de tempo configurado acima. Se não houver ouvintes com cidade identificada, usa as Cidades Vizinhas abaixo.</span>
                         </div>
@@ -268,7 +268,7 @@
                         <div class="form-check form-switch mb-2">
                             <input id="wx-neighbors-enabled" v-model="localSources.weather.neighbor_cities_enabled" class="form-check-input" type="checkbox">
                             <label class="form-check-label small fw-semibold" for="wx-neighbors-enabled">
-                                {{ $gettext('Tempo de cidades vizinhas (até 3 cidades)') }}
+                                {{ $gettext('Weather for nearby cities (up to 3 cities)') }}
                             </label>
                         </div>
                         <div v-if="localSources.weather.neighbor_cities_enabled">
@@ -322,7 +322,7 @@
 
                 <!-- Traffic (TomTom Free) -->
                 <div class="border rounded p-2">
-                    <h4 class="h6 mb-2">🚦 {{ $gettext('Trânsito em Tempo Real') }}</h4>
+                    <h4 class="h6 mb-2">🚦 {{ $gettext('Real-Time Traffic') }}</h4>
                     <div class="row g-2 align-items-end">
                         <div class="col-md-3">
                             <label class="form-label mb-1">{{ $gettext('Provedor') }}</label>
@@ -395,12 +395,12 @@
                         </div>
                         <div v-if="localSources.traffic.listener_cities_enabled" class="d-flex flex-wrap align-items-center gap-3 ps-1 small">
                             <label class="d-inline-flex align-items-center gap-1 mb-0">
-                                {{ $gettext('Máx. cidades') }}:
+                                {{ $gettext('Max cities') }}:
                                 <input v-model.number="localSources.traffic.listener_cities_max" type="number" min="1" max="3" class="form-control form-control-sm" style="width:64px">
                             </label>
                             <label class="form-check-label d-inline-flex align-items-center gap-1 mb-0">
                                 <input v-model="localSources.traffic.listener_cities_same_country" type="checkbox" class="form-check-input">
-                                {{ $gettext('Apenas cidades do mesmo país da estação') }}
+                                {{ $gettext('Only cities in the station\'s country') }}
                             </label>
                         </div>
                     </div>
@@ -728,7 +728,7 @@ const clearTrafficApiKey = async () => {
         emit("updated", data);
         notifySuccess($gettext("Chave API TomTom removida."));
     } catch {
-        notifyError($gettext("Não foi possível remover a chave API TomTom."));
+        notifyError($gettext("Could not remove the TomTom API key."));
     } finally {
         saving.value = false;
     }
