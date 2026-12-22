@@ -131,7 +131,7 @@
                             <input v-model="config.accent_color" type="color" class="form-control form-control-color w-100">
                         </div>
                         <div class="col-6 col-md-3">
-                            <label class="form-label small">Cor Secundária</label>
+                            <label class="form-label small">{{ $gettext('Secondary Color') }}</label>
                             <input v-model="config.secondary_color" type="color" class="form-control form-control-color w-100">
                         </div>
                         <div class="col-6 col-md-3">
@@ -241,7 +241,7 @@
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label class="form-label fw-semibold">Texto do Rodapé</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Footer Text') }}</label>
                         <input v-model="config.footer_text" type="text" class="form-control">
                     </div>
                     <div class="col-md-3">
@@ -856,7 +856,7 @@
                         <label class="form-label fw-semibold">Onde o site vai rodar?</label>
                         <select v-model="config.hosting.mode" class="form-select">
                             <option value="local">Local (neste servidor MCast)</option>
-                            <option value="external">Servidor Externo (FTP / FTPS)</option>
+                            <option value="external">{{ $gettext('External Server (FTP / FTPS)') }}</option>
                         </select>
                     </div>
                     <div class="col-md-4">
@@ -1153,7 +1153,7 @@ const savePages = async () => {
 };
 
 const addPage = () => {
-    pages.value.push({ id: "", slug: "nova-pagina", title: "Nova Página", excerpt: "", content_html: "<p>Conteúdo...</p>", cover_image: "", system: false, enabled: true });
+    pages.value.push({ id: "", slug: "nova-pagina", title: $gettext("New Page"), excerpt: "", content_html: "<p>Conteúdo...</p>", cover_image: "", system: false, enabled: true });
     selectedPageIdx.value = pages.value.length - 1;
 };
 
