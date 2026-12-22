@@ -94,7 +94,7 @@ final class SiteStore
                 ['label' => __('Schedule'), 'href' => 'programacao/', 'external' => false, 'enabled' => true],
                 ['label' => __('Live Chat'), 'href' => 'chat/', 'external' => false, 'enabled' => true],
                 ['label' => 'Blog', 'href' => 'blog/', 'external' => false, 'enabled' => true],
-                ['label' => 'Contato', 'href' => 'contato/', 'external' => false, 'enabled' => true],
+                ['label' => __('Contact'), 'href' => 'contato/', 'external' => false, 'enabled' => true],
             ],
             'seo' => [
                 'meta_title' => $name,
@@ -109,9 +109,9 @@ final class SiteStore
             ],
             'team' => [
                 'enabled' => false,
-                'eyebrow' => 'Quem faz hoje a ' . $name,
-                'title' => 'Nossa Equipe',
-                'subtitle' => 'Gente como você, apaixonados por rádio e comunicação.',
+                'eyebrow' => sprintf(__('Who makes %s today'), $name),
+                'title' => __('Our Team'),
+                'subtitle' => __('People like you, passionate about radio and communication.'),
                 'members' => [],
             ],
             'contact' => [
@@ -142,14 +142,18 @@ final class SiteStore
     /** @return list<array<string, mixed>> */
     public function getDefaultPages(Station $station): array
     {
-        $name = trim((string)$station->name) ?: 'Minha Rádio';
+        $name = trim((string)$station->name) ?: __('My Radio');
+        $escapedName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
         return [
             [
                 'id' => 'sobre',
                 'slug' => 'sobre',
-                'title' => 'A ' . $name,
-                'excerpt' => 'Conheça a história e a proposta da nossa rádio.',
-                'content_html' => '<p>Bem-vindo à <strong>' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</strong>. Edite este texto na aba <em>Páginas &amp; Menu</em> do painel MCast.</p>',
+                'title' => sprintf(__('About %s'), $name),
+                'excerpt' => __('Learn about the story and purpose of our station.'),
+                'content_html' => sprintf(
+                    __('<p>Welcome to <strong>%s</strong>. Edit this text in the <em>Pages &amp; Menu</em> tab of the MCast panel.</p>'),
+                    $escapedName
+                ),
                 'cover_image' => '',
                 'system' => true,
                 'enabled' => true,
@@ -157,8 +161,8 @@ final class SiteStore
             [
                 'id' => 'programacao',
                 'slug' => 'programacao',
-                'title' => 'Grade de Programação',
-                'excerpt' => 'Acompanhe nossos programas ao vivo e especiais durante toda a semana.',
+                'title' => __('Program Schedule'),
+                'excerpt' => __('Follow our live shows and specials throughout the week.'),
                 'content_html' => '',
                 'cover_image' => '',
                 'system' => true,
@@ -167,8 +171,8 @@ final class SiteStore
             [
                 'id' => 'chat',
                 'slug' => 'chat',
-                'title' => 'Bate-Papo & Pedidos Ao Vivo',
-                'excerpt' => 'Peça sua música, converse com o locutor e interaja com outros ouvintes.',
+                'title' => __('Live Chat & Song Requests'),
+                'excerpt' => __('Request your song, chat with the host, and interact with other listeners.'),
                 'content_html' => '',
                 'cover_image' => '',
                 'system' => true,
@@ -177,8 +181,8 @@ final class SiteStore
             [
                 'id' => 'blog',
                 'slug' => 'blog',
-                'title' => 'Blog',
-                'excerpt' => 'Artigos, reflexões e novidades da ' . $name . '.',
+                'title' => __('Blog'),
+                'excerpt' => sprintf(__('Articles, stories, and news from %s.'), $name),
                 'content_html' => '',
                 'cover_image' => '',
                 'system' => true,
@@ -187,9 +191,12 @@ final class SiteStore
             [
                 'id' => 'contato',
                 'slug' => 'contato',
-                'title' => 'Contato',
-                'excerpt' => 'Fale com a nossa equipe, envie sugestões e participe da programação.',
-                'content_html' => '<p>Entre em contato com a equipe da <strong>' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</strong> pelas nossas redes sociais ou pelo bate-papo ao vivo.</p>',
+                'title' => __('Contact'),
+                'excerpt' => __('Get in touch with our team, send suggestions, and join the show.'),
+                'content_html' => sprintf(
+                    __('<p>Contact the <strong>%s</strong> team through our social networks or live chat.</p>'),
+                    $escapedName
+                ),
                 'cover_image' => '',
                 'system' => true,
                 'enabled' => true,
