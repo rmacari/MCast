@@ -1,40 +1,47 @@
-# AzuraCast Security Policy
+# MCast Security Policy
 
 ## Supported Versions
 
-AzuraCast utilizes a "rolling-release" model, in which the latest improvements, bug fixes and security improvements are incorporated into the latest version of the software, with these updates occasionally being rolled into a "stable" channel with a numbered version that follows semantic versioning rules.
+Security fixes are provided for the **latest published release** (or active release candidate) of MCast from `https://github.com/rmacari/MCast` (`ghcr.io/rmacari/mcast-release`) and the current `main` branch. Older versions and superseded tags are not maintained.
 
-We expect that all users of the software, if they are interested in taking advantage of the latest bug and security fixes, remain up-to-date with the latest version of the software. Older versions of either release channel of the software are not officially supported or maintained.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| Latest Stable Version   | :white_check_mark: |
-| Latest Rolling Release Version   | :white_check_mark:                |
-| Older Versions   | :x: |
+| Version | Supported |
+| ------- | --------- |
+| Latest Release / Active RC (`main`) | :white_check_mark: |
+| Older Versions / Tags | :x: |
 
 ## Reporting a Vulnerability
 
-AzuraCast utilises code scanning via GitHub Actions and various checks from our development team to keep our software as secure as possible for our users, however, no software is perfect.
+Please **do not** disclose unpatched security vulnerabilities in public GitHub Issues, discussions, or pull requests.
 
-To report a security vulnerability, we recommend [submitting a new Security Advisory via GitHub](https://github.com/AzuraCast/AzuraCast/security/advisories/new). GitHub's security advisory system lets us review incoming reports confidentially, giving us time to patch the issue before it is released to the public. It also automates assignment of CVE notifications for older versions of our software.
+To report a security issue privately, contact the MCast maintainer through the official project website at **https://mcast.com.br** with:
+
+- A clear description of the vulnerability and its potential impact;
+- The affected MCast version/tag (or commit hash);
+- Reproduction steps or a minimal proof of concept.
+
+> Note: GitHub Private Vulnerability Reporting is currently disabled on `rmacari/MCast`. Once enabled in repository settings, confidential reports may also be submitted via GitHub Security Advisories.
 
 ## In Scope
 
-AzuraCast uses several pieces of upstream software as part of our project's operation. If the security issue being reported is relevant to one of those tools, you should contact the maintainers of that piece of software directly to work toward a resolution, then follow up with our team to inform us when a fix is available that we should incorporate into our software.
+Vulnerabilities in MCast-maintained code in `https://github.com/rmacari/MCast`, including:
 
-You can report any vulnerabilities directly to us if they relate to the core AzuraCast application or any of the repositories we maintain here: https://github.com/orgs/AzuraCast/repositories
+- Core MCast web application and API endpoints;
+- Installer and migration tooling (`docker.sh`, `migrate-from-azuracast.sh`, migration wizard);
+- Public player, Live Chat, Station Website generator, and AI Announcers;
+- MCast-specific audio processing integrations (Clive Audio Processor, Stereo Tool configuration, Internal Processing).
 
-## Out of Scope
+## Upstream & Out of Scope
 
-AzuraCast is not responsible for the development or maintenance of several pieces of "upstream" software that we incorporate into our own product. This list of software includes, but is not limited to:
- - Liquidsoap
- - Icecast
- - SHOUTcast
- - Nginx
- - PHP
- - MariaDB
- - Redis
- - VueJS and several frontend dependencies
- - Slim Framework and several backend dependencies
+MCast is a fork of **AzuraCast** and incorporates several upstream open-source and third-party components. Vulnerabilities originating solely in upstream projects should be reported directly to their respective maintainers:
 
-If you identify a security issue with any of those pieces of software, we encourage you to report it to them directly. If the issue also affects AzuraCast's implementation of the software, please let us know if and when a resolution is available so that we can update our own software to incorporate the fix.
+- **AzuraCast** (upstream base project — `https://github.com/AzuraCast/AzuraCast/security/advisories/new`)
+- **Liquidsoap**, **Icecast**, **SHOUTcast**
+- **Stereo Tool** (Thimeo)
+- **Nginx**, **PHP**, **MariaDB**, **Redis**
+- **Vue.js**, **Slim Framework**, and third-party Composer/npm dependencies
+
+If an upstream vulnerability also affects MCast's integration or requires updating a bundled dependency, please notify us once an upstream fix or advisory is available.
+
+## License & Credits
+
+MCast is free software licensed under the **GNU Affero General Public License v3.0 (AGPLv3)** (see `LICENSE`), developed by Ricardo Macari and derived from **AzuraCast**.
