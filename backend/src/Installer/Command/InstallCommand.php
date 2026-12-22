@@ -173,16 +173,16 @@ final class InstallCommand extends Command
         // Display header messages
         if ($isNewInstall) {
             $io->title(
-                __('AzuraCast Installer')
+                __('MCast Installer')
             );
             $io->block(
-                __('Welcome to AzuraCast! Complete the initial server setup by answering a few questions.')
+                __('Welcome to MCast! Complete the initial server setup by answering a few questions.')
             );
 
             $customize = !$defaults;
         } else {
             $io->title(
-                __('AzuraCast Updater')
+                __('MCast Updater')
             );
 
             if ($defaults) {
@@ -198,7 +198,7 @@ final class InstallCommand extends Command
         if ($customize) {
             // Port customization
             $io->writeln(
-                __('AzuraCast is currently configured to listen on the following ports:'),
+                __('MCast is currently configured to listen on the following ports:'),
             );
             $io->listing(
                 [
@@ -210,7 +210,7 @@ final class InstallCommand extends Command
             );
 
             $customizePorts = $io->confirm(
-                __('Customize ports used for AzuraCast?'),
+                __('Customize ports used for MCast?'),
                 false
             );
 

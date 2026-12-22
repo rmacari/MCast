@@ -268,7 +268,7 @@ check-install-requirements() {
 
   set -e
 
-  echo "Checking installation requirements for AzuraCast..."
+  echo "Checking installation requirements for MCast..."
 
   CURRENT_OS=$(uname -s)
   if [[ $CURRENT_OS == "Linux" ]]; then
@@ -279,7 +279,7 @@ check-install-requirements() {
     echo -en "\e[41m[FAIL]\e[0m Operating System: ${CURRENT_OS}\n"
 
     echo "       You are running an unsupported operating system."
-    echo "       Automated AzuraCast installation is not currently supported on this"
+    echo "       Automated MCast installation is not currently supported on this"
     echo "       operating system."
     exit 1
   fi
@@ -293,7 +293,7 @@ check-install-requirements() {
     echo -en "\e[41m[FAIL]\e[0m Architecture: ${CURRENT_ARCH}\n"
 
     echo "       You are running an unsupported processor architecture."
-    echo "       Automated AzuraCast installation is not currently supported on this "
+    echo "       Automated MCast installation is not currently supported on this "
     echo "       operating system."
     exit 1
   fi
@@ -940,12 +940,12 @@ backup() {
 #
 restore() {
   if [[ ! -f .env ]] || [[ ! -f azuracast.env ]]; then
-    echo "AzuraCast hasn't been installed yet on this server."
+    echo "MCast hasn't been installed yet on this server."
     echo "You should run './docker.sh install' first before restoring."
     exit 1
   fi
 
-  if ask "Restoring will remove any existing AzuraCast installation data, replacing it with your backup. Continue?" Y; then
+  if ask "Restoring will remove any existing MCast installation data, replacing it with your backup. Continue?" Y; then
     if [[ $1 != "" ]]; then
       local BACKUP_PATH BACKUP_DIR BACKUP_FILENAME BACKUP_EXT
       BACKUP_PATH=$(readlink -f ${1:-"./backup.tar.gz"})
@@ -1048,7 +1048,7 @@ uninstall() {
     dc rm -f
     d volume prune -f
 
-    echo "All AzuraCast Docker containers and volumes were removed."
+    echo "All MCast Docker containers and volumes were removed."
     echo "To remove *all* Docker containers and volumes, run:"
     echo "  docker stop \$(docker ps -a -q)"
     echo "  docker rm \$(docker ps -a -q)"
@@ -1074,7 +1074,7 @@ rollback() {
   echo "[NOTICE] Before you continue, please make sure you have a recent snapshot of your system and or backed it up."
   if ask "Are you ready to continue with the rollback?" Y; then
     if ! dc exec --user="azuracast" web azuracast_cli azuracast:setup:rollback "${AZURACAST_ROLLBACK_VERSION}"; then
-      echo "The database rollback failed. AzuraCast has not been switched to version '${AZURACAST_ROLLBACK_VERSION}'."
+      echo "The database rollback failed. MCast has not been switched to version '${AZURACAST_ROLLBACK_VERSION}'."
       exit 1
     fi
 
@@ -1127,12 +1127,12 @@ change-ports() {
 # Helper scripts for basic Docker Compose functions
 #
 up() {
-  echo "Starting up AzuraCast services..."
+  echo "Starting up MCast services..."
   dc up -d
 }
 
 down() {
-  echo "Shutting down AzuraCast services..."
+  echo "Shutting down MCast services..."
   dc down --timeout 60
 }
 
