@@ -336,9 +336,27 @@ const { nowPlayingProps } = toRefs(profileData);
 
 const DEFAULT_ALBUM_ART = "/static/img/generic_song.jpg";
 const artLoadFailed = ref(false);
+const normalizeStationArtUrl = (raw?: string | null): string | null => {
+    if (!raw) {
+        return null;
+    }
+    if (raw.startsWith("/")) {
+        return raw;
+    }
+    try {
+        const parsed = new URL(raw, window.location.origin);
+        const isLocalStationAsset = /^\/(api\/station\/[^/]+\/art\/|static\/)/.test(parsed.pathname);
+        if (isLocalStationAsset && parsed.hostname === window.location.hostname) {
+            return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+        }
+    } catch {
+        // Keep raw URL if unparseable; @error handles load failures.
+    }
+    return raw;
+};
 const effectiveArtUrl = computed(() => {
-    const raw = np.value.now_playing?.song?.art;
-    return !artLoadFailed.value && raw ? raw : DEFAULT_ALBUM_ART;
+    const normalized = normalizeStationArtUrl(np.value.now_playing?.song?.art);
+    return !artLoadFailed.value && normalized ? normalized : DEFAULT_ALBUM_ART;
 });
 const onArtError = () => {
     artLoadFailed.value = true;
