@@ -155,9 +155,13 @@ final class QueueBuilder implements EventSubscriberInterface
 
         $playedTracks = $this->queueRepo->getRecentlyPlayedByTimeRange($station, $expectedPlayTime, $timeRange);
 
-        $artistPlayedTracks = ($artistTimeRange === $timeRange)
-            ? $playedTracks
-            : $this->queueRepo->getRecentlyPlayedByTimeRange($station, $expectedPlayTime, $artistTimeRange);
+        $artistPlayedTracks = ($artistTimeRange <= 0)
+            ? []
+            : (
+                ($artistTimeRange === $timeRange)
+                ? $playedTracks
+                : $this->queueRepo->getRecentlyPlayedByTimeRange($station, $expectedPlayTime, $artistTimeRange)
+            );
 
         return new RecentSongHistory($playedTracks, $artistPlayedTracks);
     }
