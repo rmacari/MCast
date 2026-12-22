@@ -105,7 +105,7 @@ final class CreateDemoStationCommand extends CommandAbstract
 
             // 1. Explicitly completed Demo -> preserve 100% untouched (including user edits/stops).
             if (is_file($doneMarker)) {
-                $io->success('Estação "MCast Demo" já existe e está provisionada (idempotente, preservando configurações do usuário).');
+                $io->success(__('Station "MCast Demo" already exists and is provisioned (idempotent, preserving user settings).'));
                 return self::SUCCESS;
             }
 
@@ -113,14 +113,14 @@ final class CreateDemoStationCommand extends CommandAbstract
             //    OR legacy partial with 0 tracks -> resume IN-PLACE on the same station ID without duplicating media.
             if (is_file($inProgressMarker) || $existingMediaCount === 0) {
                 $io->note(sprintf(
-                    'Provisionamento interrompido da "MCast Demo" (ID %d, %d faixas já presentes); retomando no mesmo ID...',
+                    __('Interrupted provisioning of "MCast Demo" (ID %d, %d tracks already present); resuming on the same ID...'),
                     (int)$existingDemo->id,
                     $existingMediaCount
                 ));
                 $recoveringStation = $existingDemo;
             } else {
                 // 3. Legacy completed Demo (no markers, >0 tracks) -> preserve untouched.
-                $io->success('Estação "MCast Demo" já existe (legada com mídias, preservando configurações do usuário).');
+                $io->success(__('Station "MCast Demo" already exists (legacy with media, preserving user settings).'));
                 return self::SUCCESS;
             }
         }
@@ -130,14 +130,14 @@ final class CreateDemoStationCommand extends CommandAbstract
                 'SELECT COUNT(s.id) FROM App\Entity\Station s'
             )->getSingleScalarResult();
             if ($totalStations > 0) {
-                $io->note('Já existem estações cadastradas; criação da estação de demonstração pulada.');
+                $io->note(__('Stations already exist; skipping demo station creation.'));
                 return self::SUCCESS;
             }
         }
 
         $demoSrcDir = '/var/azuracast/www/resources/demo_audio';
         if (!is_dir($demoSrcDir)) {
-            $io->error('Pasta de áudio de demonstração não encontrada: ' . $demoSrcDir);
+            $io->error(__('Demo audio directory not found: ') . $demoSrcDir);
             return self::FAILURE;
         }
 
@@ -244,7 +244,7 @@ final class CreateDemoStationCommand extends CommandAbstract
         $this->em->flush();
 
         if (!is_dir($mediaDir) && !@mkdir($mediaDir, 0775, true) && !is_dir($mediaDir)) {
-            $io->error('Não foi possível criar o diretório de mídia da estação Demo: ' . $mediaDir);
+            $io->error(__('Could not create Demo station media directory: ') . $mediaDir);
             return self::FAILURE;
         }
 
@@ -253,13 +253,13 @@ final class CreateDemoStationCommand extends CommandAbstract
         foreach ($demoTracks as $idx => $track) {
             $src = $demoSrcDir . '/' . $track['file'];
             if (!is_file($src)) {
-                $io->error('Arquivo de áudio da Demo ausente na imagem: ' . $src);
+                $io->error(__('Demo audio file missing from image: ') . $src);
                 return self::FAILURE;
             }
             $dest = $mediaDir . '/' . $track['file'];
             if (!is_file($dest) || (int)@filesize($dest) !== (int)@filesize($src)) {
                 if (!@copy($src, $dest) || !is_file($dest) || (int)@filesize($dest) <= 0) {
-                    $io->error(sprintf('Falha ao copiar faixa da Demo para %s.', $dest));
+                    $io->error(sprintf(__('Failed to copy Demo track to %s.'), $dest));
                     return self::FAILURE;
                 }
             }
@@ -300,7 +300,7 @@ final class CreateDemoStationCommand extends CommandAbstract
         $this->em->flush();
 
         if (0 === $imported) {
-            $io->error('Nenhuma faixa de demonstração foi importada.');
+            $io->error(__('No demo tracks were imported.'));
             return self::FAILURE;
         }
 
@@ -313,7 +313,7 @@ final class CreateDemoStationCommand extends CommandAbstract
         $this->em->clear();
         $station = $this->em->find(Station::class, $stationId);
         if (!$station instanceof Station) {
-            $io->error('Falha ao recarregar a estação MCast Demo após criação.');
+            $io->error(__('Failed to reload MCast Demo station after creation.'));
             return self::FAILURE;
         }
 
@@ -329,7 +329,7 @@ final class CreateDemoStationCommand extends CommandAbstract
         @file_put_contents($station->getRadioConfigDir() . '/.mcast_demo_provisioned', date(DATE_ATOM) . "\n");
         @unlink($station->getRadioConfigDir() . '/.mcast_demo_provisioning');
 
-        $io->success(sprintf('Estação "MCast Demo" criada com %d faixas CC BY 4.0 e AutoDJ iniciado.', $imported));
+        $io->success(sprintf(__('Station "MCast Demo" created with %d CC BY 4.0 tracks and AutoDJ started.'), $imported));
         return self::SUCCESS;
     }
 }
