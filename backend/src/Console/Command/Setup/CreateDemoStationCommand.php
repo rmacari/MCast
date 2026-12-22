@@ -162,9 +162,6 @@ final class CreateDemoStationCommand extends CommandAbstract
                     $station,
                     new UploadedFile('mcast-default.sts', $tmpCopy, $station->getRadioTempDir())
                 );
-                $backendConfig = $station->backend_config;
-                $backendConfig->setStereoToolEnabled(true);
-                $station->backend_config = $backendConfig;
                 $this->em->persist($station);
                 $this->em->flush();
             }
