@@ -83,44 +83,29 @@ final class CreateDemoStationCommand extends CommandAbstract
             'SELECT s FROM App\Entity\Station s WHERE s.short_name = :sn'
         )->setParameter('sn', 'mcast_demo')->setMaxResults(1)->getOneOrNullResult();
 
+        $recoveringStation = null;
         if ($existingDemo instanceof Station) {
+            $markerPath = $existingDemo->getRadioConfigDir() . '/.mcast_demo_provisioned';
             $existingMediaCount = (int)$this->em->createQuery(
                 'SELECT COUNT(m.id) FROM App\Entity\StationMedia m WHERE m.storage_location = :sl'
             )->setParameter('sl', $existingDemo->media_storage_location)->getSingleScalarResult();
 
-            $existingPlaylistMediaCount = (int)$this->em->createQuery(
-                'SELECT COUNT(spm.id) FROM App\Entity\StationPlaylistMedia spm JOIN spm.playlist p WHERE p.station = :st'
-            )->setParameter('st', $existingDemo)->getSingleScalarResult();
-
-            $stReady = !StereoTool::isInstalled()
-                || (
-                    !empty($existingDemo->backend_config->stereo_tool_configuration_path)
-                    && $existingDemo->backend_config->audio_processing_method === AudioProcessingMethods::StereoTool->value
-                );
-
-            $isComplete = $existingMediaCount >= count(self::DEMO_TRACKS)
-                && $existingPlaylistMediaCount >= count(self::DEMO_TRACKS)
-                && $existingDemo->has_started
-                && $stReady;
-
-            if ($isComplete) {
-                $io->success('Estação "MCast Demo" já existe e está completa (idempotente, nenhuma duplicação).');
+            // Once provisioned (marker exists or tracks were already imported), NEVER overwrite user edits
+            // (even if the user later stopped the station or changed audio processing).
+            if (is_file($markerPath) || $existingMediaCount > 0) {
+                $io->success('Estação "MCast Demo" já existe e está provisionada (idempotente, preservando configurações do usuário).');
                 return self::SUCCESS;
             }
 
-            // Partial/incomplete demo from a previously failed run: clean up and recreate cleanly.
+            // Interrupted initial provisioning (no marker and 0 tracks): recover IN-PLACE on the same station ID.
             $io->note(sprintf(
-                'Estação "MCast Demo" incompleta detectada (media=%d, playlist_media=%d, started=%s, stereo_tool=%s); recriando de forma limpa...',
-                $existingMediaCount,
-                $existingPlaylistMediaCount,
-                $existingDemo->has_started ? 'yes' : 'no',
-                $stReady ? 'ok' : 'missing'
+                'Estação "MCast Demo" (ID %d) interrompida antes da importação (0 faixas); recuperando no mesmo ID...',
+                (int)$existingDemo->id
             ));
-            $this->em->remove($existingDemo);
-            $this->em->flush();
+            $recoveringStation = $existingDemo;
         }
 
-        if ($input->getOption('if-empty')) {
+        if (null === $recoveringStation && $input->getOption('if-empty')) {
             $totalStations = (int)$this->em->createQuery(
                 'SELECT COUNT(s.id) FROM App\Entity\Station s'
             )->getSingleScalarResult();
@@ -139,49 +124,65 @@ final class CreateDemoStationCommand extends CommandAbstract
         $baseDir = '/var/azuracast/stations/mcast_demo';
         $mediaDir = $baseDir . '/media';
 
-        $station = new Station();
-        $station->name = 'MCast Demo';
-        $station->short_name = 'mcast_demo';
-        $station->description = Station::DEMO_DEFAULT_DESCRIPTION;
-        $station->radio_base_dir = $baseDir;
-        $station->is_enabled = true;
-        $station->enable_autodj = true;
-        $station->enable_streamers = false;
-        $station->enable_public_page = true;
-        $station->frontend_type = FrontendAdapters::Icecast;
-        $station->backend_type = BackendAdapters::Liquidsoap;
-        $station->frontend_config = ['port' => 8000];
+        if ($recoveringStation instanceof Station) {
+            $station = $recoveringStation;
+            $slMedia = $station->media_storage_location;
+            $mediaDir = $slMedia->path ?: $mediaDir;
+        } else {
+            $station = new Station();
+            $station->name = 'MCast Demo';
+            $station->short_name = 'mcast_demo';
+            $station->description = Station::DEMO_DEFAULT_DESCRIPTION;
+            $station->radio_base_dir = $baseDir;
+            $station->is_enabled = true;
+            $station->enable_autodj = true;
+            $station->enable_streamers = false;
+            $station->enable_public_page = true;
+            $station->frontend_type = FrontendAdapters::Icecast;
+            $station->backend_type = BackendAdapters::Liquidsoap;
+            $station->frontend_config = ['port' => 8000];
 
-        $slMedia = new StorageLocation(StorageLocationTypes::StationMedia, StorageLocationAdapters::Local);
-        $slMedia->path = $mediaDir;
-        $slRec = new StorageLocation(StorageLocationTypes::StationRecordings, StorageLocationAdapters::Local);
-        $slRec->path = $baseDir . '/recordings';
-        $slPod = new StorageLocation(StorageLocationTypes::StationPodcasts, StorageLocationAdapters::Local);
-        $slPod->path = $baseDir . '/podcasts';
+            $slMedia = new StorageLocation(StorageLocationTypes::StationMedia, StorageLocationAdapters::Local);
+            $slMedia->path = $mediaDir;
+            $slRec = new StorageLocation(StorageLocationTypes::StationRecordings, StorageLocationAdapters::Local);
+            $slRec->path = $baseDir . '/recordings';
+            $slPod = new StorageLocation(StorageLocationTypes::StationPodcasts, StorageLocationAdapters::Local);
+            $slPod->path = $baseDir . '/podcasts';
 
-        $this->em->persist($slMedia);
-        $this->em->persist($slRec);
-        $this->em->persist($slPod);
+            $this->em->persist($slMedia);
+            $this->em->persist($slRec);
+            $this->em->persist($slPod);
 
-        $station->media_storage_location = $slMedia;
-        $station->recordings_storage_location = $slRec;
-        $station->podcasts_storage_location = $slPod;
-        $this->em->persist($station);
-        $this->em->flush();
+            $station->media_storage_location = $slMedia;
+            $station->recordings_storage_location = $slRec;
+            $station->podcasts_storage_location = $slPod;
+            $this->em->persist($station);
+            $this->em->flush();
+        }
 
-        $mount = new StationMount($station);
-        $mount->name = '/radio.mp3';
-        $mount->is_default = true;
-        $mount->enable_autodj = true;
-        $mount->autodj_format = StreamFormats::Mp3;
-        $mount->autodj_bitrate = 128;
-        $this->em->persist($mount);
+        $existingMount = $this->em->createQuery(
+            'SELECT m FROM App\Entity\StationMount m WHERE m.station = :st'
+        )->setParameter('st', $station)->setMaxResults(1)->getOneOrNullResult();
+        if (!$existingMount instanceof StationMount) {
+            $mount = new StationMount($station);
+            $mount->name = '/radio.mp3';
+            $mount->is_default = true;
+            $mount->enable_autodj = true;
+            $mount->autodj_format = StreamFormats::Mp3;
+            $mount->autodj_bitrate = 128;
+            $this->em->persist($mount);
+        }
 
-        $playlist = new StationPlaylist($station);
-        $playlist->name = 'MCast Demo Playlist';
-        $playlist->is_enabled = true;
-        $playlist->weight = 3;
-        $this->em->persist($playlist);
+        $playlist = $this->em->createQuery(
+            'SELECT p FROM App\Entity\StationPlaylist p WHERE p.station = :st ORDER BY p.id ASC'
+        )->setParameter('st', $station)->setMaxResults(1)->getOneOrNullResult();
+        if (!$playlist instanceof StationPlaylist) {
+            $playlist = new StationPlaylist($station);
+            $playlist->name = 'MCast Demo Playlist';
+            $playlist->is_enabled = true;
+            $playlist->weight = 3;
+            $this->em->persist($playlist);
+        }
         $this->em->flush();
 
         $station->ensureDirectoriesExist();
@@ -276,6 +277,9 @@ final class CreateDemoStationCommand extends CommandAbstract
         // Explicitly restart frontend (Icecast) and backend (Liquidsoap) so the stream goes live immediately.
         $this->adapters->getFrontendAdapter($station)->restart($station);
         $this->adapters->getBackendAdapter($station)->restart($station);
+
+        // Mark managed Demo provisioning as completed so future retries preserve any user edits.
+        @file_put_contents($station->getRadioConfigDir() . '/.mcast_demo_provisioned', date(DATE_ATOM) . "\n");
 
         $io->success(sprintf('Estação "MCast Demo" criada com %d faixas CC BY 4.0 e AutoDJ iniciado.', $imported));
         return self::SUCCESS;
