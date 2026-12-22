@@ -674,8 +674,20 @@ PY
       create_demo=1
     fi
     if [[ "$create_demo" -eq 1 ]]; then
-      echo "Criando estação de demonstração 'MCast Demo' (10 faixas CC BY 4.0, sem vinhetas/TTS)..."
-      if docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty; then
+      echo "Aguardando o MCast inicializar completamente antes de criar a estação de demonstração..."
+      local api_ready=0
+      for _ in $(seq 1 30); do
+        if docker exec mcast curl -fsS --max-time 2 http://127.0.0.1/api/status >/dev/null 2>&1; then
+          api_ready=1
+          break
+        fi
+        sleep 2
+      done
+      if [[ "$api_ready" -ne 1 ]]; then
+        echo "[AVISO] O MCast ainda está inicializando; tente executar 'docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty' em instantes."
+      else
+        echo "Criando estação de demonstração 'MCast Demo' (10 faixas CC BY 4.0, sem vinhetas/TTS)..."
+        if docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty; then
         local audio_ok=0
         for _ in $(seq 1 10); do
           if docker exec mcast bash -lc 'curl -fsS --max-time 4 -o /tmp/mcast_demo_probe.mp3 http://127.0.0.1:8000/radio.mp3 && ffmpeg -i /tmp/mcast_demo_probe.mp3 -af volumedetect -f null /dev/null 2>&1 | awk "/mean_volume:/ { if (\$5 > -60.0) exit 0; else exit 1 }"; rc=$?; rm -f /tmp/mcast_demo_probe.mp3; exit $rc' >/dev/null 2>&1; then
@@ -693,9 +705,10 @@ PY
           echo "[AVISO] Estação 'MCast Demo' criada, mas o áudio ainda está inicializando no Icecast. Verifique em ${MCAST_URL}/"
         fi
       fi
+      fi
     fi
   fi
-  exit
+  exit 0
 }
 
 install-dev() {
