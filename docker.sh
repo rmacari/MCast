@@ -589,6 +589,33 @@ install() {
     mv docker-compose.new.yml docker-compose.yml
   fi
 
+  # Detect existing AzuraCast container BEFORE running Compose / creating volumes / touching DB.
+  HAS_AZURACAST=0
+  HAS_AZURACAST_RUNNING=0
+  if docker ps -a --format '{{.Names}}' | grep -qx 'azuracast'; then
+    HAS_AZURACAST=1
+  fi
+  if docker ps --format '{{.Names}}' | grep -qx 'azuracast'; then
+    HAS_AZURACAST_RUNNING=1
+  fi
+
+  if [[ "$HAS_AZURACAST_RUNNING" -eq 1 ]]; then
+    echo ""
+    echo "[INFO] Active AzuraCast container detected on this server."
+    echo "       MCast will be bootstrapped in isolated mode (separate 'mcast_*' Docker volumes and free staging port)"
+    echo "       so AzuraCast stays online until you finish migrating."
+    if ! ask "Continue installing MCast alongside AzuraCast for migration?" Y; then
+      echo "Installation cancelled. AzuraCast was not modified."
+      exit 0
+    fi
+  fi
+
+  # Isolate MCast Compose project name from any AzuraCast installation so Docker volumes
+  # (mcast_db_data, mcast_station_data, etc.) NEVER collide with azuracast_* volumes.
+  if [[ -f .env ]]; then
+    .env --file .env set COMPOSE_PROJECT_NAME=mcast
+  fi
+
   # If this script is running as a non-root user, set the PUID/PGID in the environment vars appropriately.
   if [[ $EUID -ne 0 ]]; then
     .env --file .env set AZURACAST_PUID="$(id -u)"
@@ -610,17 +637,6 @@ install() {
     mcast_msg setup_failed_1 "$setup_rc"
     mcast_msg setup_failed_2
     exit "$setup_rc"
-  fi
-
-  # Only stage ports and offer migration when the local AzuraCast is actually running.
-  # A fresh install, or a stopped AzuraCast, follows the normal MCast install.
-  HAS_AZURACAST=0
-  HAS_AZURACAST_RUNNING=0
-  if docker ps -a --format '{{.Names}}' | grep -qx 'azuracast'; then
-    HAS_AZURACAST=1
-  fi
-  if docker ps --format '{{.Names}}' | grep -qx 'azuracast'; then
-    HAS_AZURACAST_RUNNING=1
   fi
 
   # If a running AzuraCast container is present, avoid its 80/443/8000 ports by
@@ -1272,6 +1288,29 @@ migrate-azuracast() {
   if [[ ! -x ./migrate-from-azuracast.sh ]]; then
     curl -fsSL https://raw.githubusercontent.com/rmacari/MCast/main/migrate-from-azuracast.sh -o migrate-from-azuracast.sh
     chmod +x migrate-from-azuracast.sh
+  fi
+
+  # Ensure isolated MCast destination container exists and is running before migrating.
+  if ! docker ps --format '{{.Names}}' | grep -qx 'mcast'; then
+    echo ""
+    echo "[WARN] Target MCast container ('mcast') is not running on this server."
+    if docker ps -a --format '{{.Names}}' | grep -qx 'mcast'; then
+      if ask "Start the existing 'mcast' container now?" Y; then
+        docker start mcast || { echo "[ERROR] Failed to start 'mcast' container."; exit 1; }
+      else
+        echo "Aborted. Start MCast first ('./docker.sh up') and re-run './docker.sh migrate-azuracast'."
+        exit 1
+      fi
+    else
+      echo "       MCast must be installed first (in isolated mode alongside AzuraCast)."
+      if ask "Run './docker.sh install' now to bootstrap an isolated MCast target before migrating?" Y; then
+        install
+        return
+      else
+        echo "Aborted. Run './docker.sh install' first to bootstrap MCast, then run './docker.sh migrate-azuracast'."
+        exit 1
+      fi
+    fi
   fi
 
   if [[ -n "${REMOTE_HOST:-}" || "$#" -gt 0 ]]; then
