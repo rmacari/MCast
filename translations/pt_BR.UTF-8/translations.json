@@ -3545,6 +3545,7 @@
         "Publishing files to external server…": "Publicando os arquivos no servidor externo…",
         "Website published successfully.": "Site publicado com sucesso.",
         "Website published!": "Site publicado!",
-        "Error publishing website": "Erro ao publicar site"
+        "Error publishing website": "Erro ao publicar site",
+        "Host": "Host"
     }
 }

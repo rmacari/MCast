@@ -162,6 +162,14 @@ final class CreateDemoStationCommand extends CommandAbstract
             $station->backend_type = BackendAdapters::Liquidsoap;
             $station->frontend_config = ['port' => 8000];
 
+            $rawLocale = strtolower((string)(getenv('MCAST_LOCALE') ?: getenv('LANG') ?: ''));
+            $demoSiteLang = str_starts_with($rawLocale, 'pt')
+                ? 'pt-BR'
+                : (str_starts_with($rawLocale, 'es') ? 'es-ES' : 'en-US');
+            $backendCfg = $station->backend_config;
+            $backendCfg->station_language = $demoSiteLang;
+            $station->backend_config = $backendCfg;
+
             $slMedia = new StorageLocation(StorageLocationTypes::StationMedia, StorageLocationAdapters::Local);
             $slMedia->path = $mediaDir;
             $slRec = new StorageLocation(StorageLocationTypes::StationRecordings, StorageLocationAdapters::Local);

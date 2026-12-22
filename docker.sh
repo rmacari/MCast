@@ -793,7 +793,7 @@ PY
       else
         mcast_msg demo_creating
         local demo_rc=0
-        docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty || demo_rc=$?
+        docker exec -e "MCAST_LOCALE=${MCAST_INSTALL_LANG:-${LANG:-en_US.UTF-8}}" -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty || demo_rc=$?
         if [[ "$demo_rc" -ne 0 ]]; then
           echo "[ERROR] Demo station setup (mcast:setup:demo-station) failed with exit code ${demo_rc}."
           exit "$demo_rc"

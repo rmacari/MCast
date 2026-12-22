@@ -3323,6 +3323,7 @@
         "Publishing files to external server…": "Publicando los archivos en el servidor externo…",
         "Website published successfully.": "Sitio publicado con éxito.",
         "Website published!": "¡Sitio publicado!",
-        "Error publishing website": "Error al publicar el sitio"
+        "Error publishing website": "Error al publicar el sitio",
+        "Host": "Host"
     }
 }
