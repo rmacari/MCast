@@ -519,7 +519,7 @@ install() {
   setup-release
 
   if ! run-installer "$@"; then
-    echo "[ERRO] O assistente de configuração inicial falhou. Instalação abortada."
+    echo "[ERROR] Initial setup wizard failed. Installation aborted."
     exit 1
   fi
 
@@ -543,15 +543,15 @@ install() {
   fi
 
   if ! dc pull; then
-    echo "[ERRO] Falha ao baixar a imagem Docker do MCast. Instalação abortada."
+    echo "[ERROR] Failed to pull MCast Docker image. Installation aborted."
     exit 1
   fi
 
   local setup_rc=0
   dc run --rm web -- azuracast_install "$@" || setup_rc=$?
   if [[ "$setup_rc" -ne 0 ]]; then
-    echo "[ERRO] A inicialização do banco/sistema (azuracast_install) falhou com código ${setup_rc}."
-    echo "       Os containers não foram iniciados para evitar estado parcial. Verifique o erro acima."
+    echo "[ERROR] Database/system initialization (azuracast_install) failed with exit code ${setup_rc}."
+    echo "        Containers were not started to avoid partial state. Check the error above."
     exit "$setup_rc"
   fi
 
@@ -653,8 +653,8 @@ for line in src:
     out.append(line)
 open(out_path, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 PY
-    echo "MCast em modo staging: Web HTTP=${MCAST_HTTP}, HTTPS=${MCAST_HTTPS}, Stream=${MCAST_STREAM} (->8000)."
-    echo "Após validar a migração, execute './docker.sh cutover' para assumir as portas oficiais (80/443/8000)."
+    echo "MCast running in staging mode: Web HTTP=${MCAST_HTTP}, HTTPS=${MCAST_HTTPS}, Stream=${MCAST_STREAM} (->8000)."
+    echo "After validating the migration, run './docker.sh cutover' to take over the official ports (80/443/8000)."
     dc -f "$STAGING_COMPOSE" up -d
   else
     dc up -d
@@ -665,19 +665,19 @@ PY
     TOKEN_GENERATED=$(openssl rand -hex 24 2>/dev/null || date +%s%N)
     docker exec mcast sh -c "printf '%s\n' '$TOKEN_GENERATED' > /var/azuracast/migration_token; chown azuracast:azuracast /var/azuracast/migration_token; chmod 600 /var/azuracast/migration_token" 2>/dev/null || true
   fi
-  echo "Instalando biblioteca oficial Stereo Tool (Thimeo) para processamento de áudio (aguarde o download)..."
+  echo "Installing official Stereo Tool library (Thimeo) for audio processing (please wait for download)..."
   docker exec -u azuracast mcast php -r '
     require "/var/azuracast/www/vendor/autoload.php";
     if (App\Radio\StereoTool::isInstalled()) {
-      echo "[OK] Stereo Tool já instalado (" . (App\Radio\StereoTool::getVersion() ?? "ativo") . ").\n";
+      echo "[OK] Stereo Tool already installed (" . (App\Radio\StereoTool::getVersion() ?? "active") . ").\n";
       exit(0);
     }
     $res = App\Radio\StereoToolInstaller::installOfficialBinary();
     if ($res["success"] ?? false) {
-      echo "[OK] " . ($res["message"] ?? "Stereo Tool instalado com sucesso.") . "\n";
+      echo "[OK] " . ($res["message"] ?? "Stereo Tool installed successfully.") . "\n";
       exit(0);
     }
-    fwrite(STDERR, "[AVISO] Stereo Tool não pôde ser instalado automaticamente: " . ($res["message"] ?? "erro desconhecido") . "\n");
+    fwrite(STDERR, "[WARN] Stereo Tool could not be installed automatically: " . ($res["message"] ?? "unknown error") . "\n");
     exit(0);
   ' || true
   .env --file .env get AZURACAST_HTTP_PORT >/dev/null 2>&1 || true
@@ -700,25 +700,25 @@ PY
 
   local did_migrate=0
   if [[ "$HAS_AZURACAST_RUNNING" -eq 1 && -x ./migrate-from-azuracast.sh ]]; then
-    if ask "Deseja migrar uma estação do AzuraCast existente neste servidor?" N; then
+    if ask "Migrate an existing AzuraCast station on this server?" N; then
       did_migrate=1
       ./migrate-from-azuracast.sh
     fi
   elif [[ "$HAS_AZURACAST" -eq 1 && "$HAS_AZURACAST_RUNNING" -eq 0 ]]; then
-    echo "AzuraCast encontrado (parado). O MCast já está usando as portas padrão; NÃO inicie o AzuraCast para evitar conflito de portas."
-    echo "Para migrar dados do AzuraCast parado, use o assistente web (/migrate) com um backup .zip ou execute './docker.sh migrate-azuracast' a partir de outro servidor."
+    echo "AzuraCast detected (stopped). MCast is already using the default ports; do NOT start AzuraCast to avoid port conflicts."
+    echo "To migrate data from a stopped AzuraCast instance, use the web wizard (/migrate) with a .zip backup or run './docker.sh migrate-azuracast' from another server."
   fi
 
-  # Somente no setup novo sem migração: oferecer "Criar uma estação de demonstração" (marcada por padrão e pulável).
+  # Fresh install without migration only: offer "Create a demo station" (default Y, skippable).
   if [[ "$did_migrate" -eq 0 && "$HAS_AZURACAST" -eq 0 ]]; then
     local create_demo=0
     if [[ "${MCAST_CREATE_DEMO:-}" == "0" ]]; then
       create_demo=0
-    elif [[ "${MCAST_CREATE_DEMO:-}" == "1" ]] || ask "Criar uma estação de demonstração (MCast Demo)?" Y; then
+    elif [[ "${MCAST_CREATE_DEMO:-}" == "1" ]] || ask "Create a demo station (MCast Demo)?" Y; then
       create_demo=1
     fi
     if [[ "$create_demo" -eq 1 ]]; then
-      echo "Aguardando o MCast inicializar completamente antes de criar a estação de demonstração..."
+      echo "Waiting for MCast to finish initializing before creating the demo station..."
       local api_ready=0
       for _ in $(seq 1 45); do
         if docker exec mcast curl -fsS --max-time 2 http://127.0.0.1/api/status >/dev/null 2>&1 \
@@ -729,9 +729,9 @@ PY
         sleep 2
       done
       if [[ "$api_ready" -ne 1 ]]; then
-        echo "[AVISO] O MCast ainda está inicializando; tente executar 'docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty' em instantes."
+        echo "[WARN] MCast is still initializing; try running 'docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty' shortly."
       else
-        echo "Criando estação de demonstração 'MCast Demo' (10 faixas CC BY 4.0, sem vinhetas/TTS)..."
+        echo "Creating 'MCast Demo' station (10 CC BY 4.0 tracks, no jingles/TTS)..."
         if docker exec -u azuracast mcast azuracast_cli mcast:setup:demo-station --if-empty; then
         local audio_ok=0
         for _ in $(seq 1 10); do
@@ -756,13 +756,13 @@ PY
           sleep 2
         done
         if [[ "$audio_ok" -eq 1 ]]; then
-          echo "Estação 'MCast Demo' no ar com áudio decodificável confirmado no Icecast!"
-          echo "  Painel: ${PUBLIC_URL}/"
-          echo "  Página pública de ouvinte: ${PUBLIC_URL}/public/mcast_demo"
-          echo "  Stream (proxy web): ${PUBLIC_URL}/listen/mcast_demo/radio.mp3"
-          echo "  Stream direto (Icecast): http://${PUBLIC_HOST}:${MCAST_STREAM:-8000}/radio.mp3"
+          echo "'MCast Demo' station is live with decodable audio confirmed on Icecast!"
+          echo "  Panel: ${PUBLIC_URL}/"
+          echo "  Public listener page: ${PUBLIC_URL}/public/mcast_demo"
+          echo "  Stream (web proxy): ${PUBLIC_URL}/listen/mcast_demo/radio.mp3"
+          echo "  Direct stream (Icecast): http://${PUBLIC_HOST}:${MCAST_STREAM:-8000}/radio.mp3"
         else
-          echo "[AVISO] Estação 'MCast Demo' criada, mas o áudio ainda está inicializando no Icecast. Verifique em ${PUBLIC_URL}/"
+          echo "[WARN] 'MCast Demo' station created, but Icecast audio is still initializing. Check at ${PUBLIC_URL}/"
         fi
       fi
       fi
