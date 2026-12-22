@@ -796,8 +796,9 @@ PY
           exit "$demo_rc"
         fi
         local audio_ok=0
-        for _ in $(seq 1 10); do
+        for _ in $(seq 1 15); do
           if docker exec mcast bash -lc '
+            grep -q "Prepared \"/var/azuracast/stations/mcast_demo/media/" /var/azuracast/stations/mcast_demo/config/liquidsoap.log 2>/dev/null || exit 1
             rm -f /tmp/mcast_demo_probe.mp3
             code=$(curl -sS --max-time 4 -o /tmp/mcast_demo_probe.mp3 -w "%{http_code}" http://127.0.0.1:8000/radio.mp3); curl_rc=$?
             bytes=$(stat -c %s /tmp/mcast_demo_probe.mp3 2>/dev/null || echo 0)
