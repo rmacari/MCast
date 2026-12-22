@@ -67,7 +67,7 @@ final class NowPlayingCommand extends AbstractSyncRunnerCommand
         // If max current processes isn't specified, make it 1/3 of all stations, rounded up.
         $npMaxCurrentProcesses = $this->environment->getNowPlayingMaxConcurrentProcesses();
         if (null === $npMaxCurrentProcesses) {
-            $npMaxCurrentProcesses = ceil(count($this->getStationsToRun($threshold)) / 3);
+            $npMaxCurrentProcesses = max(1, (int)ceil(count($this->getStationsToRun($threshold)) / 3));
         }
 
         // Gate the Now Playing delay time between a reasonable minimum and maximum.
