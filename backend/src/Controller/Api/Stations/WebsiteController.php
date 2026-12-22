@@ -42,7 +42,7 @@ final readonly class WebsiteController
         $station = $request->getStation();
         $body = $request->getParsedBody();
         if (!is_array($body)) {
-            return $response->withStatus(400)->withJson(['error' => 'Payload inválido.']);
+            return $response->withStatus(400)->withJson(['error' => __('Invalid payload.')]);
         }
 
         $saved = $this->store->saveConfig($station, $body);
@@ -71,7 +71,7 @@ final readonly class WebsiteController
         $station = $request->getStation();
         $body = $request->getParsedBody();
         if (!is_array($body)) {
-            return $response->withStatus(400)->withJson(['error' => 'Post inválido.']);
+            return $response->withStatus(400)->withJson(['error' => __('Invalid post.')]);
         }
 
         $posts = $this->store->readPosts($station);
@@ -197,12 +197,12 @@ final readonly class WebsiteController
         $files = $request->getUploadedFiles();
         $file = $files['file'] ?? null;
         if (null === $file || $file->getError() !== UPLOAD_ERR_OK) {
-            return $response->withStatus(400)->withJson(['error' => 'Selecione uma imagem válida.']);
+            return $response->withStatus(400)->withJson(['error' => __('Please select a valid image.')]);
         }
         $origName = (string)$file->getClientFilename();
         $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
         if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
-            return $response->withStatus(422)->withJson(['error' => 'Formato não suportado. Use JPG, PNG, WebP, GIF ou SVG.']);
+            return $response->withStatus(422)->withJson(['error' => __('Unsupported format. Use JPG, PNG, WebP, GIF, or SVG.')]);
         }
         $body = (array)$request->getParsedBody();
         $folder = preg_replace('/[^a-z0-9_-]/', '', strtolower((string)($body['folder'] ?? 'team'))) ?: 'team';
@@ -217,7 +217,7 @@ final readonly class WebsiteController
             $sanitizedSvg = SiteBuilder::sanitizeSvg((string)@file_get_contents($targetPath));
             if (null === $sanitizedSvg) {
                 @unlink($targetPath);
-                return $response->withStatus(422)->withJson(['error' => 'Arquivo SVG inválido ou contém conteúdo não permitido.']);
+                return $response->withStatus(422)->withJson(['error' => __('Invalid SVG file or contains disallowed content.')]);
             }
             @file_put_contents($targetPath, $sanitizedSvg);
         }
@@ -235,7 +235,7 @@ final readonly class WebsiteController
         $siteCfg = $this->store->readConfig($station);
         $sitePublicUrl = trim((string)($siteCfg['hosting']['public_url'] ?? ''));
         if (!$this->isTrustedPublicOrigin($request, $sitePublicUrl)) {
-            return $response->withStatus(403)->withJson(['ok' => false, 'error' => 'Origem não autorizada.']);
+            return $response->withStatus(403)->withJson(['ok' => false, 'error' => __('Unauthorized origin.')]);
         }
         $body = $request->getParsedBody();
         if (!is_array($body)) {
@@ -243,7 +243,7 @@ final readonly class WebsiteController
             $body = json_decode($raw, true);
         }
         if (!is_array($body)) {
-            return $response->withStatus(400)->withJson(['ok' => false, 'error' => 'Dados inválidos.']);
+            return $response->withStatus(400)->withJson(['ok' => false, 'error' => __('Invalid data.')]);
         }
 
         // Honeypot anti-spam
@@ -257,7 +257,7 @@ final readonly class WebsiteController
         $message = trim((string)($body['message'] ?? ''));
 
         if ($name === '' || $email === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return $response->withStatus(422)->withJson(['ok' => false, 'error' => 'Preencha nome, e-mail válido e mensagem.']);
+            return $response->withStatus(422)->withJson(['ok' => false, 'error' => __('Please fill in your name, a valid email, and a message.')]);
         }
         if (
             mb_strlen($name, 'UTF-8') > 120
@@ -265,7 +265,7 @@ final readonly class WebsiteController
             || mb_strlen($subject, 'UTF-8') > 200
             || mb_strlen($message, 'UTF-8') > 5000
         ) {
-            return $response->withStatus(422)->withJson(['ok' => false, 'error' => 'Um ou mais campos excedem o tamanho máximo permitido.']);
+            return $response->withStatus(422)->withJson(['ok' => false, 'error' => __('One or more fields exceed the maximum allowed length.')]);
         }
 
         $config = $this->store->readConfig($station);
@@ -273,7 +273,7 @@ final readonly class WebsiteController
         if ($secret !== '') {
             $token = trim((string)($body['turnstile_token'] ?? ''));
             if ($token === '') {
-                return $response->withStatus(422)->withJson(['ok' => false, 'error' => 'Confirme a verificação anti-spam do Cloudflare antes de enviar.']);
+                return $response->withStatus(422)->withJson(['ok' => false, 'error' => __('Please complete the Cloudflare anti-spam check before submitting.')]);
             }
             $ctx = stream_context_create([
                 'http' => [
@@ -290,7 +290,7 @@ final readonly class WebsiteController
             $verifyRaw = @file_get_contents('https://challenges.cloudflare.com/turnstile/v0/siteverify', false, $ctx);
             $verify = is_string($verifyRaw) ? json_decode($verifyRaw, true) : null;
             if (!is_array($verify) || empty($verify['success'])) {
-                return $response->withStatus(422)->withJson(['ok' => false, 'error' => 'Falha na verificação anti-spam do Cloudflare. Tente novamente.']);
+                return $response->withStatus(422)->withJson(['ok' => false, 'error' => __('Cloudflare anti-spam verification failed. Please try again.')]);
             }
         }
 
@@ -316,13 +316,13 @@ final readonly class WebsiteController
         $body = (array)$request->getParsedBody();
         $url = trim((string)($body['url'] ?? ''));
         if (!preg_match('#^https?://#i', $url) || !filter_var($url, FILTER_VALIDATE_URL)) {
-            return $response->withStatus(400)->withJson(['error' => 'Informe uma URL válida (http:// ou https://).']);
+            return $response->withStatus(400)->withJson(['error' => __('Please enter a valid URL (http:// or https://).')]);
         }
         $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?? ''));
         $ip = gethostbyname($host);
         if ('' === $host || in_array($host, ['localhost', '127.0.0.1', '::1'], true)
             || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-            return $response->withStatus(400)->withJson(['error' => 'URL bloqueada por segurança.']);
+            return $response->withStatus(400)->withJson(['error' => __('URL blocked for security reasons.')]);
         }
 
         // Fetch target URL HTML with safe redirect re-validation, DNS pinning, and streaming byte cap (anti-SSRF)
@@ -336,12 +336,12 @@ final readonly class WebsiteController
             $hopScheme = strtolower((string)(parse_url($currentUrl, PHP_URL_SCHEME) ?? 'https'));
             $hopPort = (int)(parse_url($currentUrl, PHP_URL_PORT) ?? ($hopScheme === 'https' ? 443 : 80));
             if (!in_array($hopPort, [80, 443], true)) {
-                return $response->withStatus(400)->withJson(['error' => 'Porta bloqueada por segurança (apenas 80/443).']);
+                return $response->withStatus(400)->withJson(['error' => __('Port blocked for security reasons (80/443 only).')]);
             }
             $hopIp = $hopHost !== '' ? gethostbyname($hopHost) : '';
             if ('' === $hopHost || in_array($hopHost, ['localhost', '127.0.0.1', '::1'], true)
                 || !filter_var($hopIp, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-                return $response->withStatus(400)->withJson(['error' => 'URL bloqueada por segurança.']);
+                return $response->withStatus(400)->withJson(['error' => __('URL blocked for security reasons.')]);
             }
             $buffer = '';
             $exceeded = false;
@@ -368,7 +368,7 @@ final readonly class WebsiteController
             $curlErr = trim(curl_error($ch));
             curl_close($ch);
             if ($exceeded) {
-                return $response->withStatus(422)->withJson(['error' => 'A página excedeu o limite máximo permitido (5 MB).']);
+                return $response->withStatus(422)->withJson(['error' => __('The page exceeded the maximum allowed size (5 MB).')]);
             }
             $html = $buffer;
             if ($httpCode >= 300 && $httpCode < 400 && '' !== $redirectUrl && preg_match('#^https?://#i', $redirectUrl)) {
@@ -379,7 +379,7 @@ final readonly class WebsiteController
         }
         if ($httpCode < 200 || $httpCode >= 400 || '' === trim($html)) {
             $detail = '' !== $curlErr ? $curlErr : ('HTTP ' . $httpCode);
-            return $response->withStatus(422)->withJson(['error' => 'Não foi possível acessar esta URL (' . $detail . ').']);
+            return $response->withStatus(422)->withJson(['error' => __('Could not access this URL (') . $detail . ').']);
         }
 
         // Extract og:image, title and clean body text
@@ -403,7 +403,7 @@ final readonly class WebsiteController
         $plainText = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($cleanHtml), ENT_QUOTES, 'UTF-8')) ?? '');
         $plainText = mb_substr($plainText, 0, 9000, 'UTF-8');
         if (mb_strlen($plainText, 'UTF-8') < 120) {
-            return $response->withStatus(422)->withJson(['error' => 'Conteúdo insuficiente extraído desta página.']);
+            return $response->withStatus(422)->withJson(['error' => __('Insufficient content extracted from this page.')]);
         }
 
         // Load station DeepSeek API key from AI Announcers config
@@ -467,7 +467,7 @@ final readonly class WebsiteController
             $aiDetail = '' !== $aiCurlErr
                 ? $aiCurlErr
                 : (string)($aiJson['error']['message'] ?? ('HTTP ' . $aiCode . ' / resposta inválida da IA'));
-            return $response->withStatus(502)->withJson(['error' => 'A IA não conseguiu gerar o artigo (' . $aiDetail . ').']);
+            return $response->withStatus(502)->withJson(['error' => __('AI could not generate the article (') . $aiDetail . ').']);
         }
 
         try {
@@ -498,7 +498,7 @@ final readonly class WebsiteController
         $excerpt = trim((string)($body['excerpt'] ?? ''));
         $customPrompt = trim((string)($body['prompt'] ?? ''));
         if ($title === '' && $excerpt === '' && $customPrompt === '') {
-            return $response->withStatus(400)->withJson(['error' => 'Informe pelo menos o título ou resumo do artigo antes de gerar a capa.']);
+            return $response->withStatus(400)->withJson(['error' => __('Please enter at least the article title or summary before generating the cover.')]);
         }
 
         $aiFile = $station->getRadioConfigDir() . '/mcast-ai-announcers.json';
@@ -560,7 +560,7 @@ final readonly class WebsiteController
         }
 
         if ($imgBytes === null) {
-            return $response->withStatus(502)->withJson(['error' => 'Não foi possível gerar a imagem com IA (' . $lastErr . ').']);
+            return $response->withStatus(502)->withJson(['error' => __('Could not generate the AI image (') . $lastErr . ').']);
         }
 
         $blogDir = $this->store->getBaseDir($station) . '/media/blog';
@@ -625,7 +625,7 @@ final readonly class WebsiteController
         $station = $request->getStation();
         $cleanSlug = preg_replace('/[^a-z0-9_-]/i', '', trim((string)($args['slug'] ?? ''))) ?: '';
         if ($cleanSlug === '' || strlen($cleanSlug) > 160) {
-            return $response->withStatus(400)->withJson(['error' => 'Artigo inválido.']);
+            return $response->withStatus(400)->withJson(['error' => __('Invalid article.')]);
         }
         $postExists = false;
         foreach ($this->store->readPosts($station) as $p) {
@@ -635,7 +635,7 @@ final readonly class WebsiteController
             }
         }
         if (!$postExists) {
-            return $response->withStatus(404)->withJson(['error' => 'Artigo não encontrado.']);
+            return $response->withStatus(404)->withJson(['error' => __('Article not found.')]);
         }
         $visitorKey = $this->resolveVisitorKey($request, (string)($request->getQueryParam('vid') ?? ''));
         $data = $this->readPostReactions($station);
@@ -649,11 +649,11 @@ final readonly class WebsiteController
         $siteCfg = $this->store->readConfig($station);
         $sitePublicUrl = trim((string)($siteCfg['hosting']['public_url'] ?? ''));
         if (!$this->isTrustedPublicOrigin($request, $sitePublicUrl)) {
-            return $response->withStatus(403)->withJson(['error' => 'Origem não autorizada.']);
+            return $response->withStatus(403)->withJson(['error' => __('Unauthorized origin.')]);
         }
         $cleanSlug = preg_replace('/[^a-z0-9_-]/i', '', trim((string)($args['slug'] ?? ''))) ?: '';
         if ($cleanSlug === '' || strlen($cleanSlug) > 160) {
-            return $response->withStatus(400)->withJson(['error' => 'Artigo inválido.']);
+            return $response->withStatus(400)->withJson(['error' => __('Invalid article.')]);
         }
         $postExists = false;
         foreach ($this->store->readPosts($station) as $p) {
@@ -663,12 +663,12 @@ final readonly class WebsiteController
             }
         }
         if (!$postExists) {
-            return $response->withStatus(404)->withJson(['error' => 'Artigo não encontrado.']);
+            return $response->withStatus(404)->withJson(['error' => __('Article not found.')]);
         }
         $body = (array)$request->getParsedBody();
         $vote = strtolower(trim((string)($body['vote'] ?? '')));
         if (!in_array($vote, ['like', 'dislike'], true)) {
-            return $response->withStatus(400)->withJson(['error' => 'Voto inválido.']);
+            return $response->withStatus(400)->withJson(['error' => __('Invalid vote.')]);
         }
         $visitorKey = $this->resolveVisitorKey($request, (string)($body['vid'] ?? ''));
 

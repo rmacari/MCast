@@ -575,7 +575,7 @@ final class AiAnnouncersAction
                     'text' => 'Teste de conexão OK — alerta limpo manualmente.',
                     'created_at' => (new \DateTimeImmutable('now', $station->getTimezoneObject()))->format('Y-m-d H:i:s'),
                 ]);
-                return $response->withJson(['ok' => true, 'message' => 'Conexão com IA verificada e alerta limpo!']);
+                return $response->withJson(['ok' => true, 'message' => __('AI connection verified and alert cleared!')]);
             } elseif ('editorial' === $action) {
                 $itemId = is_string($params['item_id'] ?? null) ? $params['item_id'] : null;
                 $httpMethod = $request->getMethod();

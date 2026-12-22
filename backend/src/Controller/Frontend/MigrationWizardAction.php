@@ -80,7 +80,7 @@ final class MigrationWizardAction
         if (!empty($query['upload_chunk']) && '' !== $uploadId) {
             $chunk = (int)($query['chunk'] ?? -1);
             if ($chunk < 0 || $chunk > 10000) {
-                return $response->withStatus(422)->withJson(['error' => 'Índice de parte inválido.']);
+                return $response->withStatus(422)->withJson(['error' => __('Invalid chunk index.')]);
             }
             $partRoot = '/var/azuracast/migrations/.uploads';
             @mkdir($partRoot, 0775, true);
@@ -115,7 +115,7 @@ final class MigrationWizardAction
                 $body = (string)$request->getBody();
                 $chunkLen = strlen($body);
                 if ($chunkLen > 16 * 1024 * 1024) {
-                    return $response->withStatus(413)->withJson(['error' => 'Parte excede o limite de 16 MB.']);
+                    return $response->withStatus(413)->withJson(['error' => __('Chunk exceeds the 16 MB limit.')]);
                 }
                 $chunkFile = $uploadDir . '/' . $chunk . '.part';
                 $incomingHash = hash('sha256', $body);
@@ -124,7 +124,7 @@ final class MigrationWizardAction
                     if (is_string($existingHash) && hash_equals($existingHash, $incomingHash)) {
                         return $response->withJson(['ok' => true, 'chunk' => $chunk, 'bytes' => $chunkLen, 'idempotent' => true]);
                     }
-                    return $response->withStatus(409)->withJson(['error' => 'Conflito de conteúdo para a parte ' . $chunk . '.']);
+                    return $response->withStatus(409)->withJson(['error' => __('Content conflict for chunk ') . $chunk . '.']);
                 }
 
                 $maxGlobalBytes = (int)(getenv('MCAST_MIGRATION_MAX_UPLOAD_BYTES') ?: (2 * 1024 * 1024 * 1024));
@@ -133,7 +133,7 @@ final class MigrationWizardAction
                     if (is_resource($quotaLock)) {
                         @fclose($quotaLock);
                     }
-                    return $response->withStatus(503)->withJson(['error' => 'Não foi possível obter a trava global de cota. Tente novamente.']);
+                    return $response->withStatus(503)->withJson(['error' => __('Could not acquire the global quota lock. Please try again.')]);
                 }
                 try {
                     $uploadBytes = $chunkLen;
@@ -143,13 +143,13 @@ final class MigrationWizardAction
                     $activeReservations = $this->loadActiveQuotaReservations($partRoot);
                     $globalBytes = $chunkLen + $this->computeGlobalUploadBytes($partRoot, $activeReservations);
                     if ($uploadBytes > $maxGlobalBytes || $globalBytes > $maxGlobalBytes) {
-                        return $response->withStatus(413)->withJson(['error' => 'Limite global de upload excedido.']);
+                        return $response->withStatus(413)->withJson(['error' => __('Global upload limit exceeded.')]);
                     }
 
                     $tmpChunk = $chunkFile . '.tmp.' . getmypid();
                     if (false === @file_put_contents($tmpChunk, $body) || !@rename($tmpChunk, $chunkFile)) {
                         @unlink($tmpChunk);
-                        return $response->withStatus(500)->withJson(['error' => 'Falha ao gravar parte do upload.']);
+                        return $response->withStatus(500)->withJson(['error' => __('Failed to write upload chunk.')]);
                     }
                 } finally {
                     if (is_resource($quotaLock)) {
@@ -170,7 +170,7 @@ final class MigrationWizardAction
             $partRoot = '/var/azuracast/migrations/.uploads';
             $uploadDir = $partRoot . '/' . $uploadId;
             if (!is_dir($uploadDir)) {
-                return $response->withStatus(422)->withJson(['error' => 'Upload não encontrado.']);
+                return $response->withStatus(422)->withJson(['error' => __('Upload not found.')]);
             }
             $lockFp = @fopen($partRoot . '/' . $uploadId . '.lock', 'c');
             if (is_resource($lockFp)) {
@@ -206,7 +206,7 @@ final class MigrationWizardAction
                 $expectedChunks = (int)($body['total_chunks'] ?? 0);
                 $expectedSize = (int)($body['total_size'] ?? 0);
                 if ($expectedChunks <= 0) {
-                    return $response->withStatus(422)->withJson(['error' => 'Upload incompleto: total_chunks inválido.']);
+                    return $response->withStatus(422)->withJson(['error' => __('Incomplete upload: invalid total_chunks.')]);
                 }
 
                 $actualSize = 0;
@@ -215,17 +215,17 @@ final class MigrationWizardAction
                     $pFile = $uploadDir . '/' . $i . '.part';
                     if (!is_file($pFile)) {
                         // Preserve valid received parts so the client can retry only missing chunks.
-                        return $response->withStatus(422)->withJson(['error' => 'Upload incompleto: falta a parte ' . $i . '.']);
+                        return $response->withStatus(422)->withJson(['error' => __('Incomplete upload: missing chunk ') . $i . '.']);
                     }
                     $actualSize += (int)filesize($pFile);
                     $orderedParts[] = $pFile;
                 }
                 $maxGlobalBytes = (int)(getenv('MCAST_MIGRATION_MAX_UPLOAD_BYTES') ?: (2 * 1024 * 1024 * 1024));
                 if ($actualSize > $maxGlobalBytes) {
-                    return $response->withStatus(413)->withJson(['error' => 'Backup maior que o limite permitido.']);
+                    return $response->withStatus(413)->withJson(['error' => __('Backup exceeds the allowed size limit.')]);
                 }
                 if ($expectedSize > 0 && $actualSize !== $expectedSize) {
-                    return $response->withStatus(422)->withJson(['error' => 'Upload incompleto: tamanho divergente.']);
+                    return $response->withStatus(422)->withJson(['error' => __('Incomplete upload: size mismatch.')]);
                 }
                 $maxAssemblyBytes = (int)(getenv('MCAST_MIGRATION_MAX_ASSEMBLY_BYTES') ?: ($maxGlobalBytes * 2));
                 $quotaLock = @fopen($partRoot . '/.quota.lock', 'c');
@@ -233,14 +233,14 @@ final class MigrationWizardAction
                     if (is_resource($quotaLock)) {
                         @fclose($quotaLock);
                     }
-                    return $response->withStatus(503)->withJson(['error' => 'Não foi possível obter a trava global de cota. Tente novamente.']);
+                    return $response->withStatus(503)->withJson(['error' => __('Could not acquire the global quota lock. Please try again.')]);
                 }
                 try {
                     $activeReservations = $this->loadActiveQuotaReservations($partRoot);
                     $globalBytes = $this->computeGlobalUploadBytes($partRoot, $activeReservations, $uploadId) + $actualSize;
                     if ($globalBytes > $maxAssemblyBytes) {
                         $this->saveQuotaReservations($partRoot, $activeReservations);
-                        return $response->withStatus(413)->withJson(['error' => 'Espaço global insuficiente para montagem do backup.']);
+                        return $response->withStatus(413)->withJson(['error' => __('Insufficient global space to assemble the backup.')]);
                     }
                     $activeReservations[$uploadId] = [
                         'bytes' => $actualSize,
@@ -268,7 +268,7 @@ final class MigrationWizardAction
                 @unlink($assembled);
                 $outFp = @fopen($assembled, 'wb');
                 if (false === $outFp) {
-                    return $response->withStatus(500)->withJson(['error' => 'Falha ao montar o backup.']);
+                    return $response->withStatus(500)->withJson(['error' => __('Failed to assemble the backup.')]);
                 }
                 try {
                     foreach ($orderedParts as $pFile) {
