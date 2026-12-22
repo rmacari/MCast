@@ -3284,6 +3284,7 @@
         "Detect Intro": "Detectar Intro",
         "Drag MP3/OGG/FLAC files into this area to upload": "Arraste arquivos MP3/OGG/FLAC para esta área para enviar",
         "Weight %{w}": "Peso %{w}",
-        "Search this term in Search Online": "Buscar este termo no Buscar Online"
+        "Search this term in Search Online": "Buscar este termo no Buscar Online",
+        "Could not copy automatically. Press Ctrl+C / Cmd+C to copy the selected URL.": "Não foi possível copiar automaticamente. Pressione Ctrl+C / Cmd+C para copiar a URL selecionada."
     }
 }

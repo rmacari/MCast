@@ -453,12 +453,49 @@ const restartStation = async () => {
 };
 
 const copyRawUrl = async () => {
-    if (!displayRawFeedUrl.value) return;
-    await navigator.clipboard.writeText(displayRawFeedUrl.value);
-    copied.value = true;
-    setTimeout(() => {
-        copied.value = false;
-    }, 2000);
+    const text = displayRawFeedUrl.value;
+    if (!text) return;
+
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+        } catch {
+            ok = false;
+        }
+    }
+
+    if (!ok) {
+        try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+        } catch {
+            ok = false;
+        }
+    }
+
+    if (ok) {
+        copied.value = true;
+        setTimeout(() => {
+            copied.value = false;
+        }, 2000);
+    } else {
+        const inputEl = document.getElementById("mcast_raw_feed") as HTMLInputElement | null;
+        if (inputEl) {
+            inputEl.focus();
+            inputEl.select();
+        }
+        notifyError($gettext("Could not copy automatically. Press Ctrl+C / Cmd+C to copy the selected URL."));
+    }
 };
 
 onMounted(load);

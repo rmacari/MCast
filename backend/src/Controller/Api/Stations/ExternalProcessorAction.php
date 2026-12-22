@@ -145,11 +145,17 @@ final class ExternalProcessorAction
 
         [$liveStatus, $statusDetail] = $this->queryLiveStatus($station);
         $rawFeedUrl = $this->buildRawFeedUrl($station, $request);
-        $host = (string)(parse_url($rawFeedUrl, PHP_URL_HOST) ?? '');
+        $parsedFeed = parse_url($rawFeedUrl);
+        $host = (string)($parsedFeed['host'] ?? '');
         $ip = ('' !== $host) ? gethostbyname($host) : '';
-        $frontendPort = (int)($station->frontend_config->port ?? 8500);
+        $feedPath = (string)($parsedFeed['path'] ?? '/_processor_in');
+        $feedPort = isset($parsedFeed['port']) ? (int)$parsedFeed['port'] : null;
+        if (null === $feedPort && !str_starts_with($feedPath, '/listen/')) {
+            $feedPort = (int)($station->frontend_config->port ?? 8000);
+        }
+        $portSuffix = (null !== $feedPort && 80 !== $feedPort && 443 !== $feedPort) ? (':' . $feedPort) : '';
         $rawFeedIpUrl = ('' !== $ip && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4))
-            ? sprintf('http://%s:%d/_processor_in', $ip, $frontendPort)
+            ? sprintf('http://%s%s%s', $ip, $portSuffix, $feedPath)
             : '';
 
         $inAutoBypass = false;
