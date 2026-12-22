@@ -17,7 +17,7 @@
                                 {{ $gettext('Buscar Online') }}
                             </h2>
                             <p class="mcast-online-subtitle">
-                                {{ $gettext('Catálogos livres, link do Spotify ou URL direta — pasta, playlists e tags no mesmo passo.') }}
+                                {{ $gettext('Free catalogs, Spotify link, or direct URL — folder, playlists, and tags in one step.') }}
                             </p>
                         </div>
                         <button
@@ -90,7 +90,7 @@
                             <label class="mcast-online-label">
                                 Spotify
                                 <span v-if="settings.configured.spotify" class="mcast-chip is-ok">{{ $gettext('configurado') }}</span>
-                                <span v-else class="mcast-chip">{{ $gettext('não configurado') }}</span>
+                                <span v-else class="mcast-chip">{{ $gettext('not configured') }}</span>
                             </label>
                             <div class="mcast-online-inline">
                                 <input
@@ -117,7 +117,7 @@
                             <label class="mcast-online-label">
                                 {{ $gettext('Cookies do YouTube (yt-dlp)') }}
                                 <span v-if="settings.configured.youtube_cookies" class="mcast-chip is-ok">{{ $gettext('configurado') }}</span>
-                                <span v-else class="mcast-chip">{{ $gettext('não configurado') }}</span>
+                                <span v-else class="mcast-chip">{{ $gettext('not configured') }}</span>
                             </label>
                             <textarea
                                 v-model="youtubeCookies"
@@ -125,7 +125,7 @@
                                 rows="4"
                                 autocomplete="off"
                                 spellcheck="false"
-                                :placeholder="$gettext('Cole aqui o conteúdo do cookies.txt (formato Netscape)')"
+                                :placeholder="$gettext('Paste your cookies.txt content here (Netscape format)')"
                             />
                             <div class="mcast-online-inline mt-2">
                                 <button type="button" class="btn mcast-online-btn" @click="saveYouTubeCookies(false)">
@@ -143,7 +143,7 @@
                         </div>
 
                         <div class="mcast-online-hint">
-                            {{ $gettext('As chaves e os cookies ficam no arquivo privado da estação (0600) e nunca são exibidos de volta.') }}
+                            {{ $gettext('Keys and cookies are stored in the station private file (0600) and are never displayed back.') }}
                         </div>
                     </div>
 
@@ -154,7 +154,7 @@
                                     v-model="searchQuery"
                                     type="search"
                                     class="form-control mcast-online-input"
-                                    :placeholder="$gettext('Artista, música ou álbum...')"
+                                    :placeholder="$gettext('Artist, song, or album...')"
                                     @keyup.enter="doSearch"
                                 >
                                 <button
@@ -169,7 +169,7 @@
                             <div class="mcast-online-hint">
                                 <span v-for="source in searchSources" :key="source.source" class="me-2">
                                     {{ sourceLabel(source.source) }}
-                                    <span v-if="!source.configured">· {{ $gettext('não configurado') }}</span>
+                                    <span v-if="!source.configured">· {{ $gettext('not configured') }}</span>
                                 </span>
                                 <span v-if="searchSources.length === 0">
                                     {{ $gettext('Internet Archive funciona sem chave; Jamendo pede client_id.') }}
@@ -196,12 +196,12 @@
                                 </button>
                             </div>
                             <div class="mcast-online-hint">
-                                {{ $gettext('Aceita música, álbum ou playlist. O áudio é resolvido no servidor e passa pelo gate de qualidade.') }}
+                                {{ $gettext('Accepts song, album, or playlist. Audio is resolved on the server and passes the quality gate.') }}
                             </div>
                             <div v-if="!settings.configured.spotify" class="mcast-online-note">
-                                {{ $gettext('Spotify ainda não configurado.') }}
+                                {{ $gettext('Spotify not configured yet.') }}
                                 <button type="button" class="mcast-online-link" @click="settingsOpen = true">
-                                    {{ $gettext('Abrir configuração') }}
+                                    {{ $gettext('Open settings') }}
                                 </button>
                             </div>
                         </section>
@@ -218,7 +218,7 @@
                                     v-model="urlForm.title"
                                     type="text"
                                     class="form-control mcast-online-input"
-                                    :placeholder="$gettext('Título (obrigatório se o arquivo não tiver tag)')"
+                                    :placeholder="$gettext('Title (required if the file has no tag)')"
                                 >
                                 <input
                                     v-model="urlForm.artist"
@@ -230,11 +230,11 @@
                                     v-model="urlForm.album"
                                     type="text"
                                     class="form-control mcast-online-input"
-                                    :placeholder="$gettext('Álbum')"
+                                    :placeholder="$gettext('Album')"
                                 >
                             </div>
                             <div class="mcast-online-hint">
-                                {{ $gettext('Somente http(s). Pode ser o arquivo de áudio ou uma página que exponha o áudio (og:audio, <audio> ou link .mp3). Validado por ffprobe antes de entrar no acervo.') }}
+                                {{ $gettext('http(s) only. Can be an audio file or a page exposing audio (og:audio, <audio>, or .mp3 link). Validated with ffprobe before entering the library.') }}
                             </div>
                         </section>
 
@@ -276,7 +276,7 @@
                                     type="button"
                                     class="mcast-online-play"
                                     :disabled="!previewSrc(row) || previewLoadingKey === rowKey(row)"
-                                    :title="previewSrc(row) ? (previewKey === rowKey(row) ? $gettext('Parar prévia') : $gettext('Ouvir prévia')) : $gettext('Prévia indisponível para esta fonte')"
+                                    :title="previewSrc(row) ? (previewKey === rowKey(row) ? $gettext('Stop preview') : $gettext('Listen to preview')) : $gettext('Preview unavailable for this source')"
                                     @click.stop.prevent="togglePreview(row)"
                                 >
                                     {{ previewLoadingKey === rowKey(row) ? '…' : (previewKey === rowKey(row) ? '❚❚' : '▶') }}
@@ -314,7 +314,7 @@
                             aria-live="polite"
                         >
                             <div class="mcast-online-jobs-head">
-                                <span>{{ $gettext('Importação') }} · {{ activeJobs }}/{{ jobs.length }}</span>
+                                <span>{{ $gettext('Import') }} · {{ activeJobs }}/{{ jobs.length }}</span>
                                 <button type="button" class="mcast-online-link" @click="jobs = []">
                                     {{ $gettext('Limpar') }}
                                 </button>
@@ -327,7 +327,7 @@
                             >
                                 <span class="mcast-chip" :class="statusClass(job.status)">{{ statusLabel(job.status) }}</span>
                                 <span class="text-truncate flex-fill">{{ job.title || job.artist || job.id }}</span>
-                                <span v-if="job.bitrate_kbps > 0" class="mcast-chip" :title="job.preferred_quality ? $gettext('Qualidade preferida (320 kbps)') : $gettext('Qualidade mínima aceita (192 kbps)')">{{ job.bitrate_kbps }} kbps</span>
+                                <span v-if="job.bitrate_kbps > 0" class="mcast-chip" :title="job.preferred_quality ? $gettext('Qualidade preferida (320 kbps)') : $gettext('Minimum accepted quality (192 kbps)')">{{ job.bitrate_kbps }} kbps</span>
                                 <span v-if="job.source_quality_low" class="mcast-chip is-warn">{{ $gettext('fonte baixa') }}</span>
                                 <span v-if="job.detail" class="mcast-online-job-detail" :class="{ 'is-error': job.status === 'error' }">{{ job.detail }}</span>
                                 <span v-else-if="job.message && job.status === 'error'" class="mcast-online-job-detail is-error">{{ messageLabel(job.message) }}</span>
@@ -361,7 +361,7 @@
 
                         <div class="mcast-online-plays">
                             <span class="mcast-online-label">
-                                {{ $gettext('Adicionar às playlists') }}
+                                {{ $gettext('Add to playlists') }}
                                 <span v-if="selectedPlaylists.length > 0" class="mcast-chip is-ok">{{ selectedPlaylists.length }}</span>
                             </span>
                             <div class="mcast-online-plays-box">
@@ -375,7 +375,7 @@
                                     <span class="text-truncate">{{ playlist.name }}</span>
                                 </label>
                                 <div v-if="playlists.length === 0" class="mcast-online-hint">
-                                    {{ $gettext('Nenhuma playlist disponível.') }}
+                                    {{ $gettext('No playlists available.') }}
                                 </div>
                             </div>
                         </div>
@@ -510,7 +510,7 @@ const togglePreview = (row: OnlineRow): void => {
     }).catch(() => {
         previewLoadingKey.value = "";
         previewKey.value = "";
-        notifyError($gettext("Não foi possível ouvir esta prévia."));
+        notifyError($gettext("Could not play this preview."));
     });
 };
 
@@ -537,9 +537,9 @@ let hadActiveJobs = false;
 
 const tabs = computed(
     (): { id: "search" | "spotify" | "url"; icon: string; label: string }[] => [
-        { id: "search", icon: "🔎", label: $gettext("Catálogos") },
-        { id: "spotify", icon: "🎧", label: $gettext("Link do Spotify") },
-        { id: "url", icon: "🔗", label: $gettext("Por URL") },
+        { id: "search", icon: "🔎", label: $gettext("Catalogs") },
+        { id: "spotify", icon: "🎧", label: $gettext("Spotify Link") },
+        { id: "url", icon: "🔗", label: $gettext("By URL") },
     ],
 );
 
@@ -630,7 +630,7 @@ const sourceLabel = (source: string): string => {
 
 const licenseLabel = (license: string): string => {
     if (license.length > 24) {
-        return $gettext("licença");
+        return $gettext("license");
     }
 
     return license;
@@ -652,7 +652,7 @@ const statusLabel = (status: string): string => {
         validating: $gettext("Validando"),
         importing: $gettext("Importando"),
         done: $gettext("Importado"),
-        duplicate: $gettext("Já existe"),
+        duplicate: $gettext("Already exists"),
         quality: $gettext("Qualidade"),
         match_failed: $gettext("Match incerto"),
         error: $gettext("Erro"),
@@ -677,7 +677,7 @@ const statusClass = (status: string): string => {
 
 const messageLabel = (message: string): string => {
     const labels: Record<string, string> = {
-        spotify_not_configured: $gettext("Spotify não configurado."),
+        spotify_not_configured: $gettext("Spotify not configured."),
         spotify_premium_required: $gettext(
             "O app do Spotify exige Premium ativo na conta dona. Após assinar, pode levar algumas horas para liberar.",
         ),
@@ -688,7 +688,7 @@ const messageLabel = (message: string): string => {
             "Credenciais do Spotify inválidas ou expiradas.",
         ),
         spotify_auth_failed: $gettext("Credenciais do Spotify inválidas."),
-        spotify_not_found: $gettext("Link do Spotify não encontrado."),
+        spotify_not_found: $gettext("Spotify link not found."),
         spotify_rate_limited: $gettext(
             "Spotify limitou as requisições. Tente novamente.",
         ),
@@ -1014,7 +1014,7 @@ const saveKey = async (provider: string, value: string): Promise<void> => {
         }
 
         await loadSettings();
-        notifySuccess($gettext("Configuração salva."));
+        notifySuccess($gettext("Settings saved."));
         errorText.value = "";
     } catch (error) {
         setError(error);
@@ -1024,7 +1024,7 @@ const saveKey = async (provider: string, value: string): Promise<void> => {
 const saveYouTubeCookies = async (remove: boolean): Promise<void> => {
     if (!remove && youtubeCookies.value.trim() === "") {
         errorText.value = $gettext(
-            "Cole o conteúdo do cookies.txt antes de salvar.",
+            "Paste the cookies.txt content before saving.",
         );
 
         return;
@@ -1038,7 +1038,7 @@ const saveYouTubeCookies = async (remove: boolean): Promise<void> => {
         });
         youtubeCookies.value = "";
         await loadSettings();
-        notifySuccess($gettext("Configuração salva."));
+        notifySuccess($gettext("Settings saved."));
         errorText.value = "";
     } catch (error) {
         setError(error);
@@ -1051,7 +1051,7 @@ const saveSpotify = async (): Promise<void> => {
 
     if (id === "" && secret === "") {
         errorText.value = $gettext(
-            "Preencha client_id e client_secret do Spotify.",
+            "Fill in Spotify client_id and client_secret.",
         );
 
         return;
@@ -1074,7 +1074,7 @@ const saveSpotify = async (): Promise<void> => {
 
         keys.value.spotifySecret = "";
         await loadSettings();
-        notifySuccess($gettext("Configuração salva."));
+        notifySuccess($gettext("Settings saved."));
         errorText.value = "";
     } catch (error) {
         setError(error);

@@ -91,6 +91,17 @@
 <script lang="ts">
 export type ShareMessagePreset = "listening" | "now_playing" | "custom";
 
+function detectShareLang(explicit?: string): "pt" | "es" | "en" {
+    const raw = (explicit
+        || (typeof document !== "undefined"
+            ? (document.cookie.match(/(?:^|;\s*)mcast_locale=([^;]+)/)?.[1] || document.documentElement.lang || "")
+            : "")
+    ).toLowerCase();
+    if (raw.startsWith("pt")) return "pt";
+    if (raw.startsWith("es")) return "es";
+    return "en";
+}
+
 export function buildPublicShareText(opts: {
     stationName: string;
     stationDescription?: string;
@@ -101,8 +112,10 @@ export function buildPublicShareText(opts: {
     customTemplate?: string;
     includeSong?: boolean;
     omitUrl?: boolean;
+    locale?: string;
 }): string {
     const preset = opts.preset ?? "listening";
+    const lang = detectShareLang(opts.locale);
     const title = opts.currentTrackTitle?.trim() || "";
     const artist = opts.currentTrackArtist?.trim() || "";
     const songPart = opts.includeSong !== false && title
@@ -127,32 +140,47 @@ export function buildPublicShareText(opts: {
 
     if (preset === "now_playing") {
         if (songPart) {
-            return opts.omitUrl
+            const base = lang === "pt"
                 ? `🎧 Tocando agora na ${opts.stationName}: ${songPart}. Ouça ao vivo:`
-                : `🎧 Tocando agora na ${opts.stationName}: ${songPart}. Ouça ao vivo: ${opts.shareUrl}`;
+                : lang === "es"
+                    ? `🎧 Sonando ahora en ${opts.stationName}: ${songPart}. Escucha en vivo:`
+                    : `🎧 Now playing on ${opts.stationName}: ${songPart}. Listen live:`;
+            return opts.omitUrl ? base : `${base} ${opts.shareUrl}`;
         }
-        return opts.omitUrl
+        const base = lang === "pt"
             ? `🎧 Ouça ao vivo ${opts.stationName}!${desc ? ` ${desc}` : ""}`
-            : `🎧 Ouça ao vivo ${opts.stationName}!${desc ? ` ${desc}` : ""} ${opts.shareUrl}`;
+            : lang === "es"
+                ? `🎧 ¡Escucha en vivo ${opts.stationName}!${desc ? ` ${desc}` : ""}`
+                : `🎧 Listen live to ${opts.stationName}!${desc ? ` ${desc}` : ""}`;
+        return opts.omitUrl ? base : `${base} ${opts.shareUrl}`;
     }
 
     // Default: "listening"
     if (songPart) {
-        return opts.omitUrl
+        const base = lang === "pt"
             ? `🎧 Estou ouvindo agora na ${opts.stationName}:\n${songPart}. Ouça comigo ao vivo:`
-            : `🎧 Estou ouvindo agora na ${opts.stationName}:\n${songPart}. Ouça comigo ao vivo:\n${opts.shareUrl}`;
+            : lang === "es"
+                ? `🎧 Estoy escuchando ahora en ${opts.stationName}:\n${songPart}. Escucha en vivo conmigo:`
+                : `🎧 I'm listening now on ${opts.stationName}:\n${songPart}. Listen live with me:`;
+        return opts.omitUrl ? base : `${base}\n${opts.shareUrl}`;
     }
-    return opts.omitUrl
+    const base = lang === "pt"
         ? `🎧 Estou ouvindo agora na ${opts.stationName}! Ouça comigo ao vivo:`
-        : `🎧 Estou ouvindo agora na ${opts.stationName}! Ouça comigo ao vivo:\n${opts.shareUrl}`;
+        : lang === "es"
+            ? `🎧 ¡Estoy escuchando ahora en ${opts.stationName}! Escucha en vivo conmigo:`
+            : `🎧 I'm listening now on ${opts.stationName}! Listen live with me:`;
+    return opts.omitUrl ? base : `${base}\n${opts.shareUrl}`;
 }
 </script>
 
 <script setup lang="ts">
 import QRCode from "qrcode";
 import { computed, onBeforeUnmount, ref } from "vue";
+import { useTranslate } from "~/vendor/gettext.ts";
 import IconIcCheck from "~icons/ic/baseline-check";
 import IconIcContentCopy from "~icons/ic/baseline-content-copy";
+
+const { $gettext } = useTranslate();
 
 const props = defineProps<{
     stationName: string;
