@@ -1986,6 +1986,8 @@ Para adicionar um novo horário agendado, clique no botão abaixo.',
       'Failed to reload MCast Demo station after creation.' => 'Falha ao recarregar a estação MCast Demo após criação.',
       'Station "MCast Demo" created with %d CC BY 4.0 tracks and AutoDJ started.' => 'Estação "MCast Demo" criada com %d faixas CC BY 4.0 e AutoDJ iniciado.',
       'Importing track %d of %d: %s' => 'Importando faixa %d de %d: %s',
+      'Imported %d of %d tracks and linked to playlist.' => 'Importadas %d de %d faixas e vinculadas à playlist.',
+      'Building AutoDJ queue and starting station services (Icecast & Liquidsoap)...' => 'Montando a fila do AutoDJ e iniciando os serviços da estação (Icecast e Liquidsoap)...',
     ),
   ),
 );

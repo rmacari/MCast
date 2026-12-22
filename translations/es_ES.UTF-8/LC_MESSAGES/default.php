@@ -1938,6 +1938,8 @@
       'Failed to reload MCast Demo station after creation.' => 'Error al recargar la emisora MCast Demo tras su creación.',
       'Station "MCast Demo" created with %d CC BY 4.0 tracks and AutoDJ started.' => 'Emisora "MCast Demo" creada con %d pistas CC BY 4.0 y AutoDJ iniciado.',
       'Importing track %d of %d: %s' => 'Importando pista %d de %d: %s',
+      'Imported %d of %d tracks and linked to playlist.' => 'Se importaron %d de %d pistas y se vincularon a la lista de reproducción.',
+      'Building AutoDJ queue and starting station services (Icecast & Liquidsoap)...' => 'Armando la cola del AutoDJ e iniciando los servicios de la emisora (Icecast y Liquidsoap)...',
     ),
   ),
 );

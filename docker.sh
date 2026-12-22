@@ -514,6 +514,9 @@ mcast_msg() {
     pt:demo_creating) echo "Criando estação de demonstração 'MCast Demo' (7 faixas CC BY 4.0, sem vinhetas/TTS)..." ;;
     es:demo_creating) echo "Creando emisora de demostración 'MCast Demo' (7 pistas CC BY 4.0, sin jingles/TTS)..." ;;
     en:demo_creating) echo "Creating 'MCast Demo' station (7 CC BY 4.0 tracks, no jingles/TTS)..." ;;
+    pt:demo_verifying_audio) echo "Aguardando verificação de áudio da 'MCast Demo' no Icecast..." ;;
+    es:demo_verifying_audio) echo "Esperando verificación de audio de 'MCast Demo' en Icecast..." ;;
+    en:demo_verifying_audio) echo "Waiting for 'MCast Demo' audio verification on Icecast..." ;;
     pt:demo_live) echo "Estação 'MCast Demo' no ar com áudio decodificável confirmado no Icecast!" ;;
     es:demo_live) echo "¡Emisora 'MCast Demo' al aire con audio decodificable confirmado en Icecast!" ;;
     en:demo_live) echo "'MCast Demo' station is live with decodable audio confirmed on Icecast!" ;;
@@ -795,6 +798,7 @@ PY
           echo "[ERROR] Demo station setup (mcast:setup:demo-station) failed with exit code ${demo_rc}."
           exit "$demo_rc"
         fi
+        mcast_msg demo_verifying_audio
         local audio_ok=0
         for _ in $(seq 1 15); do
           if docker exec mcast bash -lc '

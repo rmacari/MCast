@@ -311,6 +311,8 @@ final class CreateDemoStationCommand extends CommandAbstract
             return self::FAILURE;
         }
 
+        $io->writeln(sprintf(__('Imported %d of %d tracks and linked to playlist.'), $imported, $totalTracks));
+
         $station->has_started = true;
         $this->em->persist($station);
         $this->em->flush();
@@ -324,6 +326,7 @@ final class CreateDemoStationCommand extends CommandAbstract
             return self::FAILURE;
         }
 
+        $io->writeln(__('Building AutoDJ queue and starting station services (Icecast & Liquidsoap)...'));
         $this->queue->buildQueue($station);
         $this->configuration->writeConfiguration($station, true);
         $this->nginx->writeConfiguration($station, true);
