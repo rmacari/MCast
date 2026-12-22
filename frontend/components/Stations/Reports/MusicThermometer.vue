@@ -4,10 +4,10 @@
             <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div>
                     <h2 class="card-title mb-0">
-                        🔥 {{ $gettext('Termômetro Musical & Repertório') }}
+                        🔥 {{ $gettext('Music Thermometer & Repertoire') }}
                     </h2>
                     <div class="small text-body-secondary">
-                        {{ $gettext('Aprovação dos ouvintes (👍/👎), buscas sem resultado e sugestões de músicas.') }}
+                        {{ $gettext('Listener approval (👍/👎), zero-result searches, and song suggestions.') }}
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -37,7 +37,7 @@
                 <div class="row g-3">
                     <div class="col-6 col-md-3">
                         <div class="p-3 rounded border text-center">
-                            <div class="small text-body-secondary">{{ $gettext('Aprovação Geral') }}</div>
+                            <div class="small text-body-secondary">{{ $gettext('Overall Approval') }}</div>
                             <div class="fs-3 fw-bold text-success">{{ report.summary.approval_pct }}%</div>
                             <div class="small text-body-secondary">{{ report.summary.total_votes }} {{ $gettext('votos') }}</div>
                         </div>
@@ -60,7 +60,7 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="p-3 rounded border text-center">
-                            <div class="small text-body-secondary">💡 {{ $gettext('Sugestões Pendentes') }}</div>
+                            <div class="small text-body-secondary">💡 {{ $gettext('Pending Suggestions') }}</div>
                             <div class="fs-3 fw-bold text-info">{{ report.summary.pending_suggestions }}</div>
                         </div>
                     </div>
@@ -98,7 +98,7 @@
                             :class="{ active: activeTab === 'repertoire' }"
                             @click="activeTab = 'repertoire'"
                         >
-                            🔍 {{ $gettext('Não Encontradas & Sugestões') }}
+                            🔍 {{ $gettext('Not Found & Suggestions') }}
                             <span v-if="report.summary.pending_suggestions > 0" class="badge text-bg-warning ms-1">
                                 {{ report.summary.pending_suggestions }}
                             </span>
@@ -116,17 +116,17 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>{{ $gettext('Música') }}</th>
+                                <th>{{ $gettext('Song') }}</th>
                                 <th>{{ $gettext('Artista') }}</th>
                                 <th class="text-end">👍</th>
                                 <th class="text-end">👎</th>
-                                <th class="text-end">{{ $gettext('Aprovação') }}</th>
+                                <th class="text-end">{{ $gettext('Approval') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr v-if="currentSongRows.length === 0">
                                 <td colspan="6" class="text-center text-body-secondary py-4">
-                                    {{ $gettext('Nenhum voto registrado neste período.') }}
+                                    {{ $gettext('No votes recorded in this period.') }}
                                 </td>
                             </tr>
                             <tr v-for="(row, idx) in currentSongRows" :key="row.song_id">
@@ -150,9 +150,9 @@
 
                 <div v-else class="row g-4">
                     <div class="col-12 col-lg-7">
-                        <h6 class="fw-bold mb-2">💡 {{ $gettext('Sugestões de Inclusão dos Ouvintes') }}</h6>
+                        <h6 class="fw-bold mb-2">💡 {{ $gettext('Listener Song Suggestions') }}</h6>
                         <div v-if="report.suggestions.length === 0" class="small text-body-secondary py-3">
-                            {{ $gettext('Nenhuma sugestão recebida ainda.') }}
+                            {{ $gettext('No suggestions received yet.') }}
                         </div>
                         <div v-else class="list-group">
                             <div
@@ -363,7 +363,7 @@ async function loadReport() {
         });
         report.value = res.data;
     } catch {
-        notifyError("Não foi possível carregar o Termômetro Musical.");
+        notifyError("Could not load the Music Thermometer.");
     } finally {
         loading.value = false;
     }

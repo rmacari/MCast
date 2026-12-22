@@ -71,14 +71,14 @@
 
                     <tab
                         id="hour_signal"
-                        :label="$gettext('Hora certa')"
+                        :label="$gettext('Time Signal')"
                     >
                         <form-fieldset>
                             <template #label>
-                                {{ $gettext('Sinal de hora da estação') }}
+                                {{ $gettext('Station Time Signal') }}
                             </template>
                             <template #description>
-                                {{ $gettext('Função da estação, independente dos locutores IA. O sinal continua tocando mesmo se a IA estiver desligada ou com configuração inválida.') }}
+                                {{ $gettext('Station feature, independent of AI announcers. The signal keeps playing even if AI is disabled or misconfigured.') }}
                             </template>
 
                             <div class="row g-3">
@@ -86,7 +86,7 @@
                                     id="edit_form_hour_signal_enabled"
                                     class="col-md-12"
                                     :field="r$.backend_config.hour_signal_enabled"
-                                    :label="$gettext('Ativar sinal horário (bipe ou áudio próprio)')"
+                                    :label="$gettext('Enable time signal (beep or custom audio)')"
                                 />
 
                                 <form-group-field
@@ -94,7 +94,7 @@
                                     id="edit_form_hour_signal_media_path"
                                     class="col-md-7"
                                     :field="r$.backend_config.hour_signal_media_path"
-                                    :label="$gettext('Áudio do sinal')"
+                                    :label="$gettext('Signal audio')"
                                     :description="$gettext('Deixe vazio para usar o bipe embutido (hora-certa.wav).')"
                                     :input-attrs="{ maxlength: '500', placeholder: 'Vinhetas/hora-certa.mp3' }"
                                 />
@@ -105,7 +105,7 @@
                                         class="btn btn-sm btn-outline-primary"
                                         @click="openHourSignalPicker"
                                     >
-                                        {{ $gettext('Escolher áudio da biblioteca ou enviar novo') }}
+                                        {{ $gettext('Choose audio from library or upload new') }}
                                     </button>
                                 </div>
 
@@ -125,7 +125,7 @@
                                     class="col-md-6"
                                     :field="r$.backend_config.hour_signal_start_time"
                                     input-type="time"
-                                    :label="$gettext('Início da janela')"
+                                    :label="$gettext('Window start')"
                                 />
 
                                 <form-group-field

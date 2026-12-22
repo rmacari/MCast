@@ -54,7 +54,7 @@ export function useStationsMenu() {
         },
         {
             key: "live_chat",
-            label: $gettext("Chat ao Vivo"),
+            label: $gettext("Live Chat"),
             icon: () => IconIcChat,
             url: { name: "stations:live_chat" },
             visible: () => userAllowedForStation(StationPermissions.Broadcasting),
@@ -297,7 +297,7 @@ export function useStationsMenu() {
                 },
                 {
                     key: "reports_music_thermometer",
-                    label: $gettext("Termômetro Musical"),
+                    label: $gettext("Music Thermometer"),
                     url: {
                         name: "stations:reports:music_thermometer",
                     },

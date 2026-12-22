@@ -1,16 +1,16 @@
 <template>
     <tab
         id="public_chat"
-        :label="$gettext('Chat ao Vivo')"
+        :label="$gettext('Live Chat')"
         :item-header-class="tabClass"
     >
         <form-fieldset>
             <template #label>
-                {{ $gettext('Chat ao Vivo na Página Pública') }}
+                {{ $gettext('Live Chat on Public Page') }}
             </template>
             <template #description>
                 {{
-                    $gettext('Permite que os ouvintes conversem ao vivo na página pública da rádio, com moderação por regras + IA, anti-flood e participação opcional do locutor IA.')
+                    $gettext('Allows listeners to chat live on the station's public page, with rule + AI moderation, anti-flood, and optional AI announcer participation.')
                 }}
             </template>
 
@@ -19,8 +19,8 @@
                     id="edit_form_backend_public_chat_enabled"
                     class="col-md-12"
                     :field="r$.backend_config.public_chat_enabled"
-                    :label="$gettext('Ativar Chat ao Vivo na Página Pública')"
-                    :description="$gettext('Exibe o chat para os ouvintes no player público e ativa o painel de moderação no menu lateral da estação.')"
+                    :label="$gettext('Enable Live Chat on Public Page')"
+                    :description="$gettext('Shows the chat to listeners on the public player and enables the moderation panel in the station sidebar.')"
                 />
             </div>
 
@@ -36,7 +36,7 @@
                     stacked
                     radio
                     :label="$gettext('Layout do Chat no Desktop')"
-                    :description="$gettext('Gaveta já inicia aberta e pode ser minimizada/reaberta no botão 💬 (padrão). Fixo ao lado exibe o chat sempre visível ao lado do player.')"
+                    :description="$gettext('Drawer starts open and can be minimized/reopened with the 💬 button (default). Docked beside keeps chat always visible next to the player.')"
                 />
 
                 <form-group-multi-check
@@ -47,7 +47,7 @@
                     stacked
                     radio
                     :label="$gettext('Layout do Chat no Celular')"
-                    :description="$gettext('Bottom Sheet abre por cima do player sem interromper o áudio (padrão). Embutido exibe o chat logo abaixo do player.')"
+                    :description="$gettext('Bottom Sheet opens over the player without interrupting audio (default). Embedded displays the chat directly below the player.')"
                 />
 
                 <form-group-field
@@ -57,23 +57,23 @@
                     input-type="number"
                     :input-attrs="{ min: '0', max: '60' }"
                     :label="$gettext('Intervalo anti-flood / slow-mode (segundos)')"
-                    :description="$gettext('Tempo mínimo entre mensagens do mesmo ouvinte (0 = sem limite, padrão: 5s).')"
+                    :description="$gettext('Minimum time between messages from the same listener (0 = no limit, default: 5s).')"
                 />
 
                 <form-group-checkbox
                     id="edit_form_backend_public_chat_show_request_events"
                     class="col-md-6"
                     :field="r$.backend_config.public_chat_show_request_events"
-                    :label="$gettext('Mostrar avisos de Pedidos de Música no chat')"
-                    :description="$gettext('Publica automaticamente uma notificação discreta no chat quando um ouvinte envia um pedido aprovado.')"
+                    :label="$gettext('Show Song Request notices in chat')"
+                    :description="$gettext('Automatically posts a subtle notice in chat when a listener submits an approved request.')"
                 />
 
                 <form-group-checkbox
                     id="edit_form_backend_public_chat_schedule_enabled"
                     class="col-md-12"
                     :field="r$.backend_config.public_chat_schedule_enabled"
-                    :label="$gettext('Restringir horário de funcionamento do chat')"
-                    :description="$gettext('Quando ativado, fecha automaticamente o envio de mensagens fora da janela horária configurada (ex.: madrugada).')"
+                    :label="$gettext('Restrict chat operating hours')"
+                    :description="$gettext('When enabled, automatically closes message sending outside the configured time window (e.g., overnight).')"
                 />
 
                 <template v-if="form.backend_config.public_chat_schedule_enabled">
@@ -82,7 +82,7 @@
                         class="col-md-6"
                         :field="r$.backend_config.public_chat_schedule_start"
                         input-type="time"
-                        :label="$gettext('Horário de abertura do chat')"
+                        :label="$gettext('Chat opening time')"
                     />
 
                     <form-group-field
@@ -90,15 +90,15 @@
                         class="col-md-6"
                         :field="r$.backend_config.public_chat_schedule_end"
                         input-type="time"
-                        :label="$gettext('Horário de fechamento (00:00 = meia-noite)')"
+                        :label="$gettext('Closing time (00:00 = midnight)')"
                     />
                 </template>
                 <form-group-checkbox
                     id="edit_form_backend_public_chat_ai_moderation_enabled"
                     class="col-md-6"
                     :field="r$.backend_config.public_chat_ai_moderation_enabled"
-                    :label="$gettext('Moderação inteligente por IA (DeepSeek)')"
-                    :description="$gettext('Analisa mensagens além das palavras-chave para barrar assédio, trocadilhos disfarçados e spam antes de irem ao ar.')"
+                    :label="$gettext('Smart AI Moderation (DeepSeek)')"
+                    :description="$gettext('Analyzes messages beyond keywords to block harassment, disguised puns, and spam before going live.')"
                 />
 
                 <form-group-checkbox
@@ -156,20 +156,20 @@
                         :field="r$.backend_config.public_chat_ai_host_cooldown_seconds"
                         input-type="number"
                         :input-attrs="{ min: '15', max: '600' }"
-                        :label="$gettext('Intervalo mínimo entre falas da IA no chat (segundos)')"
-                        :description="$gettext('Cooldown entre respostas automáticas do locutor IA no chat para não saturar a conversa (padrão: 45s).')"
+                        :label="$gettext('Minimum interval between AI chat replies (seconds)')"
+                        :description="$gettext('Cooldown between automatic AI announcer chat replies so conversation isn't flooded (default: 45s).')"
                     />
 
                     <div class="col-md-6">
                         <label class="form-label fw-semibold" for="edit_form_backend_public_chat_ai_host_mode">
-                            {{ $gettext('Modo de participação da IA') }}
+                            {{ $gettext('AI participation mode') }}
                         </label>
                         <select
                             id="edit_form_backend_public_chat_ai_host_mode"
                             v-model="form.backend_config.public_chat_ai_host_mode"
                             class="form-select"
                         >
-                            <option value="mentions">{{ $gettext('Só quando citada (@ ou nome)') }}</option>
+                            <option value="mentions">{{ $gettext('Only when mentioned (@ or name)') }}</option>
                             <option value="reactive">{{ $gettext('Reativa — responde mensagens') }}</option>
                             <option value="participatory">{{ $gettext('Participativa — conversa mais') }}</option>
                         </select>
@@ -182,8 +182,8 @@
                         <form-group-checkbox
                             id="edit_form_backend_public_chat_require_email_verification"
                             :field="r$.backend_config.public_chat_require_email_verification"
-                            :label="$gettext('Exigir verificação de e-mail para novas contas do chat')"
-                            :description="$gettext('Quando ativado (requer SMTP configurado), novas contas podem fazer login mas só podem enviar mensagens e reagir após confirmar o link enviado por e-mail. Contas antigas permanecem verificadas.')"
+                            :label="$gettext('Require email verification for new chat accounts')"
+                            :description="$gettext('When enabled (requires SMTP configured), new accounts can log in but can only send messages and react after confirming the emailed link. Existing accounts remain verified.')"
                         />
                     </div>
 
@@ -194,15 +194,15 @@
                         input-type="number"
                         :input-attrs="{ min: '0', max: '100' }"
                         :label="$gettext('Chance de responder cada mensagem (%)')"
-                        :description="$gettext('100 = responde sempre que o cooldown permitir; valores menores deixam a conversa mais espontânea.')"
+                        :description="$gettext('100 = replies whenever cooldown allows; lower values make conversation more spontaneous.')"
                     />
 
                     <form-group-checkbox
                         id="edit_form_backend_public_chat_ai_host_news_enabled"
                         class="col-md-6"
                         :field="r$.backend_config.public_chat_ai_host_news_enabled"
-                        :label="$gettext('Falar de notícias do dia no chat')"
-                        :description="$gettext('Usa as fontes de notícias já configuradas; cita apenas o resumo, sem URL, e respeita o intervalo abaixo.')"
+                        :label="$gettext('Discuss daily news in chat')"
+                        :description="$gettext('Uses configured news sources; cites only the summary without URLs and respects the interval below.')"
                     />
 
                     <form-group-field
@@ -212,8 +212,8 @@
                         :field="r$.backend_config.public_chat_ai_host_news_cooldown_minutes"
                         input-type="number"
                         :input-attrs="{ min: '15', max: '1440' }"
-                        :label="$gettext('Intervalo mínimo entre notícias no chat (minutos)')"
-                        :description="$gettext('Padrão: 120 minutos. Evita transformar a conversa em telejornal.')"
+                        :label="$gettext('Minimum interval between news in chat (minutes)')"
+                        :description="$gettext('Default: 120 minutes. Avoids turning the chat into a news broadcast.')"
                     />
                 </template>
 
@@ -224,8 +224,8 @@
                     :options="broadcastAiModeOptions"
                     stacked
                     radio
-                    :label="$gettext('Enviar locução do ar para o chat')"
-                    :description="$gettext('Publica automaticamente no chat a fala do locutor IA que foi ao ar (texto, player de áudio ou ambos).')"
+                    :label="$gettext('Send on-air voiceover to chat')"
+                    :description="$gettext('Automatically posts the on-air AI announcer speech in chat (text, audio player, or both).')"
                 />
 
                 <form-group-field
@@ -235,22 +235,22 @@
                     :field="r$.backend_config.public_chat_broadcast_ai_delay_seconds"
                     input-type="number"
                     :input-attrs="{ min: '0', max: '120' }"
-                    :label="$gettext('Atraso para publicar a locução no chat (segundos)')"
-                    :description="$gettext('Compensa o delay do streaming para a mensagem/áudio aparecer no chat no momento em que o ouvinte ouve (padrão: 15s).')"
+                    :label="$gettext('Delay before posting voiceover to chat (seconds)')"
+                    :description="$gettext('Compensates for streaming delay so the message/audio appears in chat right when the listener hears it (default: 15s).')"
                 />
                 <form-group-field
                     id="edit_form_backend_public_chat_account_button_label"
                     class="col-md-6"
                     :field="r$.backend_config.public_chat_account_button_label"
                     :input-attrs="{ maxlength: '32', placeholder: 'Acessar Conta' }"
-                    :label="$gettext('Texto do botão de conta no chat')"
-                    :description="$gettext('Texto exibido para o visitante criar ou acessar sua conta no chat (padrão: Acessar Conta).')"
+                    :label="$gettext('Chat account button label')"
+                    :description="$gettext('Text displayed for visitors to create or sign in to their chat account (default: Sign In).')"
                 />
 
                 <div class="col-12 mt-4">
                     <h4 class="h6 mb-1">{{ $gettext('Comando oculto no chat') }}</h4>
                     <p class="small text-body-secondary mb-2">
-                        {{ $gettext('Permite que ouvintes VIP/Embaixador usem um comando que não aparece no chat público e coloca uma música na frente da fila. O chat mostra apenas o emoji de confirmação.') }}
+                        {{ $gettext('Allows VIP/Ambassador listeners to use a command hidden from public chat that places a song at the front of the queue. Chat only shows the confirmation emoji.') }}
                     </p>
                 </div>
 
@@ -259,7 +259,7 @@
                     class="col-md-12"
                     :field="r$.backend_config.public_chat_hidden_commands_enabled"
                     :label="$gettext('Ativar comando oculto de furar fila')"
-                    :description="$gettext('Desligado por padrão. Somente contas autenticadas com classificação VIP ou Embaixador podem usar.')"
+                    :description="$gettext('Off by default. Only authenticated accounts with VIP or Ambassador status can use it.')"
                 />
 
                 <div
@@ -272,7 +272,7 @@
                         :field="r$.backend_config.public_chat_hidden_command"
                         :input-attrs="{ maxlength: '24', placeholder: 'furafila' }"
                         :label="$gettext('Nome do comando')"
-                        :description="$gettext('Sem a barra. Ex.: furafila → /furafila Artista Música.')"
+                        :description="$gettext('Without the slash. E.g.: playnext → /playnext Artist Song.')"
                     />
                     <form-group-field
                         id="edit_form_backend_public_chat_hidden_command_emoji"
@@ -295,7 +295,7 @@
                         input-type="number"
                         :input-attrs="{ min: '0', max: '3600' }"
                         :label="$gettext('Cooldown por conta (segundos)')"
-                        :description="$gettext('0 = sem limite. Padrão: 30s.')"
+                        :description="$gettext('0 = no limit. Default: 30s.')"
                     />
 
                     <form-group-checkbox
@@ -303,7 +303,7 @@
                         class="col-md-12"
                         :field="r$.backend_config.public_chat_hidden_command_announce_on_air"
                         :label="$gettext('Anunciar no ar como pedido especial')"
-                        :description="$gettext('Quando a música tocar, o locutor IA diz que é um pedido especial e cita o nome do ouvinte que usou o comando.')"
+                        :description="$gettext('When the song plays, the AI announcer introduces it as a special request and mentions the listener who used the command.')"
                     />
 
                     <form-group-select
@@ -319,7 +319,7 @@
                         class="col-md-3"
                         :field="r$.backend_config.public_chat_hidden_command_success_mode"
                         :options="hiddenCommandResponseOptions"
-                        :label="$gettext('Confirmação')"
+                        :label="$gettext('Confirmation')"
                     />
                     <form-group-field
                         v-if="form.backend_config.public_chat_hidden_command_success_mode !== 'emoji'"
@@ -327,7 +327,7 @@
                         class="col-md-9"
                         :field="r$.backend_config.public_chat_hidden_command_success_text"
                         :input-attrs="{ maxlength: '200', placeholder: 'Toca agora: {artist} - {title}' }"
-                        :label="$gettext('Texto de confirmação')"
+                        :label="$gettext('Confirmation text')"
                         :description="$gettext('Placeholders: {artist}, {title}, {song}, {emoji}.')"
                     />
 
@@ -336,7 +336,7 @@
                         class="col-md-3"
                         :field="r$.backend_config.public_chat_hidden_command_failure_mode"
                         :options="hiddenCommandResponseOptions"
-                        :label="$gettext('Negação')"
+                        :label="$gettext('Denial')"
                     />
                     <form-group-field
                         v-if="form.backend_config.public_chat_hidden_command_failure_mode !== 'emoji'"
@@ -344,7 +344,7 @@
                         class="col-md-9"
                         :field="r$.backend_config.public_chat_hidden_command_failure_text"
                         :input-attrs="{ maxlength: '200', placeholder: 'Não encontrei essa música.' }"
-                        :label="$gettext('Texto de negação')"
+                        :label="$gettext('Denial text')"
                         :description="$gettext('Deixe vazio para usar apenas o emoji.')"
                     />
                 </div>
@@ -407,30 +407,30 @@ const hiddenCommandResponseOptions = [
 
 const desktopLayoutOptions = computed(() => [
     {
-        text: $gettext("Opção A — Gaveta sob demanda (botão 💬)"),
+        text: $gettext("Option A — On-demand drawer (💬 button)"),
         value: "drawer",
     },
     {
-        text: $gettext("Opção B — Chat fixo ao lado do player"),
+        text: $gettext("Option B — Docked chat beside player"),
         value: "fixed",
     },
 ]);
 
 const mobileLayoutOptions = computed(() => [
     {
-        text: $gettext("Opção A — Bottom Sheet sob demanda (botão 💬)"),
+        text: $gettext("Option A — On-demand Bottom Sheet (💬 button)"),
         value: "sheet",
     },
     {
-        text: $gettext("Opção B — Chat embutido abaixo do player"),
+        text: $gettext("Option B — Embedded chat below player"),
         value: "inline",
     },
 ]);
 
 const broadcastAiModeOptions = computed(() => [
     { text: $gettext("Desativado"), value: "off" },
-    { text: $gettext("Somente texto da locução"), value: "text" },
-    { text: $gettext("Somente player de áudio"), value: "audio" },
-    { text: $gettext("Texto + player de áudio"), value: "both" },
+    { text: $gettext("Voiceover text only"), value: "text" },
+    { text: $gettext("Audio player only"), value: "audio" },
+    { text: $gettext("Text + audio player"), value: "both" },
 ]);
 </script>

@@ -7,9 +7,9 @@
             <!-- Section 1: Main Identity -->
             <div class="p-3 p-md-4 rounded-3 border" style="background: var(--mc-surface-alt, rgba(148,163,184,0.04)); border-color: var(--mc-border) !important;">
                 <div class="mb-3 pb-2 border-bottom" style="border-color: var(--mc-border) !important;">
-                    <h4 class="h6 fw-bold mb-1">{{ $gettext('Informações Principais') }}</h4>
+                    <h4 class="h6 fw-bold mb-1">{{ $gettext('Main Information') }}</h4>
                     <p class="small text-body-secondary mb-0">
-                        {{ $gettext('Como sua rádio aparece no player público, diretórios e aplicativos.') }}
+                        {{ $gettext('How your station appears in the public player, directories, and apps.') }}
                     </p>
                 </div>
 
@@ -53,9 +53,9 @@
             <!-- Section 2: Region, Timezone & History Pills -->
             <div class="p-3 p-md-4 rounded-3 border" style="background: var(--mc-surface-alt, rgba(148,163,184,0.04)); border-color: var(--mc-border) !important;">
                 <div class="mb-3 pb-2 border-bottom" style="border-color: var(--mc-border) !important;">
-                    <h4 class="h6 fw-bold mb-1">{{ $gettext('Região, Fuso Horário & Histórico') }}</h4>
+                    <h4 class="h6 fw-bold mb-1">{{ $gettext('Region, Timezone & History') }}</h4>
                     <p class="small text-body-secondary mb-0">
-                        {{ $gettext('Define o relógio da programação e quantas músicas recentes aparecem no player.') }}
+                        {{ $gettext('Sets the schedule clock and how many recent songs appear in the player.') }}
                     </p>
                 </div>
 
@@ -114,9 +114,9 @@
             <!-- Section 3: Station Features -->
             <div class="p-3 p-md-4 rounded-3 border" style="background: var(--mc-surface-alt, rgba(148,163,184,0.04)); border-color: var(--mc-border) !important;">
                 <div class="mb-3 pb-2 border-bottom" style="border-color: var(--mc-border) !important;">
-                    <h4 class="h6 fw-bold mb-1">{{ $gettext('Recursos & Player Público') }}</h4>
+                    <h4 class="h6 fw-bold mb-1">{{ $gettext('Features & Public Player') }}</h4>
                     <p class="small text-body-secondary mb-0">
-                        {{ $gettext('Ative ou desative os recursos disponíveis para seus ouvintes.') }}
+                        {{ $gettext('Enable or disable features available to your listeners.') }}
                     </p>
                 </div>
 
@@ -126,8 +126,8 @@
                             <form-group-checkbox
                                 id="edit_form_enable_public_page"
                                 :field="r$.enable_public_page"
-                                :label="$gettext('Habilitar Páginas Públicas')"
-                                :description="$gettext('Permite que ouvintes sem login acessem as páginas públicas desta estação (Player, Pedidos, On-Demand, etc.).')"
+                                :label="$gettext('Enable Public Pages')"
+                                :description="$gettext('Allows listeners without logging in to access this station's public pages (Player, Requests, On-Demand, etc.).')"
                             />
                         </div>
                     </div>
@@ -181,8 +181,8 @@
                             <form-group-checkbox
                                 id="edit_form_enable_playlist_groups"
                                 :field="r$.enable_playlist_groups"
-                                :label="$gettext('Habilitar Grupos de Playlists nesta Estação')"
-                                :description="$gettext('Exibe a aba Grupos de Playlists na gestão de playlists (requer Grupos de Playlists ativado em Administração › Configurações do Sistema).')"
+                                :label="$gettext('Enable Playlist Groups on this Station')"
+                                :description="$gettext('Shows the Playlist Groups tab in playlist management (requires Playlist Groups enabled in Administration › System Settings).')"
                             />
                         </div>
                     </div>
@@ -193,7 +193,7 @@
             <div class="p-3 rounded-3 border" style="background: var(--mc-surface-alt, rgba(148,163,184,0.04)); border-color: var(--mc-border) !important;">
                 <div class="d-flex align-items-center justify-content-between gap-2">
                     <div>
-                        <span class="fw-semibold small">{{ $gettext('Opções Técnicas (URL Curta)') }}</span>
+                        <span class="fw-semibold small">{{ $gettext('Technical Options (Short URL)') }}</span>
                         <span class="badge ms-2" style="background: var(--mc-primary-soft); color: var(--mc-primary); font-size: 0.68rem;">
                             {{ $gettext('Opcional') }}
                         </span>
@@ -224,7 +224,7 @@
                 <div class="mb-3 pb-2 border-bottom" style="border-color: var(--mc-border) !important;">
                     <h4 class="h6 fw-bold mb-1">{{ $gettext('Monitoramento do dashboard') }}</h4>
                     <p class="small text-body-secondary mb-0">
-                        {{ $gettext('Contador regressivo exibido no card “No ar” durante os últimos segundos da música.') }}
+                        {{ $gettext('Countdown timer shown on the "On Air" card during the final seconds of a song.') }}
                     </p>
                 </div>
 
@@ -242,8 +242,8 @@
                         :field="r$.backend_config.dashboard_countdown_seconds"
                         input-type="number"
                         :input-attrs="{ min: '5', max: '99' }"
-                        :label="$gettext('Últimos segundos (5 a 99)')"
-                        :description="$gettext('Padrão: 30 segundos.')"
+                        :label="$gettext('Final seconds (5 to 99)')"
+                        :description="$gettext('Default: 30 seconds.')"
                     />
                     <form-group-multi-check
                         id="edit_form_backend_dashboard_countdown_color"
@@ -259,7 +259,7 @@
                         class="col-md-4"
                         :field="r$.backend_config.dashboard_countdown_frame_enabled"
                         :label="$gettext('Mostrar quadro em volta')"
-                        :description="$gettext('Desligado por padrão.')"
+                        :description="$gettext('Off by default.')"
                     />
                     <form-group-multi-check
                         id="edit_form_backend_dashboard_countdown_size"
@@ -315,7 +315,7 @@ const countdownColorOptions = computed(() => [
 
 const countdownSizeOptions = computed(() => [
     { text: $gettext("Pequeno"), value: "small" },
-    { text: $gettext("Médio"), value: "medium" },
+    { text: $gettext("Medium"), value: "medium" },
     { text: $gettext("Grande"), value: "large" },
 ]);
 
