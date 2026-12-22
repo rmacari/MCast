@@ -54,7 +54,7 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <div class="p-3 rounded border text-center">
-                            <div class="small text-body-secondary">🔍 {{ $gettext('Buscas sem Resultado') }}</div>
+                            <div class="small text-body-secondary">🔍 {{ $gettext('Zero-Result Searches') }}</div>
                             <div class="fs-3 fw-bold text-warning">{{ report.summary.zero_search_count }}</div>
                         </div>
                     </div>
@@ -217,7 +217,7 @@
                                 <thead>
                                     <tr>
                                         <th>{{ $gettext('Termo') }}</th>
-                                        <th class="text-end">{{ $gettext('Buscas') }}</th>
+                                        <th class="text-end">{{ $gettext('Searches') }}</th>
                                         <th class="text-end">{{ $gettext('Ouvintes') }}</th>
                                     </tr>
                                 </thead>
@@ -314,7 +314,7 @@ const periodOptions = [
     { value: 7, label: "7d" },
     { value: 30, label: "30d" },
     { value: 90, label: "90d" },
-    { value: 0, label: "Tudo" },
+    { value: 0, label: $gettext("All") },
 ];
 
 const report = ref<{

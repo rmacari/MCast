@@ -2963,6 +2963,9 @@
         "No votes recorded in this period.": "Nenhum voto registrado neste período.",
         "Listener Song Suggestions": "Sugestões de Inclusão dos Ouvintes",
         "No suggestions received yet.": "Nenhuma sugestão recebida ainda.",
-        "Could not load the Music Thermometer.": "Não foi possível carregar o Termômetro Musical."
+        "Could not load the Music Thermometer.": "Não foi possível carregar o Termômetro Musical.",
+        "Zero-Result Searches": "Buscas sem Resultado",
+        "Searches": "Buscas",
+        "All": "Tudo"
     }
 }
