@@ -127,7 +127,7 @@
                     </div>
                     <div class="row g-2 align-items-end">
                         <div class="col-6 col-md-3">
-                            <label class="form-label small">Cor Principal</label>
+                            <label class="form-label small">{{ $gettext('Primary Color') }}</label>
                             <input v-model="config.accent_color" type="color" class="form-control form-control-color w-100">
                         </div>
                         <div class="col-6 col-md-3">
@@ -147,11 +147,11 @@
 
                 <div class="row g-3 align-items-end">
                     <div class="col-md-5">
-                        <label class="form-label fw-semibold">Modo Dia / Noite padrão</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Default Day / Night Mode') }}</label>
                         <select v-model="config.color_mode" class="form-select">
                             <option value="dark">🌙 Noite (Escuro)</option>
                             <option value="light">☀️ Dia (Claro)</option>
-                            <option value="auto">🖥️ Automático (Sistema)</option>
+                            <option value="auto">{{ $gettext('🖥️ Automatic (System)') }}</option>
                         </select>
                     </div>
                     <div class="col-md-7">
@@ -171,7 +171,7 @@
 
                 <div class="row g-3">
                     <div class="col-md-12">
-                        <label class="form-label fw-semibold">Logo da Rádio (Cabeçalho &amp; OpenGraph)</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Station Logo (Header & OpenGraph)') }}</label>
                         <div class="d-flex align-items-center gap-3 flex-wrap p-3 border rounded">
                             <img
                                 v-if="config.logo_dark || config.logo_light"
@@ -213,10 +213,10 @@
                                     Aparece no topo do site e é usado automaticamente como imagem compartilhada no OpenGraph (WhatsApp/redes sociais) se nenhuma imagem OG específica for preenchida.
                                 </small>
                                 <div class="d-flex align-items-center gap-2 flex-wrap mt-2 pt-2 border-top">
-                                    <label class="small fw-semibold mb-0">Foto de perfil da rádio no Chat:</label>
+                                    <label class="small fw-semibold mb-0">{{ $gettext('Station Chat Profile Photo:') }}</label>
                                     <select v-model="config.chat_station_avatar_mode" class="form-select form-select-sm" style="width:auto;">
-                                        <option value="logo">Usar o logo da rádio</option>
-                                        <option value="custom">Enviar outra foto</option>
+                                        <option value="logo">{{ $gettext('Use station logo') }}</option>
+                                        <option value="custom">{{ $gettext('Upload another photo') }}</option>
                                     </select>
                                     <template v-if="config.chat_station_avatar_mode === 'custom'">
                                         <img
@@ -245,15 +245,15 @@
                         <input v-model="config.footer_text" type="text" class="form-control">
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label fw-semibold">Alinhamento do Rodapé</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Footer Alignment') }}</label>
                         <select v-model="config.footer_align" class="form-select">
-                            <option value="left">À esquerda</option>
+                            <option value="left">{{ $gettext('Left') }}</option>
                             <option value="center">Centralizado</option>
-                            <option value="right">À direita</option>
+                            <option value="right">{{ $gettext('Right') }}</option>
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label fw-semibold">Ouvintes Extras (público)</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Extra Listeners (public)') }}</label>
                         <input v-model.number="config.extra_listeners" type="number" min="0" max="10000" class="form-control">
                         <small class="text-muted">Soma ao contador público (+10 padrão; 0 = real).</small>
                     </div>
@@ -415,7 +415,7 @@
 
                 <div>
                     <button type="button" class="btn btn-primary" :disabled="busy" @click="saveConfig">
-                        Salvar Aparência
+                        {{ $gettext('Save Appearance') }}
                     </button>
                 </div>
             </div>
@@ -426,21 +426,21 @@
             <div class="card-body d-flex flex-column gap-3">
                 <div class="row g-3">
                     <div class="col-md-5">
-                        <label class="form-label fw-semibold">Título do Hero</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Hero Title') }}</label>
                         <input v-model="config.hero_title" type="text" class="form-control">
                     </div>
                     <div class="col-md-5">
-                        <label class="form-label fw-semibold">Subtítulo do Hero</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Hero Subtitle') }}</label>
                         <input v-model="config.hero_subtitle" type="text" class="form-control">
                     </div>
                     <div class="col-md-2">
-                        <label class="form-label fw-semibold">Botão CTA</label>
+                        <label class="form-label fw-semibold">{{ $gettext('CTA Button') }}</label>
                         <input v-model="config.hero_cta_label" type="text" class="form-control">
                     </div>
                 </div>
 
                 <div>
-                    <label class="form-label fw-semibold">Seções da Home (ativar/desativar e ordenar)</label>
+                    <label class="form-label fw-semibold">{{ $gettext('Home Sections (enable/disable and reorder)') }}</label>
                     <div class="list-group">
                         <div
                             v-for="(blk, idx) in config.home_blocks"
@@ -476,7 +476,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="form-check form-switch mb-0">
                             <input id="team-enabled" v-model="config.team.enabled" class="form-check-input" type="checkbox">
-                            <label class="form-check-label fw-semibold" for="team-enabled">Seção Equipe na Home</label>
+                            <label class="form-check-label fw-semibold" for="team-enabled">{{ $gettext('Team Section on Home') }}</label>
                         </div>
                         <button type="button" class="btn btn-sm btn-outline-primary" @click="config.team.members.push({ name: '', role: '', bio: '', photo: '', enabled: true })">+ Integrante</button>
                     </div>
@@ -524,7 +524,7 @@
                 </div>
 
                 <div>
-                    <button type="button" class="btn btn-primary" :disabled="busy" @click="saveConfig">Salvar Home &amp; Layout</button>
+                    <button type="button" class="btn btn-primary" :disabled="busy" @click="saveConfig">{{ $gettext('Save Home & Layout') }}</button>
                 </div>
             </div>
         </div>
@@ -534,14 +534,14 @@
             <div class="card-body d-flex flex-column gap-3">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 460px;">
-                        <label class="form-label mb-0 fw-semibold text-nowrap">Página:</label>
+                        <label class="form-label mb-0 fw-semibold text-nowrap">{{ $gettext('Page:') }}</label>
                         <select v-model.number="selectedPageIdx" class="form-select form-select-sm">
                             <option v-for="(p, idx) in pages" :key="p.id || idx" :value="idx">
                                 {{ p.title || p.slug || 'Sem título' }} (/{{ p.slug }}){{ p.enabled ? '' : ' — Inativa' }}
                             </option>
                         </select>
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline-primary" @click="addPage">+ Nova Página</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" @click="addPage">{{ $gettext('+ New Page') }}</button>
                 </div>
 
                 <div v-if="currentPage" class="border rounded-3 p-3 d-flex flex-column gap-2">
@@ -586,12 +586,12 @@
                     />
                 </div>
                 <div>
-                    <button type="button" class="btn btn-primary" :disabled="busy" @click="savePages">Salvar Páginas</button>
+                    <button type="button" class="btn btn-primary" :disabled="busy" @click="savePages">{{ $gettext('Save Pages') }}</button>
                 </div>
 
                 <hr>
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                    <h5 class="mb-0">Menu de Navegação (ordem e itens visíveis)</h5>
+                    <h5 class="mb-0">{{ $gettext('Navigation Menu (order and visible items)') }}</h5>
                     <button type="button" class="btn btn-sm btn-outline-primary" @click="config.menu.push({ label: 'Novo Link', href: 'https://', external: true, enabled: true })">+ Item de Menu</button>
                 </div>
                 <div class="list-group">
@@ -604,13 +604,13 @@
                         <input v-model="m.href" class="form-control form-control-sm flex-grow-1" placeholder="sobre/ ou https://...">
                         <div class="form-check form-switch mb-0">
                             <input :id="'menu-vis-' + idx" v-model="m.enabled" class="form-check-input" type="checkbox">
-                            <label class="form-check-label small" :for="'menu-vis-' + idx">Visível</label>
+                            <label class="form-check-label small" :for="'menu-vis-' + idx">{{ $gettext('Visible') }}</label>
                         </div>
                         <button type="button" class="btn btn-sm btn-outline-danger" title="Remover item" @click="config.menu.splice(Number(idx), 1)">✕</button>
                     </div>
                 </div>
                 <div>
-                    <button type="button" class="btn btn-primary" :disabled="busy" @click="saveConfig">Salvar Menu</button>
+                    <button type="button" class="btn btn-primary" :disabled="busy" @click="saveConfig">{{ $gettext('Save Menu') }}</button>
                 </div>
             </div>
         </div>
@@ -628,7 +628,7 @@
                         <button type="button" class="btn btn-sm btn-outline-primary" @click="showUrlImport = !showUrlImport">
                             ✨ Criar por URL (IA)
                         </button>
-                        <button type="button" class="btn btn-sm btn-primary" @click="startNewPost">+ Novo Post</button>
+                        <button type="button" class="btn btn-sm btn-primary" @click="startNewPost">{{ $gettext('+ New Post') }}</button>
                     </div>
                 </div>
 
@@ -640,7 +640,7 @@
                         style="width: auto;"
                         @change="(e: any) => { config.blog_hero_mode = e.target.value; }"
                     >
-                        <option value="auto">Automático (X últimos artigos)</option>
+                        <option value="auto">{{ $gettext('Automatic (last X posts)') }}</option>
                         <option value="manual">Manual (artigos fixados com 📌)</option>
                     </select>
                     <label v-if="(config.blog_hero_mode || 'auto') === 'auto'" class="d-inline-flex align-items-center gap-1 mb-0">
@@ -699,11 +699,11 @@
                     </div>
                     <div class="row g-2">
                         <div class="col-md-6">
-                            <label class="form-label small text-body-secondary mb-1">Título do artigo</label>
+                            <label class="form-label small text-body-secondary mb-1">{{ $gettext('Post title') }}</label>
                             <input v-model="editingPost.title" class="form-control form-control-sm" placeholder="Título do post">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label small text-body-secondary mb-1">URL amigável (SEO)</label>
+                            <label class="form-label small text-body-secondary mb-1">{{ $gettext('Friendly URL (SEO)') }}</label>
                             <input v-model="editingPost.slug" class="form-control form-control-sm" placeholder="gerada-automaticamente-do-titulo">
                         </div>
                         <div class="col-md-2">
@@ -716,11 +716,11 @@
                     </div>
                     <div class="row g-2">
                         <div class="col-md-6">
-                            <label class="form-label small text-body-secondary mb-1">Categorias (separadas por vírgula)</label>
+                            <label class="form-label small text-body-secondary mb-1">{{ $gettext('Categories (comma-separated)') }}</label>
                             <input v-model="editingPostCategories" class="form-control form-control-sm" placeholder="Ex.: Música, Cultura, Games">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small text-body-secondary mb-1">Data e hora da publicação</label>
+                            <label class="form-label small text-body-secondary mb-1">{{ $gettext('Publish date and time') }}</label>
                             <input v-model="editingPost.published_at" class="form-control form-control-sm" placeholder="HH:MM - DD/MM/AAAA">
                         </div>
                     </div>
@@ -770,8 +770,8 @@
                         :on-upload-image="(f) => uploadInlineImage(f, 'blog')"
                     />
                     <div class="d-flex gap-2 flex-wrap">
-                        <button type="button" class="btn btn-sm btn-primary" :disabled="busy" @click="savePostWithStatus('published')">Salvar e Publicar</button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" :disabled="busy" @click="savePostWithStatus('draft')">Salvar como Rascunho</button>
+                        <button type="button" class="btn btn-sm btn-primary" :disabled="busy" @click="savePostWithStatus('published')">{{ $gettext('Save & Publish') }}</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" :disabled="busy" @click="savePostWithStatus('draft')">{{ $gettext('Save as Draft') }}</button>
                     </div>
                 </div>
 
@@ -830,7 +830,7 @@
                                         📌
                                     </button>
                                     <button type="button" class="btn btn-sm btn-outline-primary" @click="editPost(post)">Editar</button>
-                                    <button type="button" class="btn btn-sm btn-outline-danger" @click="deletePost(post.id)">Excluir</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" @click="deletePost(post.id)">{{ $gettext('Delete') }}</button>
                                 </div>
                             </div>
                         </div>
@@ -860,11 +860,11 @@
                         </select>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label fw-semibold">URL pública do site</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Public site URL') }}</label>
                         <input v-model="config.hosting.public_url" class="form-control" placeholder="https://your-radio.example.com">
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label fw-semibold">URL pública da API MCast</label>
+                        <label class="form-label fw-semibold">{{ $gettext('Public MCast API URL') }}</label>
                         <input v-model="config.hosting.api_base_url" class="form-control" placeholder="https://radio.example.com:8843">
                     </div>
                 </div>
