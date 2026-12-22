@@ -134,7 +134,7 @@ final class SiteBuilder
         }
 
         // 3. Programação (SOMENTE Programas: category === 'program')
-        $progPage = $pagesBySlug['programacao'] ?? ['title' => 'Grade de Programação', 'excerpt' => 'Acompanhe nossos programas ao vivo e especiais durante toda a semana.'];
+        $progPage = $pagesBySlug['programacao'] ?? ['title' => __('Program Schedule'), 'excerpt' => 'Acompanhe nossos programas ao vivo e especiais durante toda a semana.'];
         $schedBody = $this->renderProgramsPage($station, $progPage);
         file_put_contents(
             $tmpDir . '/programacao/index.html',
@@ -142,7 +142,7 @@ final class SiteBuilder
         );
 
         // 4. Chat ao Vivo (100% nativo, integrado ao tema Dia/Noite, sem iframe)
-        $chatPage = $pagesBySlug['chat'] ?? ['title' => 'Bate-Papo & Pedidos Ao Vivo', 'excerpt' => 'Peça sua música e interaja ao vivo.'];
+        $chatPage = $pagesBySlug['chat'] ?? ['title' => 'Bate-Papo & Pedidos Ao Vivo', 'excerpt' => __('Request your song and interact live.')];
         $cta = $this->e((string)($config['hero_cta_label'] ?? 'Ouvir Ao Vivo'));
         $publicPlayerUrl = ($apiBase !== '' ? $apiBase : '') . '/public/' . $stationId;
         $publicPlayerBtnDesktop = $station->enable_public_page
@@ -152,7 +152,7 @@ final class SiteBuilder
             ? '<a class="btn-ghost mobile-webplayer-link" href="' . $this->e($publicPlayerUrl) . '" target="_blank" rel="noopener">⛶ Player Web</a>'
             : '';
         $chatBody = '<section class="section chat-page-section"><div class="program-hero chat-page-hero"><div><h1>' . $this->e((string)$chatPage['title']) . '</h1>'
-            . '<p>' . $this->e((string)($chatPage['excerpt'] ?: 'Peça sua música e interaja ao vivo com a rádio.')) . '</p></div>'
+            . '<p>' . $this->e((string)($chatPage['excerpt'] ?: __('Request your song and interact live with the station.'))) . '</p></div>'
             . $publicPlayerBtnDesktop . '</div>'
             . '<div class="chat-layout">'
             . '<div class="player-card"><div class="np-row"><div class="np-art-wrap"><img id="mcast-np-art" class="np-art" src="" alt="Capa"><button id="mcast-share-btn" type="button" class="share-float-btn" aria-label="Compartilhar música" title="Compartilhar música">↗</button><button id="mcast-play-btn" type="button" class="btn-primary play-circle-btn" aria-label="' . $cta . '">▶</button></div>'
@@ -948,8 +948,8 @@ HTML;
         usort($programs, static fn (array $a, array $b): int => $a['sort'] <=> $b['sort'] ?: strcmp($a['name'], $b['name']));
 
         if ($programs === []) {
-            return '<section class="section"><div class="section-head"><h1>Programação</h1></div>'
-                . '<p style="color:var(--muted)">Nenhum programa cadastrado na grade no momento.</p></section>';
+            return '<section class="section"><div class="section-head"><h1>' . $this->e(__('Schedule')) . '</h1></div>'
+                . '<p style="color:var(--muted)">' . $this->e(__('No shows scheduled at the moment.')) . '</p></section>';
         }
 
         $sLang = (string)($station->backend_config->station_language ?: 'pt-BR');
@@ -1011,7 +1011,7 @@ HTML;
             } elseif ($slotCount === 1) {
                 $slotTime = (string)$prog['slots'][0]['time'];
                 $timeHtml = $clockIcon . '<span>' . $this->e($slotTime) . '</span>';
-                $freq = 'Diário';
+                $freq = __('Daily');
                 if (preg_match('/^(\d{2}):(\d{2})\s*[–-]\s*(\d{2}):(\d{2})$/', $slotTime, $tm)) {
                     $m1 = ((int)$tm[1] * 60) + (int)$tm[2];
                     $m2 = ((int)$tm[3] * 60) + (int)$tm[4];
@@ -1097,7 +1097,7 @@ HTML;
                 . '<script>(function(){var tabs=document.querySelectorAll("[data-sched-tab]");var cards=document.querySelectorAll("#sched-daily-grid .program-card");if(!tabs.length||!cards.length)return;var dow=(new Date()).getDay();var todayKey=(dow===0?"sun":(dow===6?"sat":"weekday"));function apply(tab){var key=tab==="today"?todayKey:tab;tabs.forEach(function(b){b.classList.toggle("is-active",b.getAttribute("data-sched-tab")===tab);});cards.forEach(function(c){var d=c.getAttribute("data-days")||"all";var show=(d==="all")||(d===key)||(d==="weekend"&&(key==="sat"||key==="sun"));c.style.display=show?"":"none";});}tabs.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-sched-tab"));});});apply("today");})();</script>';
         }
 
-        return '<section class="section"><div class="program-hero"><div><h1>' . $this->e((string)($progPage['title'] ?? 'Grade de Programação')) . '</h1>'
+        return '<section class="section"><div class="program-hero"><div><h1>' . $this->e((string)($progPage['title'] ?? __('Program Schedule'))) . '</h1>'
             . '<p>' . $this->e((string)($progPage['excerpt'] ?? 'Acompanhe nossos programas ao vivo e especiais durante toda a semana.')) . '</p></div>'
             . '<span class="pill" style="font-size:0.82rem;padding:0.3rem 0.85rem;">' . count($programs) . ' programas na grade</span></div>'
             . $body . '</section>';
@@ -1116,7 +1116,7 @@ HTML;
             : '';
 
         return '<section class="section"><div class="program-hero"><div><h1>' . $this->e((string)($page['title'] ?: 'Contato')) . '</h1>'
-            . '<p>' . $this->e((string)($page['excerpt'] ?: 'Fale com a nossa equipe, envie sugestões e participe da programação.')) . '</p></div></div>'
+            . '<p>' . $this->e((string)($page['excerpt'] ?: __('Contact our team, send suggestions, and join the broadcast.'))) . '</p></div></div>'
             . '<div class="contact-grid">'
             . '<div class="contact-info-card"><h3 style="margin:0">Fale com a ' . $this->e((string)$config['site_name']) . '</h3>'
             . '<p style="margin:0;color:var(--muted)">Quer mandar um recado, sugerir músicas ou falar com a nossa equipe? Preencha o formulário ao lado ou participe ao vivo no nosso bate-papo.</p>'
@@ -1143,7 +1143,7 @@ HTML;
     private function renderBlogIndex(array $posts, array $blogPage = [], array $config = []): string
     {
         if ($posts === []) {
-            return '<section class="section"><h1>Blog</h1><p style="color:var(--muted)">Nenhum artigo publicado ainda.</p></section>';
+            return '<section class="section"><h1>' . $this->e(__('Blog')) . '</h1><p style="color:var(--muted)">' . $this->e(__('No articles published yet.')) . '</p></section>';
         }
 
         $heroMode = (string)($config['blog_hero_mode'] ?? 'auto');
@@ -1581,7 +1581,7 @@ HTML;
                 'tag_show' => 'Programa', 'tag_special' => 'Especial', 'tag_segment' => 'Quadro',
                 'sec_main' => 'Grade Principal (24h)', 'sec_specials' => 'Especiais &amp; Fim de Semana', 'sec_segments' => 'Quadros &amp; Programetes',
                 'like' => 'Gostei', 'dislike' => 'Não gostei', 'share_article' => 'Compartilhar matéria',
-                'latest_blog' => 'Últimas do Blog', 'blog_highlights' => 'Destaques do Blog', 'see_all' => 'Ver todos', 'see_all_posts' => 'Ver todos os artigos',
+                'latest_blog' => __('Latest from the Blog'), 'blog_highlights' => 'Destaques do Blog', 'see_all' => 'Ver todos', 'see_all_posts' => 'Ver todos os artigos',
             ],
             'en' => [
                 'dawn' => 'Overnight', 'morning' => 'Morning', 'afternoon' => 'Afternoon', 'night' => 'Night',
