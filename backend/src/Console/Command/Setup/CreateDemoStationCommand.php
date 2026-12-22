@@ -35,7 +35,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'mcast:setup:demo-station',
-    description: 'Create an idempotent MCast Demo station with 10 CC BY 4.0 tracks (no jingles/TTS).'
+    description: 'Create an idempotent MCast Demo station with CC BY 4.0 tracks from manifest (no jingles/TTS).'
 )]
 final class CreateDemoStationCommand extends CommandAbstract
 {
@@ -43,9 +43,6 @@ final class CreateDemoStationCommand extends CommandAbstract
 
     /** @var array<int, array{file: string, title: string, isrc: string}> */
     private const array DEMO_TRACKS = [
-        ['file' => '01_Sunshine.mp3', 'title' => 'Sunshine', 'isrc' => 'USUAN1100517'],
-        ['file' => '02_Cold_Funk.mp3', 'title' => 'Cold Funk', 'isrc' => 'USUAN1100499'],
-        ['file' => '03_Casa_Bossa_Nova.mp3', 'title' => 'Casa Bossa Nova', 'isrc' => 'USUAN1600012'],
         ['file' => '04_Laser_Groove.mp3', 'title' => 'Laser Groove', 'isrc' => 'USUAN1700017'],
         ['file' => '05_Local_Forecast.mp3', 'title' => 'Local Forecast', 'isrc' => 'USUAN1300010'],
         ['file' => '06_Chill_Wave.mp3', 'title' => 'Chill Wave', 'isrc' => 'USUAN1600048'],
@@ -54,6 +51,21 @@ final class CreateDemoStationCommand extends CommandAbstract
         ['file' => '09_Lobby_Time.mp3', 'title' => 'Lobby Time', 'isrc' => 'USUAN1600054'],
         ['file' => '10_Late_Night_Radio.mp3', 'title' => 'Late Night Radio', 'isrc' => 'USUAN2100003'],
     ];
+
+    /**
+     * @return array<int, array{file: string, title: string, isrc: string}>
+     */
+    public static function loadDemoTracks(string $demoSrcDir): array
+    {
+        $manifestPath = $demoSrcDir . '/manifest.json';
+        if (is_file($manifestPath)) {
+            $decoded = json_decode((string)file_get_contents($manifestPath), true);
+            if (is_array($decoded) && $decoded !== []) {
+                return $decoded;
+            }
+        }
+        return self::DEMO_TRACKS;
+    }
 
     public function __construct(
         private readonly Configuration $configuration,
@@ -231,8 +243,9 @@ final class CreateDemoStationCommand extends CommandAbstract
         $this->em->persist($station);
         $this->em->flush();
 
+        $demoTracks = self::loadDemoTracks($demoSrcDir);
         $imported = 0;
-        foreach (self::DEMO_TRACKS as $idx => $track) {
+        foreach ($demoTracks as $idx => $track) {
             $src = $demoSrcDir . '/' . $track['file'];
             if (!is_file($src)) {
                 continue;

@@ -1,0 +1,51 @@
+[
+    {
+        "file": "04_Laser_Groove.mp3",
+        "title": "Laser Groove",
+        "artist": "Kevin MacLeod",
+        "isrc": "USUAN1700017",
+        "license": "CC BY 4.0"
+    },
+    {
+        "file": "05_Local_Forecast.mp3",
+        "title": "Local Forecast",
+        "artist": "Kevin MacLeod",
+        "isrc": "USUAN1300010",
+        "license": "CC BY 4.0"
+    },
+    {
+        "file": "06_Chill_Wave.mp3",
+        "title": "Chill Wave",
+        "artist": "Kevin MacLeod",
+        "isrc": "USUAN1600048",
+        "license": "CC BY 4.0"
+    },
+    {
+        "file": "07_Carefree.mp3",
+        "title": "Carefree",
+        "artist": "Kevin MacLeod",
+        "isrc": "USUAN1400037",
+        "license": "CC BY 4.0"
+    },
+    {
+        "file": "08_George_Street_Shuffle.mp3",
+        "title": "George Street Shuffle",
+        "artist": "Kevin MacLeod",
+        "isrc": "USUAN1300035",
+        "license": "CC BY 4.0"
+    },
+    {
+        "file": "09_Lobby_Time.mp3",
+        "title": "Lobby Time",
+        "artist": "Kevin MacLeod",
+        "isrc": "USUAN1600054",
+        "license": "CC BY 4.0"
+    },
+    {
+        "file": "10_Late_Night_Radio.mp3",
+        "title": "Late Night Radio",
+        "artist": "Kevin MacLeod",
+        "isrc": "USUAN2100003",
+        "license": "CC BY 4.0"
+    }
+]

@@ -511,9 +511,9 @@ mcast_msg() {
     pt:demo_waiting) echo "Aguardando o MCast inicializar completamente antes de criar a estação de demonstração..." ;;
     es:demo_waiting) echo "Esperando a que MCast termine de inicializarse antes de crear la emisora de demostración..." ;;
     en:demo_waiting) echo "Waiting for MCast to finish initializing before creating the demo station..." ;;
-    pt:demo_creating) echo "Criando estação de demonstração 'MCast Demo' (10 faixas CC BY 4.0, sem vinhetas/TTS)..." ;;
-    es:demo_creating) echo "Creando emisora de demostración 'MCast Demo' (10 pistas CC BY 4.0, sin jingles/TTS)..." ;;
-    en:demo_creating) echo "Creating 'MCast Demo' station (10 CC BY 4.0 tracks, no jingles/TTS)..." ;;
+    pt:demo_creating) echo "Criando estação de demonstração 'MCast Demo' (7 faixas CC BY 4.0, sem vinhetas/TTS)..." ;;
+    es:demo_creating) echo "Creando emisora de demostración 'MCast Demo' (7 pistas CC BY 4.0, sin jingles/TTS)..." ;;
+    en:demo_creating) echo "Creating 'MCast Demo' station (7 CC BY 4.0 tracks, no jingles/TTS)..." ;;
     pt:demo_live) echo "Estação 'MCast Demo' no ar com áudio decodificável confirmado no Icecast!" ;;
     es:demo_live) echo "¡Emisora 'MCast Demo' al aire con audio decodificable confirmado en Icecast!" ;;
     en:demo_live) echo "'MCast Demo' station is live with decodable audio confirmed on Icecast!" ;;
