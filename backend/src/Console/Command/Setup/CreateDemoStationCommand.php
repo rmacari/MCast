@@ -208,6 +208,15 @@ final class CreateDemoStationCommand extends CommandAbstract
         $this->em->persist($station);
         $this->em->flush();
 
+        // Reload Station from DB so playlists, mounts and Stereo Tool config are hydrated before Queue/Liquidsoap.
+        $stationId = $station->id;
+        $this->em->clear();
+        $station = $this->em->find(Station::class, $stationId);
+        if (!$station instanceof Station) {
+            $io->error('Falha ao recarregar a estação MCast Demo após criação.');
+            return self::FAILURE;
+        }
+
         $this->queue->buildQueue($station);
         $this->configuration->writeConfiguration($station, true);
 
