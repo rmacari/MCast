@@ -22,9 +22,12 @@ final class StereoToolInstaller
 
     public static function isMirrorEnabled(?string $arch = null): bool
     {
-        $flag = strtolower(trim((string)getenv(self::MIRROR_OPT_IN_ENV)));
-        if (!in_array($flag, ['1', 'true', 'yes', 'on'], true)) {
-            return false;
+        $raw = getenv(self::MIRROR_OPT_IN_ENV);
+        if (false !== $raw && '' !== trim((string)$raw)) {
+            $flag = strtolower(trim((string)$raw));
+            if (in_array($flag, ['0', 'false', 'no', 'off'], true)) {
+                return false;
+            }
         }
 
         $machine = $arch ?? php_uname('m');
