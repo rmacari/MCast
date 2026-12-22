@@ -10,10 +10,10 @@
         <span>
             <a href="https://mcast.com.br" target="_blank" rel="noopener noreferrer"><strong>MCast</strong></a>
             &bull;
-            Desenvolvido por
+            {{ $gettext('Developed by') }}
             <a href="https://macari.com.br" target="_blank" rel="noopener noreferrer"><strong>Ricardo Macari</strong></a>
             &bull;
-            Fork de
+            {{ $gettext('Fork of') }}
             <a href="https://www.azuracast.com/" target="_blank" rel="noopener noreferrer">AzuraCast</a>
             &bull;
             <span v-html="version"/>
@@ -25,6 +25,8 @@
 
 <script setup lang="ts">
 import { useAzuraCastDashboardGlobals } from "~/vendor/azuracast.ts";
+import { useTranslate } from "~/vendor/gettext.ts";
 
+const { $gettext } = useTranslate();
 const { version, platform } = useAzuraCastDashboardGlobals();
 </script>

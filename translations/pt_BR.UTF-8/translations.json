@@ -3275,6 +3275,8 @@
         "Pinned message updated.": "Mensagem fixada atualizada.",
         "Pinned message removed.": "Mensagem fixada removida.",
         "Message sent to AI Announcer to comment on air.": "Mensagem enviada para o Locutor IA comentar no ar.",
-        "IP muted.": "IP silenciado."
+        "IP muted.": "IP silenciado.",
+        "Developed by": "Desenvolvido por",
+        "Fork of": "Fork de"
     }
 }
