@@ -8,14 +8,14 @@
     >
         <div class="mcast-chat-head">
             <div class="d-flex align-items-center gap-2 min-w-0">
-                <strong class="mcast-chat-title">💬 Chat ao Vivo</strong>
+                <strong class="mcast-chat-title">💬 {{ $gettext('Live Chat') }}</strong>
                 <span class="mcast-chat-online">● {{ displayOnline }} ouvindo</span>
             </div>
             <button
                 v-if="variant === 'drawer' || variant === 'sheet'"
                 type="button"
                 class="mcast-chat-close"
-                aria-label="Fechar chat"
+                :aria-label="$gettext('Close chat')"
                 @click="emit('close')"
             >
                 ✕
@@ -117,8 +117,8 @@
             <div v-if="showAuthBox" class="mcast-auth-box mb-2">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <div class="d-flex gap-2">
-                        <button type="button" class="mcast-auth-tab" :class="{ active: authMode === 'login' }" @click="authMode = 'login'">Entrar</button>
-                        <button type="button" class="mcast-auth-tab" :class="{ active: authMode === 'register' }" @click="authMode = 'register'">Criar conta</button>
+                        <button type="button" class="mcast-auth-tab" :class="{ active: authMode === 'login' }" @click="authMode = 'login'">{{ $gettext('Sign In') }}</button>
+                        <button type="button" class="mcast-auth-tab" :class="{ active: authMode === 'register' }" @click="authMode = 'register'">{{ $gettext('Create Account') }}</button>
                     </div>
                     <button type="button" class="mcast-chat-close" @click="showAuthBox = false">✕</button>
                 </div>
@@ -132,16 +132,16 @@
                     <input v-if="authMode === 'register'" v-model="authPasswordConfirm" type="password" class="mcast-chat-input mb-1" placeholder="Confirmar senha">
                     <div v-if="authError" class="mcast-chat-error mb-1">{{ authError }}</div>
                     <button type="button" class="mcast-chat-send w-100" :disabled="authBusy" @click="submitAuth">
-                        {{ authBusy ? 'Aguarde...' : (authMode === 'register' ? 'Criar conta grátis' : 'Entrar') }}
+                        {{ authBusy ? $gettext('Please wait...') : (authMode === 'register' ? $gettext('Create free account') : $gettext('Sign In')) }}
                     </button>
                     <button type="button" class="mcast-auth-link mt-1" @click="authMode = 'forgot'; authError = ''">Esqueci minha senha</button>
                 </template>
                 <template v-else-if="authMode === 'forgot'">
-                    <div class="mcast-auth-hint mb-1">Informe o e-mail cadastrado. Enviaremos um link válido por 1 hora.</div>
+                    <div class="mcast-auth-hint mb-1">{{ $gettext('Enter your registered email. We will send a link valid for 1 hour.') }}</div>
                     <input v-model.trim="authForgotEmail" type="email" class="mcast-chat-input mb-1" placeholder="Seu e-mail">
                     <div v-if="authError" class="mcast-chat-error mb-1">{{ authError }}</div>
                     <button type="button" class="mcast-chat-send w-100" :disabled="authBusy" @click="submitForgot">
-                        {{ authBusy ? 'Enviando...' : 'Enviar link de redefinição' }}
+                        {{ authBusy ? $gettext('Sending...') : $gettext('Send reset link') }}
                     </button>
                     <button type="button" class="mcast-auth-link mt-1" @click="authMode = 'login'; authError = ''">← Voltar para entrar</button>
                 </template>
@@ -197,7 +197,7 @@
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                     <label class="btn btn-sm btn-outline-light py-0 px-2 mb-0" style="font-size: 0.72rem; cursor: pointer;">
-                        📷 {{ avatarBusy ? 'Enviando...' : 'Enviar foto' }}
+                        📷 {{ avatarBusy ? $gettext('Uploading...') : $gettext('Upload photo') }}
                         <input type="file" accept="image/png,image/jpeg,image/webp" class="d-none" :disabled="avatarBusy" @change="onAvatarFileChange">
                     </label>
                     <button
@@ -288,7 +288,7 @@
             </div>
             <div v-if="!chatAccount" class="mcast-chat-login-cta">
                 <button type="button" class="mcast-chat-login-btn" @click="openAuth()">
-                    ✨ Entrar ou criar conta para enviar mensagens
+                    ✨ {{ $gettext('Sign in or create an account to send messages') }}
                 </button>
             </div>
             <div v-if="showEmojiPicker" class="mcast-emoji-picker mb-2">
@@ -324,7 +324,7 @@
                     class="mcast-chat-send"
                     :disabled="sending || cooldownLeft > 0 || !draft.trim()"
                 >
-                    {{ sending ? '...' : 'Enviar' }}
+                    {{ sending ? '...' : $gettext('Send') }}
                 </button>
             </div>
         </form>
@@ -333,6 +333,7 @@
 
 
 <script setup lang="ts">
+import { useTranslate } from "~/vendor/gettext.ts";
 import {
     computed,
     nextTick,
@@ -412,6 +413,8 @@ interface ChatAccount {
     has_custom_avatar?: boolean;
     avatar_url?: string | null;
 }
+
+const { $gettext } = useTranslate();
 
 const props = defineProps<{
     variant: "drawer" | "fixed" | "sheet" | "inline";

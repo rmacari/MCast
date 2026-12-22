@@ -3164,6 +3164,15 @@
         "When set, both announcers have a brief banter in some breaks. If the second fails, the primary continues solo.": "Quando definido, os dois locutores fazem uma conversa curta em algumas locuções. Se o segundo falhar, o principal segue sozinho.",
         "Blocked content in this show": "Conteúdos bloqueados neste programa",
         "Reset all settings for this show to defaults?": "Resetar toda a configuração deste programa para o padrão?",
-        "Show settings saved.": "Configuração do programa salva."
+        "Show settings saved.": "Configuração do programa salva.",
+        "Close chat": "Fechar chat",
+        "Please wait...": "Aguarde...",
+        "Create free account": "Criar conta grátis",
+        "Enter your registered email. We will send a link valid for 1 hour.": "Informe o e-mail cadastrado. Enviaremos um link válido por 1 hora.",
+        "Sending...": "Enviando...",
+        "Send reset link": "Enviar link de redefinição",
+        "Upload photo": "Enviar foto",
+        "Sign in or create an account to send messages": "Entrar ou criar conta para enviar mensagens",
+        "Send": "Enviar"
     }
 }
