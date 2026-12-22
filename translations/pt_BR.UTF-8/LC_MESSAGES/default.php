@@ -1985,6 +1985,7 @@ Para adicionar um novo horário agendado, clique no botão abaixo.',
       'No demo tracks were imported.' => 'Nenhuma faixa de demonstração foi importada.',
       'Failed to reload MCast Demo station after creation.' => 'Falha ao recarregar a estação MCast Demo após criação.',
       'Station "MCast Demo" created with %d CC BY 4.0 tracks and AutoDJ started.' => 'Estação "MCast Demo" criada com %d faixas CC BY 4.0 e AutoDJ iniciado.',
+      'Importing track %d of %d: %s' => 'Importando faixa %d de %d: %s',
     ),
   ),
 );

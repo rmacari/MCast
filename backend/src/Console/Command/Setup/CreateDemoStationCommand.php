@@ -249,8 +249,15 @@ final class CreateDemoStationCommand extends CommandAbstract
         }
 
         $demoTracks = self::loadDemoTracks($demoSrcDir);
+        $totalTracks = count($demoTracks);
         $imported = 0;
         foreach ($demoTracks as $idx => $track) {
+            $io->writeln(sprintf(
+                __('Importing track %d of %d: %s'),
+                $idx + 1,
+                $totalTracks,
+                $track['title']
+            ));
             $src = $demoSrcDir . '/' . $track['file'];
             if (!is_file($src)) {
                 $io->error(__('Demo audio file missing from image: ') . $src);

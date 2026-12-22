@@ -1937,6 +1937,7 @@
       'No demo tracks were imported.' => 'No se importó ninguna pista de demostración.',
       'Failed to reload MCast Demo station after creation.' => 'Error al recargar la emisora MCast Demo tras su creación.',
       'Station "MCast Demo" created with %d CC BY 4.0 tracks and AutoDJ started.' => 'Emisora "MCast Demo" creada con %d pistas CC BY 4.0 y AutoDJ iniciado.',
+      'Importing track %d of %d: %s' => 'Importando pista %d de %d: %s',
     ),
   ),
 );
