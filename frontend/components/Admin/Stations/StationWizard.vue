@@ -38,7 +38,7 @@
                     v-model="form.name"
                     type="text"
                     class="form-control form-control-lg"
-                    placeholder="Ex.: Rádio Livre 95"
+                    placeholder="e.g. My Radio 95 FM"
                     required
                 >
             </div>

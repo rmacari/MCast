@@ -25,7 +25,7 @@
                         </div>
                         <div class="col-md-6">
                             <label for="ai-radio-name" class="form-label small mb-1">{{ $gettext('Radio identification') }}</label>
-                            <input id="ai-radio-name" v-model="form.radio_name" class="form-control form-control-sm" maxlength="120" :placeholder="$gettext('e.g. Rádio Livre 95')">
+                            <input id="ai-radio-name" v-model="form.radio_name" class="form-control form-control-sm" maxlength="120" :placeholder="$gettext('e.g. My Radio 95 FM')">
                         </div>
                         <div class="col-md-2">
                             <label for="ai-target-seconds" class="form-label small mb-1">{{ $gettext('Target duration (s)') }}</label>

@@ -46,11 +46,11 @@
                     </div>
                     <div class="row g-2 align-items-end mt-1">
                         <div class="col-md-5">
-                            <label for="pron-phoneme" class="form-label small mb-1">{{ $gettext('Fonema (opcional, ElevenLabs Turbo/Flash)') }}</label>
+                            <label for="pron-phoneme" class="form-label small mb-1">{{ $gettext('Phoneme (optional, ElevenLabs Turbo/Flash)') }}</label>
                             <input id="pron-phoneme" v-model="form.phoneme" class="form-control form-control-sm" maxlength="200" placeholder="B Y UW1 D IH0 F AH0 L">
                         </div>
                         <div class="col-md-3">
-                            <label for="pron-alphabet" class="form-label small mb-1">{{ $gettext('Alfabeto do fonema') }}</label>
+                            <label for="pron-alphabet" class="form-label small mb-1">{{ $gettext('Phoneme alphabet') }}</label>
                             <select id="pron-alphabet" v-model="form.phoneme_alphabet" class="form-select form-select-sm">
                                 <option value="cmu-arpabet">CMU Arpabet</option>
                                 <option value="ipa">IPA</option>
@@ -58,7 +58,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="small text-body-secondary">
-                                {{ $gettext('Com fonema, o termo vira a tag <phoneme> no TTS. Só funciona nos modelos Turbo/Flash; nos demais, usa a pronúncia escrita.') }}
+                                {{ $gettext('With a phoneme, the term becomes a <phoneme> tag in TTS. Works only on Turbo/Flash models; others use the written pronunciation.') }}
                             </div>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
             <div class="card-body border-top">
                 <h4 class="h6 mb-1">{{ $gettext('Test pronunciation') }}</h4>
                 <p class="small text-body-secondary mb-2">
-                    {{ $gettext('Listen to a phrase mixing Portuguese and the foreign expression before saving.') }}
+                    {{ $gettext('Listen to a sample phrase with the pronunciation rule before saving.') }}
                 </p>
                 <form class="row g-2 align-items-end" @submit.prevent="testPronunciation">
                     <div class="col-md-3">
@@ -79,7 +79,7 @@
                     </div>
                     <div class="col-md-6">
                         <label for="pron-test-phrase" class="form-label small mb-1">{{ $gettext('Test phrase') }}</label>
-                        <input id="pron-test-phrase" v-model="testPhrase" class="form-control form-control-sm" :disabled="busy || testing" placeholder="Agora na Rádio Livre 95, vem Phil Collins com In the Air Tonight.">
+                        <input id="pron-test-phrase" v-model="testPhrase" class="form-control form-control-sm" :disabled="busy || testing" :placeholder="defaultTestPhrase" @input="testPhraseDirty = true">
                     </div>
                     <div class="col-md-3">
                         <button type="submit" class="btn btn-sm mcast-action-btn w-100" :disabled="busy || testing || !testAnnouncerId || !testPhrase.trim()">
@@ -172,7 +172,20 @@ const saving = ref(false);
 const testing = ref(false);
 const localError = ref("");
 const testAnnouncerId = ref(props.announcers[0]?.id ?? "");
-const testPhrase = ref("Agora na Rádio Livre 95, vem Phil Collins com In the Air Tonight.");
+const samplePhraseForLanguage = (lang: string): string => {
+    const lower = (lang || "").toLowerCase();
+    if (lower.startsWith("pt")) {
+        return "Agora na nossa rádio, vem Phil Collins com In the Air Tonight.";
+    }
+    if (lower.startsWith("es")) {
+        return "A continuación en nuestra emisora, Phil Collins con In the Air Tonight.";
+    }
+    return "Up next on our station, Phil Collins with In the Air Tonight.";
+};
+
+const defaultTestPhrase = ref(samplePhraseForLanguage("en-US"));
+const testPhrase = ref(defaultTestPhrase.value);
+const testPhraseDirty = ref(false);
 const testAudioUrl = ref("");
 const lastSpokenText = ref("");
 
@@ -188,6 +201,14 @@ const form = reactive<{ id: string; term: string; spoken: string; phoneme: strin
     phoneme_alphabet: "cmu-arpabet",
     language: "en-US",
     announcer_id: "",
+});
+
+watch(() => form.language, (lang) => {
+    const nextDefault = samplePhraseForLanguage(lang);
+    defaultTestPhrase.value = nextDefault;
+    if (!testPhraseDirty.value) {
+        testPhrase.value = nextDefault;
+    }
 });
 
 const announcerName = (id: string) => props.announcers.find((a) => a.id === id)?.name ?? id;

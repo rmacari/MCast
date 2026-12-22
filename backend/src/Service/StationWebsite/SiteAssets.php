@@ -1515,9 +1515,9 @@ CSS;
       const a = document.getElementById('mcast-np-artist')?.textContent?.trim() || '';
       const track = a ? `${t} — ${a}` : t;
       const shareUrl = window.location.origin + '/chat/';
-      const text = `🎵 Ouvindo agora na Rádio Livre 95: ${track}`;
+      const text = `🎵 ${cfg.siteName || 'MCast Radio'}: ${track}`;
       if (navigator.share) {
-        try { await navigator.share({ title: 'Rádio Livre 95', text, url: shareUrl }); return; } catch {}
+        try { await navigator.share({ title: cfg.siteName || 'MCast Radio', text, url: shareUrl }); return; } catch {}
       }
       try {
         await navigator.clipboard.writeText(`${text}\n${shareUrl}`);
@@ -1557,7 +1557,7 @@ CSS;
       if (song?.title) {
         const sTitle = String(song.title);
         const sArtist = String(song.artist || '');
-        const stationLabel = cfg.siteName || 'Rádio Livre 95';
+        const stationLabel = cfg.siteName || 'MCast Radio';
         document.title = sArtist ? `${sTitle} — ${sArtist} · ${stationLabel}` : `${sTitle} · ${stationLabel}`;
         if ('mediaSession' in navigator && typeof MediaMetadata === 'function') {
           try {

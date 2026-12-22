@@ -2966,6 +2966,11 @@
         "Could not load the Music Thermometer.": "Não foi possível carregar o Termômetro Musical.",
         "Zero-Result Searches": "Buscas sem Resultado",
         "Searches": "Buscas",
-        "All": "Tudo"
+        "All": "Tudo",
+        "Phoneme (optional, ElevenLabs Turbo/Flash)": "Fonema (opcional, ElevenLabs Turbo/Flash)",
+        "Phoneme alphabet": "Alfabeto do fonema",
+        "With a phoneme, the term becomes a <phoneme> tag in TTS. Works only on Turbo/Flash models; others use the written pronunciation.": "Com fonema, o termo vira a tag <phoneme> no TTS. Só funciona nos modelos Turbo/Flash; nos demais, usa a pronúncia escrita.",
+        "Listen to a sample phrase with the pronunciation rule before saving.": "Ouça uma frase de exemplo com a regra de pronúncia antes de salvar.",
+        "e.g. My Radio 95 FM": "ex.: Minha Rádio 95 FM"
     }
 }
