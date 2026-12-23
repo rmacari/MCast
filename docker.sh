@@ -623,6 +623,9 @@ install() {
     if [[ -z "$cur_proj" || "$cur_proj" == "azuracast" ]]; then
       .env --file .env set COMPOSE_PROJECT_NAME=mcast
     fi
+    if [[ -n "${MCAST_VERSION:-}" ]]; then
+      .env --file .env set MCAST_VERSION="$MCAST_VERSION"
+    fi
   fi
 
   # Safety check: when an AzuraCast container exists, verify resolved db_data volume
@@ -1575,14 +1578,86 @@ cutover_wait_azuracast_healthy() {
   cutover_verify_azuracast_healthy "$expected_port"
 }
 
+cutover_lang() {
+  local raw="${MCAST_INSTALL_LANG:-}"
+  if [[ -z "$raw" && -f azuracast.env ]]; then
+    raw="$(grep -E '^LANG=' azuracast.env 2>/dev/null | head -n 1 | cut -d= -f2- | tr -d '"'\'' ' || true)"
+  fi
+  case "$raw" in
+    pt_*|pt-*|pt) echo "pt" ;;
+    es_*|es-*|es) echo "es" ;;
+    *) echo "en" ;;
+  esac
+}
+
+cutover_msg() {
+  local key="$1"
+  shift || true
+  local lang
+  lang="$(cutover_lang)"
+  case "${lang}:${key}" in
+    pt:no_staging) echo "Nenhum arquivo docker-compose.staging.yml encontrado. O MCast já parece estar no compose padrão." ;;
+    es:no_staging) echo "No se encontró docker-compose.staging.yml. MCast ya parece estar en el compose estándar." ;;
+    *:no_staging)  echo "No docker-compose.staging.yml file found. MCast already appears to be running on the official compose." ;;
+
+    pt:az_running_warn) echo "[ATENÇÃO] O container 'azuracast' ainda está em execução nas portas oficiais (80/443/8000)." ;;
+    es:az_running_warn) echo "[ATENCIÓN] El contenedor 'azuracast' todavía se está ejecutando en los puertos oficiales (80/443/8000)." ;;
+    *:az_running_warn)  echo "[WARNING] The 'azuracast' container is still running on the official ports (80/443/8000)." ;;
+
+    pt:az_stop_prompt) printf "%s" "Confirma parar o container 'azuracast' agora para promover o MCast para as portas oficiais?" ;;
+    es:az_stop_prompt) printf "%s" "¿Confirmas detener el contenedor 'azuracast' ahora para promover MCast a los puertos oficiales?" ;;
+    *:az_stop_prompt)  printf "%s" "Confirm stopping the 'azuracast' container now to promote MCast to the official ports?" ;;
+
+    pt:cancelled) echo "Cutover cancelado. Nenhuma alteração foi feita no AzuraCast nem no MCast." ;;
+    es:cancelled) echo "Cutover cancelado. No se realizaron cambios en AzuraCast ni en MCast." ;;
+    *:cancelled)  echo "Cutover cancelled. No changes were made to AzuraCast or MCast." ;;
+
+    pt:stopping_staging) echo "Desativando compose de staging (preservando todos os volumes)..." ;;
+    es:stopping_staging) echo "Deteniendo compose de staging (preservando todos los volúmenes)..." ;;
+    *:stopping_staging)  echo "Stopping staging compose (preserving all volumes)..." ;;
+
+    pt:starting_official) echo "Subindo MCast no compose oficial (porta HTTP $1)..." ;;
+    es:starting_official) echo "Iniciando MCast en el compose oficial (puerto HTTP $1)..." ;;
+    *:starting_official)  echo "Starting MCast on the official compose (HTTP port $1)..." ;;
+
+    pt:official_failed) echo "[ERRO] Falha ao subir/validar saúde do MCast no compose oficial. Iniciando rollback..." ;;
+    es:official_failed) echo "[ERROR] Error al iniciar/validar la salud de MCast en el compose oficial. Iniciando rollback..." ;;
+    *:official_failed)  echo "[ERROR] Failed to start/verify MCast health on the official compose. Starting rollback..." ;;
+
+    pt:done) echo "Cutover concluído! O MCast oficial está respondendo na porta $1." ;;
+    es:done) echo "¡Cutover completado! MCast oficial está respondiendo en el puerto $1." ;;
+    *:done)  echo "Cutover complete! Official MCast is now responding on port $1." ;;
+  esac
+}
+
 cutover() {
   if [[ "${1:-}" == "--recover" ]]; then
     cutover-recover
     return $?
   fi
   if [[ ! -f docker-compose.staging.yml ]]; then
-    echo "Nenhum arquivo docker-compose.staging.yml encontrado. O MCast já parece estar no compose padrão."
+    cutover_msg no_staging
     exit 1
+  fi
+
+  # Preserve the exact image tag currently running in staging so cutover only switches ports without pulling another tag.
+  if [[ -z "${MCAST_VERSION:-}" ]]; then
+    local env_ver=""
+    if [[ -f .env ]]; then
+      env_ver="$(grep -E '^MCAST_VERSION=' .env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"'\'' ' || true)"
+    fi
+    if [[ -n "$env_ver" ]]; then
+      export MCAST_VERSION="$env_ver"
+    else
+      local running_img
+      running_img="$(docker inspect -f '{{.Config.Image}}' mcast 2>/dev/null || true)"
+      if [[ "$running_img" == *:* ]]; then
+        export MCAST_VERSION="${running_img##*:}"
+        if [[ -f .env ]]; then
+          .env --file .env set MCAST_VERSION="$MCAST_VERSION" 2>/dev/null || true
+        fi
+      fi
+    fi
   fi
 
   local az_running=0
@@ -1652,9 +1727,9 @@ cutover() {
   fi
 
   if [[ "$az_running" -eq 1 ]]; then
-    echo "[ATENÇÃO] O container 'azuracast' ainda está em execução nas portas oficiais (80/443/8000)."
-    if ! ask "Confirma parar o container 'azuracast' agora para promover o MCast para as portas oficiais?" N; then
-      echo "Cutover cancelado. Nenhuma alteração foi feita no AzuraCast nem no MCast."
+    cutover_msg az_running_warn
+    if ! ask "$(cutover_msg az_stop_prompt)" N; then
+      cutover_msg cancelled
       exit 0
     fi
   fi
@@ -1694,7 +1769,7 @@ cutover() {
     az_stopped_by_cutover=1
   fi
 
-  echo "Desativando compose de staging (preservando todos os volumes)..."
+  cutover_msg stopping_staging
   if ! dc -f docker-compose.staging.yml down; then
     echo "[ERRO] Falha ao desativar o compose de staging."
     local rb_down_ok=1
@@ -1715,14 +1790,14 @@ cutover() {
     exit 1
   fi
 
-  echo "Subindo MCast no compose oficial (porta HTTP ${official_http_port})..."
+  cutover_msg starting_official "${official_http_port}"
   local official_ok=0
-  if dc up -d && cutover_wait_mcast_healthy "$official_http_port" "$host_mig_dir" "$official_container_port"; then
+  if dc up -d --pull never && cutover_wait_mcast_healthy "$official_http_port" "$host_mig_dir" "$official_container_port"; then
     official_ok=1
   fi
 
   if [[ "$official_ok" -ne 1 ]]; then
-    echo "[ERRO] Falha ao subir/validar saúde do MCast no compose oficial. Iniciando rollback..."
+    cutover_msg official_failed
     local rollback_ok=1
     if [[ "$mcast_was_running" -eq 1 ]]; then
       if dc -f docker-compose.staging.yml up -d && cutover_wait_mcast_healthy "$staging_http_port" "$host_mig_dir" "$staging_container_port"; then
@@ -1751,7 +1826,7 @@ cutover() {
 
   rm -f docker-compose.staging.yml "${mig_dir}/.staging_mode.json"
   printf '{"completed_at":"%s","official_http_port":%s}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${official_http_port}" > "${mig_dir}/.cutover_completed.json" 2>/dev/null || true
-  echo "Cutover concluído! O MCast oficial está respondendo na porta ${official_http_port}."
+  cutover_msg done "${official_http_port}"
 }
 
 cutover-recover() {
