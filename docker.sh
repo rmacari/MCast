@@ -899,6 +899,10 @@ PY
       fi
     fi
   fi
+  if [[ -n "${STAGING_COMPOSE:-}" ]]; then
+    echo ""
+    echo "MCast staging is ready. Visit ${PUBLIC_URL}/"
+  fi
   exit 0
 }
 
