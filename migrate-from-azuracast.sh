@@ -23,7 +23,75 @@ SSH_PORT="${SSH_PORT:-22}"
 REMOTE_SUDO="${REMOTE_SUDO:-0}"
 DRY_RUN="${DRY_RUN:-0}"
 
-die() { echo "ERRO: $*" >&2; exit 1; }
+mig_lang() {
+  local raw="${MCAST_INSTALL_LANG:-${MCAST_LOCALE:-}}"
+  if [[ -z "$raw" && -f azuracast.env ]]; then
+    raw="$(grep -E '^LANG=' azuracast.env 2>/dev/null | head -n 1 | cut -d= -f2- | tr -d '"'\'' ' || true)"
+  fi
+  raw="${raw:-${LANG:-en}}"
+  raw="$(printf '%s' "$raw" | tr '[:upper:]' '[:lower:]')"
+  case "$raw" in
+    pt*) echo "pt" ;;
+    es*) echo "es" ;;
+    *) echo "en" ;;
+  esac
+}
+
+mig_msg() {
+  local key="$1"
+  local lang
+  lang="$(mig_lang)"
+  case "${lang}:${key}" in
+    pt:err_prefix) echo "ERRO:" ;;
+    es:err_prefix) echo "ERROR:" ;;
+    en:err_prefix) echo "ERROR:" ;;
+    pt:remote_mode) echo "Modo REMOTO ativado: puxando dados de ${2:-} (container: ${3:-})" ;;
+    es:remote_mode) echo "Modo REMOTO activado: obteniendo datos de ${2:-} (contenedor: ${3:-})" ;;
+    en:remote_mode) echo "REMOTE mode enabled: pulling data from ${2:-} (container: ${3:-})" ;;
+    pt:local_mode) echo "Modo LOCAL ativado: puxando dados do container ${2:-} neste servidor" ;;
+    es:local_mode) echo "Modo LOCAL activado: obteniendo datos del contenedor ${2:-} en este servidor" ;;
+    en:local_mode) echo "LOCAL mode enabled: pulling data from container ${2:-} on this server" ;;
+    pt:detected_stations) echo "Estações detectadas para migração (${2:-0}): ${3:-}" ;;
+    es:detected_stations) echo "Emisoras detectadas para migración (${2:-0}): ${3:-}" ;;
+    en:detected_stations) echo "Stations detected for migration (${2:-0}): ${3:-}" ;;
+    pt:exporting_db) mig_msg exporting_db ;;
+    es:exporting_db) echo "Exportando base de datos de AzuraCast (solo SQL, ligero)..." ;;
+    en:exporting_db) echo "Exporting AzuraCast database (SQL only, lightweight)..." ;;
+    pt:migrating_station) echo "Migrando estação: ${2:-} -> ${3:-}" ;;
+    es:migrating_station) echo "Migrando emisora: ${2:-} -> ${3:-}" ;;
+    en:migrating_station) echo "Migrating station: ${2:-} -> ${3:-}" ;;
+    pt:copying_media) echo "Copiando mídia, podcasts e capas..." ;;
+    es:copying_media) echo "Copiando archivos de audio, podcasts y portadas..." ;;
+    en:copying_media) echo "Copying media, podcasts, and cover art..." ;;
+    pt:dry_run_skip_copy) echo "Dry-run: pulando cópia de arquivos para ${2:-}." ;;
+    es:dry_run_skip_copy) echo "Dry-run: omitiendo copia de archivos para ${2:-}." ;;
+    en:dry_run_skip_copy) echo "Dry-run: skipping file copy for ${2:-}." ;;
+    pt:dry_run_no_exec) echo "Dry-run: não enviarei execute." ;;
+    es:dry_run_no_exec) echo "Dry-run: no se enviará execute." ;;
+    en:dry_run_no_exec) echo "Dry-run: skipping execute flag." ;;
+    pt:job_created) echo "Job criado para ${2:-}: ${3:-}" ;;
+    es:job_created) echo "Trabajo creado para ${2:-}: ${3:-}" ;;
+    en:job_created) echo "Job created for ${2:-}: ${3:-}" ;;
+    pt:waiting_job) echo "Aguardando job ${2:-} (${3:-})..." ;;
+    es:waiting_job) echo "Esperando trabajo ${2:-} (${3:-})..." ;;
+    en:waiting_job) echo "Waiting for job ${2:-} (${3:-})..." ;;
+    pt:station_done) echo "Migração de ${2:-} concluída." ;;
+    es:station_done) echo "Migración de ${2:-} completada." ;;
+    en:station_done) echo "Migration of ${2:-} completed." ;;
+    pt:station_failed) echo "Migração de ${2:-} falhou." ;;
+    es:station_failed) echo "La migración de ${2:-} falló." ;;
+    en:station_failed) echo "Migration of ${2:-} failed." ;;
+    pt:all_done) echo "Todas as estações (${2:-0}) foram migradas com sucesso." ;;
+    es:all_done) echo "Todas las emisoras (${2:-0}) fueron migradas con éxito." ;;
+    en:all_done) echo "All stations (${2:-0}) were migrated successfully." ;;
+    pt:no_job) echo "o wizard não retornou um job para ${2:-} (HTTP ${3:-000}: ${4:-sem corpo})" ;;
+    es:no_job) echo "el asistente no devolvió un trabajo para ${2:-} (HTTP ${3:-000}: ${4:-sin respuesta})" ;;
+    en:no_job) echo "the migration wizard did not return a job for ${2:-} (HTTP ${3:-000}: ${4:-empty body})" ;;
+    *) echo "$key" ;;
+  esac
+}
+
+die() { echo "$(mig_msg err_prefix) $*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null || die "comando ausente: $1"; }
 
 validate_short_name() {
@@ -109,9 +177,9 @@ run_src_db_exec() {
 if [[ -n "$REMOTE_HOST" ]]; then
   need ssh
   need rsync
-  echo "Modo REMOTO ativado: puxando dados de $REMOTE_HOST (container: $SOURCE_CONTAINER)"
+  mig_msg remote_mode "$REMOTE_HOST" "$SOURCE_CONTAINER"
 else
-  echo "Modo LOCAL ativado: puxando dados do container $SOURCE_CONTAINER neste servidor"
+  mig_msg local_mode "$SOURCE_CONTAINER"
 fi
 
 run_src_docker inspect "$SOURCE_CONTAINER" >/dev/null 2>&1 || die "container AzuraCast '$SOURCE_CONTAINER' não encontrado"
@@ -140,12 +208,12 @@ else
   done < <(run_src_db_exec "$SOURCE_CONTAINER" mariadb -u "$DB_USER" -N -e "SELECT short_name FROM \`${DB_NAME}\`.station ORDER BY id;")
 fi
 [[ ${#STATIONS[@]} -gt 0 ]] || die "nenhuma estação encontrada no AzuraCast"
-echo "Estações detectadas para migração (${#STATIONS[@]}): ${STATIONS[*]}"
+mig_msg detected_stations "${#STATIONS[@]}" "${STATIONS[*]}"
 
 TMP=$(mktemp -d /tmp/mcast-migrate.XXXXXX)
 trap 'rm -rf "$TMP"' EXIT
 
-echo "Exportando banco do AzuraCast (somente SQL, leve)..."
+mig_msg exporting_db
 run_src_db_exec "$SOURCE_CONTAINER" mariadb-dump -u "$DB_USER" --single-transaction --routines --triggers "$DB_NAME" > "$TMP/dump.sql"
 
 python3 - "$TMP" <<'PY'
@@ -177,7 +245,7 @@ for SRC_SHORT in "${STATIONS[@]}"; do
   DST_SHORT="${TARGET_STATION:-$SRC_SHORT}"
   validate_short_name "DST_SHORT" "$DST_SHORT"
   echo "============================================================"
-  echo "Migrando estação: $SRC_SHORT -> $DST_SHORT"
+  mig_msg migrating_station "$SRC_SHORT" "$DST_SHORT"
   echo "============================================================"
 
   if [[ "$DRY_RUN" != "1" ]]; then
@@ -185,13 +253,13 @@ for SRC_SHORT in "${STATIONS[@]}"; do
       assert_under_root "$SRC_STATIONS_ROOT" "$SRC_STATIONS_ROOT/$SRC_SHORT" "SRC_SHORT"
     fi
     assert_under_root "$DST_STATIONS_ROOT" "$DST_STATIONS_ROOT/$DST_SHORT" "DST_SHORT"
-    echo "Copiando mídia, podcasts e capas..."
+    mig_msg copying_media
     sync_dir "$SRC_STATIONS_ROOT/$SRC_SHORT/media" "$DST_STATIONS_ROOT/$DST_SHORT/media"
     sync_dir "$SRC_STATIONS_ROOT/$SRC_SHORT/podcasts" "$DST_STATIONS_ROOT/$DST_SHORT/podcasts"
     sync_dir "$SRC_STATIONS_ROOT/$SRC_SHORT/album_art" "$DST_STATIONS_ROOT/$DST_SHORT/album_art"
     docker exec "$MCAST_CONTAINER" chown -R azuracast:azuracast "/var/azuracast/stations/$DST_SHORT" 2>/dev/null || true
   else
-    echo "Dry-run: pulando cópia de arquivos para $DST_SHORT."
+    mig_msg dry_run_skip_copy "$DST_SHORT"
   fi
 
   AUTH_CFG="$TMP/curl-auth.cfg"
@@ -207,7 +275,7 @@ for SRC_SHORT in "${STATIONS[@]}"; do
     -F "import_history=1"
   )
   if [[ "$DRY_RUN" == "1" ]]; then
-    echo "Dry-run: não enviarei execute."
+    mig_msg dry_run_no_exec
   else
     ARGS+=(-F "execute=1")
   fi
@@ -225,27 +293,27 @@ for SRC_SHORT in "${STATIONS[@]}"; do
   LOCATION=$(tr -d '\r' < "$RESP_HEADERS" | sed -n 's/^Location: //Ip' | head -1)
   if [[ -z "$LOCATION" ]]; then
     BODY_PREVIEW=$(sed -E 's/<[^>]+>/ /g' "$RESP_BODY" 2>/dev/null | tr -s '[:space:]' ' ' | head -c 260)
-    die "o wizard não retornou um job para $SRC_SHORT (HTTP ${HTTP_CODE:-000}: ${BODY_PREVIEW:-sem corpo})"
+    die "$(mig_msg no_job "$SRC_SHORT" "${HTTP_CODE:-000}" "${BODY_PREVIEW:-}")"
   fi
   JOB=$(printf '%s' "$LOCATION" | sed -E 's/.*job=([a-f0-9]+).*/\1/')
-  echo "Job criado para $SRC_SHORT: $JOB"
+  mig_msg job_created "$SRC_SHORT" "$JOB"
 
   while true; do
     sleep 5
     PAGE=$(curl -s -b "$COOKIE_JAR" "$MCAST_URL/migrate?job=$JOB" --max-time 30)
     if printf '%s' "$PAGE" | grep -q 'Status: <strong>done'; then
-      echo "Migração de $SRC_SHORT concluída."
+      mig_msg station_done "$SRC_SHORT"
       printf '%s' "$PAGE" | sed -n 's/.*<pre class="out">\(.*\)<\/pre>.*/\1/p' | head -c 4000
       echo ""
       break
     fi
     if printf '%s' "$PAGE" | grep -q 'Status: <strong>failed'; then
-      echo "Migração de $SRC_SHORT falhou." >&2
+      mig_msg station_failed "$SRC_SHORT" >&2
       printf '%s' "$PAGE" | sed -n 's/.*<pre class="out">\(.*\)<\/pre>.*/\1/p' | head -c 4000 >&2
       exit 1
     fi
-    echo "Aguardando job $JOB ($SRC_SHORT)..."
+    mig_msg waiting_job "$JOB" "$SRC_SHORT"
   done
 done
 
-echo "Todas as estações (${#STATIONS[@]}) foram migradas com sucesso."
+mig_msg all_done "${#STATIONS[@]}"
