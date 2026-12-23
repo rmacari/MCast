@@ -3326,6 +3326,20 @@
         "Error publishing website": "Error al publicar el sitio",
         "Host": "Host",
         "No stations found.": "No se encontraron emisoras.",
-        "No mount points configured for this station.": "No hay puntos de montaje configurados en esta emisora."
+        "No mount points configured for this station.": "No hay puntos de montaje configurados en esta emisora.",
+        "Migration validated — ready for cutover": "Migración validada — listo para cutover",
+        "Migration in validation": "Migración en validación",
+        "Pending checks before running cutover:": "Verificaciones pendientes antes de ejecutar el cutover:",
+        "I have confirmed the stations, playlists, mount points, and live audio on staging.": "He confirmado las emisoras, listas de reproducción, puntos de montaje y el audio en vivo en staging.",
+        "After confirming the data and station operation, run on the server:": "Tras confirmar los datos y el funcionamiento de la emisora, ejecuta en el servidor:",
+        "Copy command": "Copiar comando",
+        "Refresh checks": "Actualizar verificaciones",
+        "Cutover completed successfully.": "Cutover completado con éxito.",
+        "MCast is now running on the official server ports.": "MCast ya está funcionando en los puertos oficiales del servidor.",
+        "No stations migrated yet.": "Aún no se ha migrado ninguna emisora.",
+        "Migrated station(s) are disabled.": "Las emisoras migradas están desactivadas.",
+        "Media files or playlist links are missing.": "Faltan archivos de medios o vínculos de listas de reproducción.",
+        "No mount points configured on migrated station(s).": "No hay puntos de montaje configurados en las emisoras migradas.",
+        "AutoDJ or song queue is not active yet.": "El AutoDJ o la cola de canciones aún no está activa."
     }
 }

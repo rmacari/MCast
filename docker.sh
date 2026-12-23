@@ -774,6 +774,8 @@ PY
       echo "[ERROR] Failed to start MCast in staging mode (exit code ${up_rc}). Aborting before Stereo Tool/migration."
       exit "$up_rc"
     fi
+    printf '{"staging":true,"http_port":%s,"stream_port":%s,"created_at":"%s"}\n' "${MCAST_HTTP}" "${MCAST_STREAM}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > ./migrations/.staging_mode.json 2>/dev/null || true
+    rm -f ./migrations/.cutover_completed.json 2>/dev/null || true
   else
     local up_rc=0
     dc up -d || up_rc=$?
@@ -1747,7 +1749,8 @@ cutover() {
     exit 1
   fi
 
-  rm -f docker-compose.staging.yml
+  rm -f docker-compose.staging.yml "${mig_dir}/.staging_mode.json"
+  printf '{"completed_at":"%s","official_http_port":%s}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${official_http_port}" > "${mig_dir}/.cutover_completed.json" 2>/dev/null || true
   echo "Cutover concluído! O MCast oficial está respondendo na porta ${official_http_port}."
 }
 

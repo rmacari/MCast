@@ -12824,3 +12824,45 @@ msgstr "No se encontraron emisoras."
 
 msgid "No mount points configured for this station."
 msgstr "No hay puntos de montaje configurados en esta emisora."
+
+msgid "Migration validated — ready for cutover"
+msgstr "Migración validada — listo para cutover"
+
+msgid "Migration in validation"
+msgstr "Migración en validación"
+
+msgid "Pending checks before running cutover:"
+msgstr "Verificaciones pendientes antes de ejecutar el cutover:"
+
+msgid "I have confirmed the stations, playlists, mount points, and live audio on staging."
+msgstr "He confirmado las emisoras, listas de reproducción, puntos de montaje y el audio en vivo en staging."
+
+msgid "After confirming the data and station operation, run on the server:"
+msgstr "Tras confirmar los datos y el funcionamiento de la emisora, ejecuta en el servidor:"
+
+msgid "Copy command"
+msgstr "Copiar comando"
+
+msgid "Refresh checks"
+msgstr "Actualizar verificaciones"
+
+msgid "Cutover completed successfully."
+msgstr "Cutover completado con éxito."
+
+msgid "MCast is now running on the official server ports."
+msgstr "MCast ya está funcionando en los puertos oficiales del servidor."
+
+msgid "No stations migrated yet."
+msgstr "Aún no se ha migrado ninguna emisora."
+
+msgid "Migrated station(s) are disabled."
+msgstr "Las emisoras migradas están desactivadas."
+
+msgid "Media files or playlist links are missing."
+msgstr "Faltan archivos de medios o vínculos de listas de reproducción."
+
+msgid "No mount points configured on migrated station(s)."
+msgstr "No hay puntos de montaje configurados en las emisoras migradas."
+
+msgid "AutoDJ or song queue is not active yet."
+msgstr "El AutoDJ o la cola de canciones aún no está activa."
