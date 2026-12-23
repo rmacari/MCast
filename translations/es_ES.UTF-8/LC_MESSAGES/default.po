@@ -12818,3 +12818,9 @@ msgstr "Error al publicar el sitio"
 
 msgid "Host"
 msgstr "Host"
+
+msgid "No stations found."
+msgstr "No se encontraron emisoras."
+
+msgid "No mount points configured for this station."
+msgstr "No hay puntos de montaje configurados en esta emisora."

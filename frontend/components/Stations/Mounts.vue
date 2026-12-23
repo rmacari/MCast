@@ -40,7 +40,7 @@
             </div>
 
             <div v-else-if="mounts.length === 0" class="text-center py-5 text-body-secondary">
-                <p class="mb-2">{{ $gettext('Nenhum ponto de montagem configurado nesta estação.') }}</p>
+                <p class="mb-2">{{ $gettext('No mount points configured for this station.') }}</p>
                 <add-button :text="$gettext('Add Mount Point')" @click="doCreate" />
             </div>
 

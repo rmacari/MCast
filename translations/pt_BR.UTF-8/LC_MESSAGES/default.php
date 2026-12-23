@@ -2159,6 +2159,8 @@ Para adicionar um novo horário agendado, clique no botão abaixo.',
       'Website published successfully.' => 'Site publicado com sucesso.',
       'Website published!' => 'Site publicado!',
       'Error publishing website' => 'Erro ao publicar site',
+      'No stations found.' => 'Nenhuma estação encontrada.',
+      'No mount points configured for this station.' => 'Nenhum ponto de montagem configurado nesta estação.',
     ),
   ),
 );

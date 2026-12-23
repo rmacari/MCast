@@ -15463,3 +15463,9 @@ msgstr "Erro ao publicar site"
 
 msgid "Host"
 msgstr "Host"
+
+msgid "No stations found."
+msgstr "Nenhuma estação encontrada."
+
+msgid "No mount points configured for this station."
+msgstr "Nenhum ponto de montagem configurado nesta estação."

@@ -485,6 +485,39 @@ final class AzuraCastInspectCommand extends CommandAbstract
                 }
             }
 
+            if ($this->tableExists($source, 'station_mounts')) {
+                $existingMounts = [];
+                foreach ($this->em->getRepository(\App\Entity\StationMount::class)->findBy(['station' => $target]) as $emount) {
+                    $existingMounts[(string)$emount->name] = $emount;
+                }
+                $mStmt = $source->prepare('SELECT * FROM station_mounts WHERE station_id = ? ORDER BY id ASC');
+                $mStmt->execute([$stationId]);
+                $counts['mounts'] = 0;
+                while ($row = $mStmt->fetch()) {
+                    $mountName = trim((string)($row['name'] ?? '/radio.mp3')) ?: '/radio.mp3';
+                    $mount = $existingMounts[$mountName] ?? new \App\Entity\StationMount($target);
+                    $mount->name = $mountName;
+                    if (array_key_exists('display_name', $row)) {
+                        $mount->display_name = $row['display_name'] !== null ? (string)$row['display_name'] : null;
+                    }
+                    $mount->is_default = (bool)($row['is_default'] ?? false);
+                    $mount->enable_autodj = (bool)($row['enable_autodj'] ?? true);
+                    $fmt = \App\Radio\Enums\StreamFormats::tryFrom((string)($row['autodj_format'] ?? 'mp3'))
+                        ?? \App\Radio\Enums\StreamFormats::Mp3;
+                    $mount->autodj_format = $fmt;
+                    $mount->autodj_bitrate = (int)($row['autodj_bitrate'] ?? 128) ?: 128;
+                    if (array_key_exists('is_public', $row)) {
+                        $mount->is_public = (bool)$row['is_public'];
+                    }
+                    if (array_key_exists('is_visible_on_public_pages', $row)) {
+                        $mount->is_visible_on_public_pages = (bool)$row['is_visible_on_public_pages'];
+                    }
+                    $this->em->persist($mount);
+                    $existingMounts[$mountName] = $mount;
+                    $counts['mounts']++;
+                }
+            }
+
             $this->em->flush();
 
             if ($this->tableExists($source, 'podcast')) {

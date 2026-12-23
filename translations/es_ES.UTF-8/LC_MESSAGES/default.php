@@ -2111,6 +2111,8 @@
       'Website published successfully.' => 'Sitio publicado con éxito.',
       'Website published!' => '¡Sitio publicado!',
       'Error publishing website' => 'Error al publicar el sitio',
+      'No stations found.' => 'No se encontraron emisoras.',
+      'No mount points configured for this station.' => 'No hay puntos de montaje configurados en esta emisora.',
     ),
   ),
 );
