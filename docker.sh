@@ -589,6 +589,11 @@ install() {
     mv docker-compose.new.yml docker-compose.yml
   fi
 
+  # Avoid global container_name collision with an existing AzuraCast updater container.
+  if [[ -f docker-compose.yml ]] && grep -q 'container_name: azuracast_updater' docker-compose.yml; then
+    sed -i.bak 's/container_name: azuracast_updater/container_name: mcast_updater/g' docker-compose.yml && rm -f docker-compose.yml.bak
+  fi
+
   # Detect existing AzuraCast container BEFORE running Compose / creating volumes / touching DB.
   HAS_AZURACAST=0
   HAS_AZURACAST_RUNNING=0
