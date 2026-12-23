@@ -84,6 +84,12 @@ mig_msg() {
     pt:all_done) echo "Todas as estações (${2:-0}) foram migradas com sucesso." ;;
     es:all_done) echo "Todas las emisoras (${2:-0}) fueron migradas con éxito." ;;
     en:all_done) echo "All stations (${2:-0}) were migrated successfully." ;;
+    pt:skipping_done) echo "Pulando estação ${2:-} (já migrada com sucesso anteriormente)." ;;
+    es:skipping_done) echo "Omitiendo emisora ${2:-} (ya migrada con éxito anteriormente)." ;;
+    en:skipping_done) echo "Skipping station ${2:-} (already migrated successfully)." ;;
+    pt:no_origin_id) echo "[AVISO] Identificador da instância de origem ausente; a retomada automática não conseguirá reconhecer estações já concluídas." ;;
+    es:no_origin_id) echo "[AVISO] Falta el identificador de la instancia de origen; la reanudación automática no podrá reconocer emisoras ya completadas." ;;
+    en:no_origin_id) echo "[WARN] Source instance identifier is missing; automatic resume cannot recognize previously completed stations." ;;
     pt:no_job) echo "o wizard não retornou um job para ${2:-} (HTTP ${3:-000}: ${4:-sem corpo})" ;;
     es:no_job) echo "el asistente no devolvió un trabajo para ${2:-} (HTTP ${3:-000}: ${4:-sin respuesta})" ;;
     en:no_job) echo "the migration wizard did not return a job for ${2:-} (HTTP ${3:-000}: ${4:-empty body})" ;;
@@ -240,10 +246,97 @@ sync_dir() {
   fi
 }
 
+# Derive a non-empty origin instance fingerprint (missing app_unique_identifier never matches as shared identity).
+SRC_APP_UID="$(run_src_db_exec "$SOURCE_CONTAINER" mariadb -u "$DB_USER" -N -e "SELECT COALESCE(app_unique_identifier, '') FROM \`${DB_NAME}\`.settings LIMIT 1;" 2>/dev/null | tr -d '\r\n' || true)"
+SOURCE_FINGERPRINT=""
+if [[ -n "$SRC_APP_UID" ]]; then
+  SOURCE_FINGERPRINT="$(printf '%s|%s|%s' "${REMOTE_HOST:-local}" "$SOURCE_CONTAINER" "$SRC_APP_UID" | sha256sum | awk '{print $1}')"
+else
+  mig_msg no_origin_id
+fi
+
+# Clear any previous full-set completion marker before starting/resuming a migration run.
+if [[ "$DRY_RUN" != "1" ]]; then
+  docker exec "$MCAST_CONTAINER" rm -f /var/azuracast/migrations/.migration_completed.json 2>/dev/null || true
+fi
+
+station_already_migrated() {
+  local src_short="$1"
+  local target_short="$2"
+  [[ -n "${SOURCE_FINGERPRINT:-}" ]] || return 1
+  docker exec "$MCAST_CONTAINER" php -r '
+    require "/var/azuracast/www/vendor/autoload.php";
+    $fp = $argv[1];
+    $src = $argv[2];
+    $target = $argv[3];
+    $marker = "/var/azuracast/migrations/.station_done_" . $target . ".json";
+    if ($fp === "" || !is_file($marker)) {
+        exit(1);
+    }
+    $d = json_decode((string)@file_get_contents($marker), true);
+    if (
+        !is_array($d)
+        || ($d["source_fingerprint"] ?? "") !== $fp
+        || ($d["source_station"] ?? "") !== $src
+        || ($d["target_station"] ?? "") !== $target
+        || (int)($d["target_station_id"] ?? 0) <= 0
+    ) {
+        exit(1);
+    }
+    // Verify the exact target Station entity (same ID and short_name) still exists in MCast DB.
+    $di = App\AppFactory::createApp()->getContainer();
+    $em = $di->get(Doctrine\ORM\EntityManagerInterface::class);
+    $st = $em->find(App\Entity\Station::class, (int)$d["target_station_id"]);
+    if (!$st instanceof App\Entity\Station || $st->short_name !== $target) {
+        exit(1);
+    }
+    exit(0);
+  ' -- "$SOURCE_FINGERPRINT" "$src_short" "$target_short" 2>/dev/null
+}
+
+write_station_done_marker() {
+  local src_short="$1"
+  local target_short="$2"
+  local job_id="$3"
+  [[ -n "${SOURCE_FINGERPRINT:-}" ]] || return 0
+  docker exec "$MCAST_CONTAINER" php -r '
+    require "/var/azuracast/www/vendor/autoload.php";
+    $fp = $argv[1];
+    $src = $argv[2];
+    $target = $argv[3];
+    $job = $argv[4];
+    $di = App\AppFactory::createApp()->getContainer();
+    $em = $di->get(Doctrine\ORM\EntityManagerInterface::class);
+    $st = $em->getRepository(App\Entity\Station::class)->findOneBy(["short_name" => $target]);
+    if (!$st instanceof App\Entity\Station || (int)$st->id <= 0) {
+        exit(0);
+    }
+    $payload = json_encode([
+        "source_fingerprint" => $fp,
+        "source_station" => $src,
+        "target_station" => $target,
+        "target_station_id" => (int)$st->id,
+        "job_id" => $job,
+        "completed_at" => gmdate("Y-m-d\TH:i:s\Z"),
+    ], JSON_UNESCAPED_SLASHES) . "\n";
+    $dst = "/var/azuracast/migrations/.station_done_" . $target . ".json";
+    $tmp = $dst . ".tmp." . getmypid();
+    if (file_put_contents($tmp, $payload) !== false) {
+        @chown($tmp, "azuracast");
+        @chmod($tmp, 0644);
+        @rename($tmp, $dst);
+    }
+  ' -- "$SOURCE_FINGERPRINT" "$src_short" "$target_short" "$job_id" 2>/dev/null || true
+}
+
 for SRC_SHORT in "${STATIONS[@]}"; do
   validate_short_name "SRC_SHORT" "$SRC_SHORT"
   DST_SHORT="${TARGET_STATION:-$SRC_SHORT}"
   validate_short_name "DST_SHORT" "$DST_SHORT"
+  if [[ "$DRY_RUN" != "1" ]] && station_already_migrated "$SRC_SHORT" "$DST_SHORT"; then
+    mig_msg skipping_done "$DST_SHORT"
+    continue
+  fi
   echo "============================================================"
   mig_msg migrating_station "$SRC_SHORT" "$DST_SHORT"
   echo "============================================================"
@@ -289,19 +382,26 @@ for SRC_SHORT in "${STATIONS[@]}"; do
 
   RESP_HEADERS="$TMP/resp_headers.txt"
   RESP_BODY="$TMP/resp_body.txt"
+  rm -f "$RESP_HEADERS" "$RESP_BODY"
   HTTP_CODE=$(curl -sS -c "$COOKIE_JAR" "${ARGS[@]}" -D "$RESP_HEADERS" -o "$RESP_BODY" -w '%{http_code}' --max-time 7200 || true)
-  LOCATION=$(tr -d '\r' < "$RESP_HEADERS" | sed -n 's/^Location: //Ip' | head -1)
-  if [[ -z "$LOCATION" ]]; then
+  LOCATION=""
+  if [[ -f "$RESP_HEADERS" ]]; then
+    LOCATION=$(tr -d '\r' < "$RESP_HEADERS" | sed -n 's/^Location: //Ip' | head -1)
+  fi
+  JOB=$(printf '%s' "$LOCATION" | sed -nE 's/.*job=([a-f0-9]+).*/\1/p')
+  if [[ -z "$LOCATION" || -z "$JOB" || ! "$HTTP_CODE" =~ ^(200|301|302|303|307|308)$ ]]; then
     BODY_PREVIEW=$(sed -E 's/<[^>]+>/ /g' "$RESP_BODY" 2>/dev/null | tr -s '[:space:]' ' ' | head -c 260)
     die "$(mig_msg no_job "$SRC_SHORT" "${HTTP_CODE:-000}" "${BODY_PREVIEW:-}")"
   fi
-  JOB=$(printf '%s' "$LOCATION" | sed -E 's/.*job=([a-f0-9]+).*/\1/')
   mig_msg job_created "$SRC_SHORT" "$JOB"
 
   while true; do
     sleep 5
     PAGE=$(curl -s -b "$COOKIE_JAR" "$MCAST_URL/migrate?job=$JOB" --max-time 30)
     if printf '%s' "$PAGE" | grep -q 'Status: <strong>done'; then
+      if [[ "$DRY_RUN" != "1" ]]; then
+        write_station_done_marker "$SRC_SHORT" "$DST_SHORT" "$JOB"
+      fi
       mig_msg station_done "$SRC_SHORT"
       printf '%s' "$PAGE" | sed -n 's/.*<pre class="out">\(.*\)<\/pre>.*/\1/p' | head -c 4000
       echo ""
@@ -316,4 +416,14 @@ for SRC_SHORT in "${STATIONS[@]}"; do
   done
 done
 
+if [[ "$DRY_RUN" != "1" ]]; then
+  docker exec "$MCAST_CONTAINER" sh -c '
+    set -e
+    tmp="/var/azuracast/migrations/.migration_completed.json.tmp.$$"
+    printf "{\"completed_at\":\"%s\",\"stations_count\":%d}\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "'"${#STATIONS[@]}"'" > "$tmp"
+    chown azuracast:azuracast "$tmp" 2>/dev/null || true
+    chmod 644 "$tmp" 2>/dev/null || true
+    mv -f "$tmp" /var/azuracast/migrations/.migration_completed.json
+  ' 2>/dev/null || true
+fi
 mig_msg all_done "${#STATIONS[@]}"

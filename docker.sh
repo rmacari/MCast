@@ -1445,7 +1445,7 @@ migrate-azuracast() {
 
   local mig_lang
   mig_lang="$(cutover_lang)"
-  if [[ -f docker-compose.staging.yml ]] && grep -lE '"status"[[:space:]]*:[[:space:]]*"done"' ./migrations/*/job.json 2>/dev/null | head -n 1 | grep -q .; then
+  if [[ -f docker-compose.staging.yml && -f ./migrations/.migration_completed.json ]]; then
     echo ""
     case "$mig_lang" in
       pt)
