@@ -1066,9 +1066,21 @@ final class AzuraCastInspectCommand extends CommandAbstract
     /** @return array{0: string, 1: list<int>} */
     private function mediaWhere(PDO $db, int $stationId): array
     {
-        return $this->hasColumn($db, 'station_media', 'station_id')
-            ? ['station_id = ?', [$stationId]]
-            : ['1 = 1', []];
+        if ($this->hasColumn($db, 'station_media', 'station_id')) {
+            return ['station_id = ?', [$stationId]];
+        }
+        if (
+            $this->hasColumn($db, 'station_media', 'storage_location_id')
+            && $this->hasColumn($db, 'station', 'media_storage_location_id')
+        ) {
+            $stmt = $db->prepare('SELECT media_storage_location_id FROM station WHERE id = ? LIMIT 1');
+            $stmt->execute([$stationId]);
+            $slId = (int)$stmt->fetchColumn();
+            if ($slId > 0) {
+                return ['storage_location_id = ?', [$slId]];
+            }
+        }
+        return ['1 = 1', []];
     }
 
     private function countMedia(PDO $db, int $stationId): int
