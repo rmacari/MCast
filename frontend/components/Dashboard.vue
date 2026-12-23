@@ -123,7 +123,7 @@
                                 v-if="filteredStations.length === 0"
                                 class="text-center py-4 text-muted small"
                             >
-                                {{ $gettext('Nenhuma estação encontrada.') }}
+                                {{ $gettext('No stations found.') }}
                             </div>
 
                             <div

@@ -272,7 +272,7 @@ final class AzuraCastInspectCommand extends CommandAbstract
         $station->name = $shortName;
         $station->short_name = $shortName;
         $station->timezone = 'America/Sao_Paulo';
-        $station->is_enabled = false;
+        $station->is_enabled = true;
         $station->ensureDirectoriesExist();
         foreach ([$station->media_storage_location, $station->recordings_storage_location, $station->podcasts_storage_location] as $storageLocation) {
             $this->em->persist($storageLocation);
