@@ -1443,16 +1443,71 @@ migrate-azuracast() {
     return
   fi
 
-  echo ""
-  echo "=== Migração AzuraCast -> MCast ==="
-  if docker inspect azuracast >/dev/null 2>&1; then
-    echo "1) Migrar do AzuraCast LOCAL (detectado neste servidor)"
-  else
-    echo "1) Migrar do AzuraCast LOCAL (mesmo servidor)"
+  local mig_lang
+  mig_lang="$(cutover_lang)"
+  if [[ -f docker-compose.staging.yml ]] && grep -lE '"status"[[:space:]]*:[[:space:]]*"done"' ./migrations/*/job.json 2>/dev/null | head -n 1 | grep -q .; then
+    echo ""
+    case "$mig_lang" in
+      pt)
+        echo "[INFO] Uma migração já foi concluída neste ambiente de staging."
+        echo "       Valide o painel e o áudio no staging e depois execute: ./docker.sh cutover"
+        if ! ask "Deseja realmente abrir o menu de migração novamente?" N; then
+          return 0
+        fi
+        ;;
+      es)
+        echo "[INFO] Ya se completó una migración en este entorno de staging."
+        echo "       Valida el panel y el audio en staging y luego ejecuta: ./docker.sh cutover"
+        if ! ask "¿Realmente deseas abrir el menú de migración nuevamente?" N; then
+          return 0
+        fi
+        ;;
+      *)
+        echo "[INFO] A migration has already completed in this staging environment."
+        echo "       Validate the panel and audio in staging, then run: ./docker.sh cutover"
+        if ! ask "Do you really want to open the migration menu again?" N; then
+          return 0
+        fi
+        ;;
+    esac
   fi
-  echo "2) Migrar de OUTRO servidor AzuraCast (remoto via SSH + rsync)"
-  echo "3) Migrar pelo navegador (Wizard Web /migrate com backup .zip)"
-  read -r -p "Escolha uma opção [1-3]: " MIG_CHOICE
+
+  echo ""
+  case "$mig_lang" in
+    pt)
+      echo "=== Migração AzuraCast -> MCast ==="
+      if docker inspect azuracast >/dev/null 2>&1; then
+        echo "1) Migrar do AzuraCast LOCAL (detectado neste servidor)"
+      else
+        echo "1) Migrar do AzuraCast LOCAL (mesmo servidor)"
+      fi
+      echo "2) Migrar de OUTRO servidor AzuraCast (remoto via SSH + rsync)"
+      echo "3) Migrar pelo navegador (Wizard Web /migrate com backup .zip)"
+      read -r -p "Escolha uma opção [1-3]: " MIG_CHOICE
+      ;;
+    es)
+      echo "=== Migración AzuraCast -> MCast ==="
+      if docker inspect azuracast >/dev/null 2>&1; then
+        echo "1) Migrar desde AzuraCast LOCAL (detectado en este servidor)"
+      else
+        echo "1) Migrar desde AzuraCast LOCAL (mismo servidor)"
+      fi
+      echo "2) Migrar desde OTRO servidor AzuraCast (remoto vía SSH + rsync)"
+      echo "3) Migrar por navegador (Asistente Web /migrate con respaldo .zip)"
+      read -r -p "Elige una opción [1-3]: " MIG_CHOICE
+      ;;
+    *)
+      echo "=== AzuraCast -> MCast Migration ==="
+      if docker inspect azuracast >/dev/null 2>&1; then
+        echo "1) Migrate from LOCAL AzuraCast (detected on this server)"
+      else
+        echo "1) Migrate from LOCAL AzuraCast (same server)"
+      fi
+      echo "2) Migrate from ANOTHER AzuraCast server (remote via SSH + rsync)"
+      echo "3) Migrate via browser (Web Wizard /migrate with .zip backup)"
+      read -r -p "Choose an option [1-3]: " MIG_CHOICE
+      ;;
+  esac
 
   case "$MIG_CHOICE" in
     1)
