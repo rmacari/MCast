@@ -20,8 +20,9 @@ final class SiteBuilder
     /** @return array{files: int, posts: int, pages: int, dist_dir: string} */
     public function build(Station $station, string $defaultApiOrigin = ''): array
     {
-        $this->stationLang = (string)($station->backend_config->station_language ?: 'pt-BR');
+        $this->stationLang = (string)($station->backend_config->station_language ?: 'en');
         $config = $this->store->readConfig($station);
+        $config['_station_lang'] = $this->stationLang;
         $pages = array_values(array_filter(
             $this->store->readPages($station),
             static fn (array $p): bool => (bool)($p['enabled'] ?? true)
@@ -187,20 +188,22 @@ final class SiteBuilder
         @mkdir($privDir, 0775, true);
         $siteNameEsc = $this->e((string)$config['site_name']);
         $contactEmail = trim((string)($config['contact']['recipient_email'] ?? '')) ?: trim((string)($config['social']['email'] ?? '')) ?: '';
-        $privBody = '<section class="section"><div class="program-hero"><div><h1>Política de Privacidade</h1><p>Transparência sobre o uso de dados no site e nos aplicativos oficiais da ' . $siteNameEsc . '.</p></div></div>'
+        $privTitle = $this->t($this->stationLang, 'priv_title');
+        $privSub = sprintf($this->t($this->stationLang, 'priv_sub'), $siteNameEsc);
+        $privBody = '<section class="section"><div class="program-hero"><div><h1>' . $this->e($privTitle) . '</h1><p>' . $privSub . '</p></div></div>'
             . '<article class="article-wrap"><div class="article-content">'
-            . '<h2>1. Dados coletados</h2>'
-            . '<p>O aplicativo e o site da <strong>' . $siteNameEsc . '</strong> podem ser utilizados para ouvir a programação ao vivo, consultar a grade e pedir músicas sem necessidade de cadastro. Caso o ouvinte opte por criar uma conta para participar do Chat ao Vivo, coletamos apenas o <strong>e-mail</strong>, o <strong>apelido</strong> e a <strong>senha criptografada</strong> necessários para autenticação.</p>'
-            . '<h2>2. Uso das informações</h2>'
-            . '<p>Os dados informados são utilizados exclusivamente para identificar o usuário no Chat ao Vivo, personalizar o perfil (foto, cor e emoji) e garantir a moderação e segurança da comunidade. Não vendemos nem compartilhamos dados pessoais com terceiros para fins publicitários.</p>'
-            . '<h2>3. Áudio em segundo plano e permissões</h2>'
-            . '<p>Nos aplicativos iOS e Android, a permissão de reprodução de áudio em segundo plano é usada unicamente para manter a transmissão da rádio tocando com a tela bloqueada ou ao alternar de aplicativo.</p>'
-            . '<h2>4. Exclusão de conta e contato</h2>'
-            . '<p>O usuário pode solicitar a alteração ou exclusão definitiva da sua conta e dos seus dados a qualquer momento enviando uma mensagem pela página de <a href="../contato/">Contato</a> ou pelo e-mail <strong>' . $this->e($contactEmail) . '</strong>.</p>'
+            . '<h2>' . $this->t($this->stationLang, 'priv_h1') . '</h2>'
+            . '<p>' . sprintf($this->t($this->stationLang, 'priv_p1'), $siteNameEsc) . '</p>'
+            . '<h2>' . $this->t($this->stationLang, 'priv_h2') . '</h2>'
+            . '<p>' . $this->t($this->stationLang, 'priv_p2') . '</p>'
+            . '<h2>' . $this->t($this->stationLang, 'priv_h3') . '</h2>'
+            . '<p>' . $this->t($this->stationLang, 'priv_p3') . '</p>'
+            . '<h2>' . $this->t($this->stationLang, 'priv_h4') . '</h2>'
+            . '<p>' . sprintf($this->t($this->stationLang, 'priv_p4'), $this->e($contactEmail)) . '</p>'
             . '</div></article></section>';
         file_put_contents(
             $privDir . '/index.html',
-            $this->renderLayout($config, $stationId, $apiBase, '../', 'Política de Privacidade — ' . (string)$config['site_name'], 'Política de Privacidade do site e aplicativos da ' . (string)$config['site_name'], $privBody, 'privacidade')
+            $this->renderLayout($config, $stationId, $apiBase, '../', $privTitle . ' — ' . (string)$config['site_name'], strip_tags($privSub), $privBody, 'privacidade')
         );
 
         // 5a-pwa. PWA manifest + lightweight Service Worker (installable on Mac/Windows/iOS/Android)
@@ -244,8 +247,16 @@ final class SiteBuilder
                 : '';
             $shareTitle = (string)$post['title'];
             $shareUrl = ($publicUrl !== '' ? $publicUrl . '/blog/' . $slug . '/' : '');
+            $jsVoteSending = json_encode($this->t($this->stationLang, 'vote_sending'), JSON_UNESCAPED_UNICODE);
+            $jsVoteSaved = json_encode($this->t($this->stationLang, 'vote_saved'), JSON_UNESCAPED_UNICODE);
+            $jsVoteRemoved = json_encode($this->t($this->stationLang, 'vote_removed'), JSON_UNESCAPED_UNICODE);
+            $jsVoteError = json_encode($this->t($this->stationLang, 'vote_error'), JSON_UNESCAPED_UNICODE);
+            $jsLinkCopied = json_encode($this->t($this->stationLang, 'link_copied'), JSON_UNESCAPED_UNICODE);
+            $jsApprovedSuffix = json_encode($this->t($this->stationLang, 'approved_suffix'), JSON_UNESCAPED_UNICODE);
+            $jsVoteOne = json_encode($this->t($this->stationLang, 'vote_one'), JSON_UNESCAPED_UNICODE);
+            $jsVoteMany = json_encode($this->t($this->stationLang, 'vote_many'), JSON_UNESCAPED_UNICODE);
             $engageHtml = '<section class="article-engage" data-post-slug="' . $this->e($slug) . '" data-api-base="' . $this->e($apiBase) . '" data-station-id="' . $stationId . '" data-share-title="' . $this->e($shareTitle) . '" data-share-url="' . $this->e($shareUrl) . '">'
-                . '<h3 class="article-engage-title">O que você achou desta matéria?</h3>'
+                . '<h3 class="article-engage-title">' . $this->e($this->t($this->stationLang, 'blog_engage_title')) . '</h3>'
                 . '<div class="article-vote-row">'
                 . '<button type="button" class="vote-btn" data-vote="like">👍 ' . $this->t($this->stationLang, 'like') . ' · <span data-count="like">0</span></button>'
                 . '<button type="button" class="vote-btn" data-vote="dislike">👎 ' . $this->t($this->stationLang, 'dislike') . ' · <span data-count="dislike">0</span></button>'
@@ -258,10 +269,10 @@ final class SiteBuilder
                 . '<span class="article-share-label">' . $this->t($this->stationLang, 'share_article') . '</span>'
                 . '<div class="article-share-row">'
                 . '<a class="share-btn share-btn-wa" data-share="wa" target="_blank" rel="noopener">WhatsApp</a>'
-                . '<button type="button" class="share-btn" data-share="native" style="display:none;">↗ Compartilhar</button>'
+                . '<button type="button" class="share-btn" data-share="native" style="display:none;">' . $this->e($this->t($this->stationLang, 'share_native')) . '</button>'
                 . '<a class="share-btn" data-share="fb" target="_blank" rel="noopener">Facebook</a>'
                 . '<a class="share-btn" data-share="x" target="_blank" rel="noopener">X</a>'
-                . '<button type="button" class="share-btn" data-share="copy">🔗 Copiar link</button>'
+                . '<button type="button" class="share-btn" data-share="copy">' . $this->e($this->t($this->stationLang, 'copy_link')) . '</button>'
                 . '</div></div>'
                 . '<div class="article-engage-status" data-engage-status></div>'
                 . '</section>'
@@ -274,17 +285,17 @@ final class SiteBuilder
                 . 'var st=el.querySelector("[data-engage-status]"),bLike=el.querySelector("[data-vote=like]"),bDis=el.querySelector("[data-vote=dislike]");'
                 . 'function render(d){if(!d)return;el.querySelector("[data-count=like]").textContent=String(d.likes||0);el.querySelector("[data-count=dislike]").textContent=String(d.dislikes||0);'
                 . 'bLike.classList.toggle("is-active-like",d.my_vote==="like");bDis.classList.toggle("is-active-dislike",d.my_vote==="dislike");'
-                . 'var wrap=el.querySelector("[data-approval-wrap]");if((d.total||0)>0){wrap.style.display="flex";el.querySelector("[data-approval-fill]").style.width=(d.approval_pct||0)+"%";el.querySelector("[data-approval-label]").textContent=(d.approval_pct||0)+"% aprovaram ("+d.total+(d.total===1?" voto":" votos")+")";}else{wrap.style.display="none";}}'
+                . 'var wrap=el.querySelector("[data-approval-wrap]");if((d.total||0)>0){wrap.style.display="flex";el.querySelector("[data-approval-fill]").style.width=(d.approval_pct||0)+"%";el.querySelector("[data-approval-label]").textContent=(d.approval_pct||0)+' . $jsApprovedSuffix . '+d.total+(d.total===1?' . $jsVoteOne . ':' . $jsVoteMany . ');}else{wrap.style.display="none";}}'
                 . 'fetch(endpoint+"?vid="+encodeURIComponent(vid)).then(function(r){return r.ok?r.json():null;}).then(render).catch(function(){});'
-                . 'function sendVote(v){bLike.disabled=bDis.disabled=true;st.textContent="Registrando voto...";fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vote:v,vid:vid})}).then(function(r){return r.json();}).then(function(d){render(d);st.textContent=d.my_vote?"✅ Voto registrado!":"Voto removido.";}).catch(function(){st.textContent="Não foi possível registrar seu voto agora.";}).finally(function(){bLike.disabled=bDis.disabled=false;});}'
+                . 'function sendVote(v){bLike.disabled=bDis.disabled=true;st.textContent=' . $jsVoteSending . ';fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vote:v,vid:vid})}).then(function(r){return r.json();}).then(function(d){render(d);st.textContent=d.my_vote?' . $jsVoteSaved . ':' . $jsVoteRemoved . ';}).catch(function(){st.textContent=' . $jsVoteError . ';}).finally(function(){bLike.disabled=bDis.disabled=false;});}'
                 . 'bLike.addEventListener("click",function(){sendVote("like");});bDis.addEventListener("click",function(){sendVote("dislike");});'
                 . 'el.querySelector("[data-share=wa]").href="https://wa.me/?text="+encodeURIComponent(title+" — "+url);'
                 . 'el.querySelector("[data-share=fb]").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);'
                 . 'el.querySelector("[data-share=x]").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(title)+"&url="+encodeURIComponent(url);'
-                . 'el.querySelector("[data-share=copy]").addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){st.textContent="✅ Link copiado!";});}else{st.textContent=url;}});'
+                . 'el.querySelector("[data-share=copy]").addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){st.textContent=' . $jsLinkCopied . ';});}else{st.textContent=url;}});'
                 . 'var nBtn=el.querySelector("[data-share=native]");if(navigator.share){nBtn.style.display="inline-flex";el.querySelector("[data-share=fb]").style.display="none";el.querySelector("[data-share=x]").style.display="none";nBtn.addEventListener("click",function(){navigator.share({title:title,url:url}).catch(function(){});});}'
                 . '})();</script>';
-            $postBody = '<article class="article-wrap"><p><a href="../">← Voltar ao Blog</a></p>'
+            $postBody = '<article class="article-wrap"><p><a href="../">' . $this->e($this->t($this->stationLang, 'blog_back')) . '</a></p>'
                 . '<div class="site-card-meta">' . ($cats !== '' ? '<span class="pill">' . $this->e($cats) . '</span>' : '') . ($date !== '' ? '<span>' . $this->e($date) . '</span>' : '') . '</div>'
                 . '<h1 style="margin-top:0.5rem">' . $this->e((string)$post['title']) . '</h1>'
                 . $cover
@@ -358,6 +369,40 @@ final class SiteBuilder
         ?string $overrideOgImage = null,
         string $ogType = 'website'
     ): string {
+        $lang = (string)($config['_station_lang'] ?? $this->stationLang);
+        $tr = fn (string $k): string => $this->t($lang, $k);
+        $tToggleTheme = $this->e($tr('toggle_theme'));
+        $tOpenMenu = $this->e($tr('open_menu'));
+        $tInstallApp = $this->e($tr('install_app'));
+        $tInstallAppTitle = $this->e($tr('install_app_title'));
+        $tPrivacy = $this->e($tr('privacy'));
+        $tReqTitle = $this->e($tr('req_title'));
+        $tReqSearchPh = $this->e($tr('req_search_ph'));
+        $tReqSurprise = $this->e($tr('req_surprise'));
+        $tReqSuggestions = $this->e($tr('req_suggestions'));
+        $tReqRefresh = $this->e($tr('req_refresh'));
+        $tChatAccount = $this->e($tr('chat_account'));
+        $tLogin = $this->e($tr('login'));
+        $tRegister = $this->e($tr('register'));
+        $tChatNickPh = $this->e($tr('chat_nick_ph'));
+        $tEmailPh = $this->e($tr('email_ph'));
+        $tPassPh = $this->e($tr('pass_ph'));
+        $tForgotPass = $this->e($tr('forgot_pass'));
+        $tForgotHint = $this->e($tr('forgot_hint'));
+        $tSendReset = $this->e($tr('send_reset'));
+        $tBackLogin = $this->e($tr('back_login'));
+        $tResetHint = $this->e($tr('reset_hint'));
+        $tNewPassPh = $this->e($tr('new_pass_ph'));
+        $tConfirmPassPh = $this->e($tr('confirm_pass_ph'));
+        $tSaveNewPass = $this->e($tr('save_new_pass'));
+        $tEqTitle = $this->e($tr('eq_title'));
+        $tEqDrag = $this->e($tr('eq_drag'));
+        $tEqClose = $this->e($tr('eq_close'));
+        $tEqBass = $this->e($tr('eq_bass'));
+        $tEqVocal = $this->e($tr('eq_vocal'));
+        $tEqVshape = $tr('eq_vshape');
+        $tEqCustom = $this->e($tr('eq_custom'));
+        $tEqSave = $this->e($tr('eq_save'));
         $theme = (string)($config['theme'] ?? 'studio');
         $colorMode = (string)($config['color_mode'] ?? 'dark');
         $allowToggle = (bool)($config['allow_visitor_mode_toggle'] ?? true);
@@ -530,27 +575,27 @@ final class SiteBuilder
     <div class="container header-inner">
       <a class="brand" href="{$this->e($relPrefix === '' ? './' : $relPrefix)}">{$brandImg}<span>{$this->e($siteName)}</span></a>
       <div class="header-actions-mobile">
-        <button id="mcast-mode-toggle-mobile" type="button" class="nav-toggle mode-toggle-mobile" aria-label="Alternar tema claro/escuro">☀️</button>
-        <button id="mcast-menu-btn" type="button" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <button id="mcast-mode-toggle-mobile" type="button" class="nav-toggle mode-toggle-mobile" aria-label="{$tToggleTheme}">☀️</button>
+        <button id="mcast-menu-btn" type="button" class="nav-toggle" aria-label="{$tOpenMenu}" aria-expanded="false">☰</button>
       </div>
-      <nav id="mcast-nav" class="nav">{$navHtml}<button id="mcast-install-btn" type="button" class="mode-toggle" style="display:none" title="Instalar aplicativo da rádio" onclick="window.__mcastOpenInstall && window.__mcastOpenInstall()">📲 Instalar App</button>{$toggleBtn}</nav>
+      <nav id="mcast-nav" class="nav">{$navHtml}<button id="mcast-install-btn" type="button" class="mode-toggle" style="display:none" title="{$tInstallAppTitle}" onclick="window.__mcastOpenInstall && window.__mcastOpenInstall()">{$tInstallApp}</button>{$toggleBtn}</nav>
     </div>
   </header>
   <main class="{$mainClass}">{$bodyHtml}</main>
   <footer class="site-footer">
     <div class="container footer-inner footer-align-{$footerAlign}">
-      <div>{$this->e((string)($config['footer_text'] ?? ''))} &middot; <a href="{$this->e($relPrefix)}privacidade/" style="color:inherit;text-decoration:underline;opacity:0.8;">Privacidade</a></div>
+      <div>{$this->e((string)($config['footer_text'] ?? ''))} &middot; <a href="{$this->e($relPrefix)}privacidade/" style="color:inherit;text-decoration:underline;opacity:0.8;">{$tPrivacy}</a></div>
       <div class="social-links">{$socialHtml}</div>
     </div>
   </footer>
   <div id="mcast-req-backdrop" class="req-backdrop">
     <div class="req-modal">
-      <div class="req-modal-head"><span>Pedir Música</span><button id="mcast-req-close" type="button" class="mode-btn">✕</button></div>
+      <div class="req-modal-head"><span>{$tReqTitle}</span><button id="mcast-req-close" type="button" class="mode-btn">✕</button></div>
       <div class="req-modal-body">
-        <input id="mcast-req-search" class="chat-input" type="search" placeholder="🔍 Buscar música ou artista...">
-        <button id="mcast-req-surprise" type="button" class="req-surprise-btn">🎲 Me surpreenda — sortear uma música agora</button>
+        <input id="mcast-req-search" class="chat-input" type="search" placeholder="{$tReqSearchPh}">
+        <button id="mcast-req-surprise" type="button" class="req-surprise-btn">{$tReqSurprise}</button>
         <div id="mcast-req-surprise-box" style="display:none;padding:0.8rem;border-radius:12px;border:1px solid color-mix(in srgb, var(--accent) 45%, var(--border));background:color-mix(in srgb, var(--accent) 10%, var(--bg-2));"></div>
-        <div class="req-subhead"><span>Sugestões pra você</span><button id="mcast-req-refresh" type="button" class="req-refresh-link">↻ Outras sugestões</button></div>
+        <div class="req-subhead"><span>{$tReqSuggestions}</span><button id="mcast-req-refresh" type="button" class="req-refresh-link">{$tReqRefresh}</button></div>
         <div id="mcast-req-status" class="contact-status"></div>
         <div id="mcast-req-list" class="req-list"></div>
       </div>
@@ -558,32 +603,32 @@ final class SiteBuilder
   </div>
   <div id="mcast-auth-backdrop" class="req-backdrop">
     <div class="req-modal mcast-auth-modal" style="max-width:420px;">
-      <div class="req-modal-head"><span>🔐 Conta do Chat</span><button id="mcast-auth-close" type="button" class="mode-btn">✕</button></div>
+      <div class="req-modal-head"><span>{$tChatAccount}</span><button id="mcast-auth-close" type="button" class="mode-btn">✕</button></div>
       <div class="req-modal-body">
         <div id="mcast-auth-tabs" class="mcast-auth-tabs">
-          <button id="mcast-auth-tab-login" type="button" class="mcast-auth-tab is-active">Entrar</button>
-          <button id="mcast-auth-tab-reg" type="button" class="mcast-auth-tab">Criar Conta</button>
+          <button id="mcast-auth-tab-login" type="button" class="mcast-auth-tab is-active">{$tLogin}</button>
+          <button id="mcast-auth-tab-reg" type="button" class="mcast-auth-tab">{$tRegister}</button>
         </div>
         <div id="mcast-auth-status" class="contact-status"></div>
         <form id="mcast-auth-form" class="mcast-auth-form">
-          <input id="mcast-auth-nick" class="chat-input" type="text" placeholder="Seu apelido no chat" autocomplete="nickname" style="display:none;">
-          <input id="mcast-auth-email" class="chat-input" type="email" placeholder="Seu e-mail" autocomplete="email" required>
-          <input id="mcast-auth-pass" class="chat-input" type="password" placeholder="Sua senha" autocomplete="current-password" required>
-          <button id="mcast-auth-submit" type="submit" class="btn-primary mcast-auth-submit">Entrar</button>
-          <button id="mcast-auth-forgot" type="button" class="mcast-auth-link">Esqueci minha senha</button>
+          <input id="mcast-auth-nick" class="chat-input" type="text" placeholder="{$tChatNickPh}" autocomplete="nickname" style="display:none;">
+          <input id="mcast-auth-email" class="chat-input" type="email" placeholder="{$tEmailPh}" autocomplete="email" required>
+          <input id="mcast-auth-pass" class="chat-input" type="password" placeholder="{$tPassPh}" autocomplete="current-password" required>
+          <button id="mcast-auth-submit" type="submit" class="btn-primary mcast-auth-submit">{$tLogin}</button>
+          <button id="mcast-auth-forgot" type="button" class="mcast-auth-link">{$tForgotPass}</button>
         </form>
         <div id="mcast-auth-forgot-panel" class="mcast-auth-panel" style="display:none;">
-          <p class="mcast-auth-hint">Informe o e-mail cadastrado. Enviaremos um link válido por 1 hora.</p>
-          <input id="mcast-auth-forgot-email" class="chat-input" type="email" placeholder="Seu e-mail" autocomplete="email">
-          <button id="mcast-auth-forgot-submit" type="button" class="btn-primary mcast-auth-submit">Enviar link de redefinição</button>
-          <button id="mcast-auth-forgot-back" type="button" class="mcast-auth-link">← Voltar para entrar</button>
+          <p class="mcast-auth-hint">{$tForgotHint}</p>
+          <input id="mcast-auth-forgot-email" class="chat-input" type="email" placeholder="{$tEmailPh}" autocomplete="email">
+          <button id="mcast-auth-forgot-submit" type="button" class="btn-primary mcast-auth-submit">{$tSendReset}</button>
+          <button id="mcast-auth-forgot-back" type="button" class="mcast-auth-link">{$tBackLogin}</button>
         </div>
         <div id="mcast-auth-reset-panel" class="mcast-auth-panel" style="display:none;">
-          <p class="mcast-auth-hint">Crie uma nova senha para sua conta.</p>
-          <input id="mcast-auth-reset-pass" class="chat-input" type="password" placeholder="Nova senha (mínimo 6)" autocomplete="new-password">
-          <input id="mcast-auth-reset-confirm" class="chat-input" type="password" placeholder="Confirme a nova senha" autocomplete="new-password">
-          <button id="mcast-auth-reset-submit" type="button" class="btn-primary mcast-auth-submit">Salvar nova senha</button>
-          <button id="mcast-auth-reset-back" type="button" class="mcast-auth-link">← Voltar para entrar</button>
+          <p class="mcast-auth-hint">{$tResetHint}</p>
+          <input id="mcast-auth-reset-pass" class="chat-input" type="password" placeholder="{$tNewPassPh}" autocomplete="new-password">
+          <input id="mcast-auth-reset-confirm" class="chat-input" type="password" placeholder="{$tConfirmPassPh}" autocomplete="new-password">
+          <button id="mcast-auth-reset-submit" type="button" class="btn-primary mcast-auth-submit">{$tSaveNewPass}</button>
+          <button id="mcast-auth-reset-back" type="button" class="mcast-auth-link">{$tBackLogin}</button>
         </div>
       </div>
     </div>
@@ -592,23 +637,23 @@ final class SiteBuilder
     <div id="mcast-eq-modal-box" class="radio-eq-panel eq-theme-a">
       <div id="mcast-eq-drag" class="radio-eq-header">
         <div class="radio-eq-grip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <strong class="radio-eq-title">Equalizador</strong>
-        <span class="radio-eq-drag-note">arraste</span>
-        <button id="mcast-eq-close" type="button" class="radio-eq-close" aria-label="Fechar equalizador" title="Fechar">&times;</button>
+        <strong class="radio-eq-title">{$tEqTitle}</strong>
+        <span class="radio-eq-drag-note">{$tEqDrag}</span>
+        <button id="mcast-eq-close" type="button" class="radio-eq-close" aria-label="{$tEqClose}" title="{$tEqClose}">&times;</button>
       </div>
       <div class="radio-eq-toolbar">
         <div class="radio-eq-presets">
           <button type="button" class="radio-eq-chip" data-eq-preset="flat">Flat</button>
-          <button type="button" class="radio-eq-chip" data-eq-preset="bass">Grave</button>
-          <button type="button" class="radio-eq-chip" data-eq-preset="vocal">Voz</button>
+          <button type="button" class="radio-eq-chip" data-eq-preset="bass">{$tEqBass}</button>
+          <button type="button" class="radio-eq-chip" data-eq-preset="vocal">{$tEqVocal}</button>
           <button type="button" class="radio-eq-chip" data-eq-preset="rock">Rock</button>
           <button type="button" class="radio-eq-chip" data-eq-preset="dance">Dance</button>
           <button type="button" class="radio-eq-chip" data-eq-preset="podcast">Podcast</button>
-          <button type="button" class="radio-eq-chip" data-eq-preset="vshape">Graves &amp; Agudos</button>
-          <button type="button" class="radio-eq-chip" data-eq-preset="custom" id="mcast-eq-custom-chip">Personalizado</button>
+          <button type="button" class="radio-eq-chip" data-eq-preset="vshape">{$tEqVshape}</button>
+          <button type="button" class="radio-eq-chip" data-eq-preset="custom" id="mcast-eq-custom-chip">{$tEqCustom}</button>
         </div>
         <div class="radio-eq-actions">
-          <button id="mcast-eq-save" type="button" class="radio-eq-btn radio-eq-save">Salvar</button>
+          <button id="mcast-eq-save" type="button" class="radio-eq-btn radio-eq-save">{$tEqSave}</button>
           <button id="mcast-eq-reset" type="button" class="radio-eq-btn">Reset</button>
         </div>
       </div>
@@ -690,6 +735,40 @@ HTML;
      */
     private function renderHomeBody(array $config, array $posts, array $pages, int $stationId, string $apiBase): string
     {
+        $lang = (string)($config['_station_lang'] ?? $this->stationLang);
+        $tr = fn (string $k): string => $this->t($lang, $k);
+        $tToggleTheme = $this->e($tr('toggle_theme'));
+        $tOpenMenu = $this->e($tr('open_menu'));
+        $tInstallApp = $this->e($tr('install_app'));
+        $tInstallAppTitle = $this->e($tr('install_app_title'));
+        $tPrivacy = $this->e($tr('privacy'));
+        $tReqTitle = $this->e($tr('req_title'));
+        $tReqSearchPh = $this->e($tr('req_search_ph'));
+        $tReqSurprise = $this->e($tr('req_surprise'));
+        $tReqSuggestions = $this->e($tr('req_suggestions'));
+        $tReqRefresh = $this->e($tr('req_refresh'));
+        $tChatAccount = $this->e($tr('chat_account'));
+        $tLogin = $this->e($tr('login'));
+        $tRegister = $this->e($tr('register'));
+        $tChatNickPh = $this->e($tr('chat_nick_ph'));
+        $tEmailPh = $this->e($tr('email_ph'));
+        $tPassPh = $this->e($tr('pass_ph'));
+        $tForgotPass = $this->e($tr('forgot_pass'));
+        $tForgotHint = $this->e($tr('forgot_hint'));
+        $tSendReset = $this->e($tr('send_reset'));
+        $tBackLogin = $this->e($tr('back_login'));
+        $tResetHint = $this->e($tr('reset_hint'));
+        $tNewPassPh = $this->e($tr('new_pass_ph'));
+        $tConfirmPassPh = $this->e($tr('confirm_pass_ph'));
+        $tSaveNewPass = $this->e($tr('save_new_pass'));
+        $tEqTitle = $this->e($tr('eq_title'));
+        $tEqDrag = $this->e($tr('eq_drag'));
+        $tEqClose = $this->e($tr('eq_close'));
+        $tEqBass = $this->e($tr('eq_bass'));
+        $tEqVocal = $this->e($tr('eq_vocal'));
+        $tEqVshape = $tr('eq_vshape');
+        $tEqCustom = $this->e($tr('eq_custom'));
+        $tEqSave = $this->e($tr('eq_save'));
         $theme = (string)($config['theme'] ?? 'studio');
         $isStructural = in_array($theme, ['split', 'cinema', 'bento', 'portal', 'playerfirst', 'broadcast'], true);
         $out = $isStructural ? $this->renderStructuralHome($theme, $config, $posts) : '';
@@ -948,11 +1027,11 @@ HTML;
         usort($programs, static fn (array $a, array $b): int => $a['sort'] <=> $b['sort'] ?: strcmp($a['name'], $b['name']));
 
         if ($programs === []) {
-            return '<section class="section"><div class="section-head"><h1>' . $this->e($this->t((string)($station->backend_config->station_language ?: 'pt-BR'), 'schedule_title')) . '</h1></div>'
-                . '<p style="color:var(--muted)">' . $this->e($this->t((string)($station->backend_config->station_language ?: 'pt-BR'), 'empty_schedule')) . '</p></section>';
+            return '<section class="section"><div class="section-head"><h1>' . $this->e($this->t((string)($station->backend_config->station_language ?: 'en'), 'schedule_title')) . '</h1></div>'
+                . '<p style="color:var(--muted)">' . $this->e($this->t((string)($station->backend_config->station_language ?: 'en'), 'empty_schedule')) . '</p></section>';
         }
 
-        $sLang = (string)($station->backend_config->station_language ?: 'pt-BR');
+        $sLang = (string)($station->backend_config->station_language ?: 'en');
         $schedLayout = (string)($cfg['schedule_layout'] ?? 'daily_tabs');
         if (!in_array($schedLayout, ['daily_tabs', 'sections', 'timeline_sidebar'], true)) {
             $schedLayout = 'daily_tabs';
@@ -1109,29 +1188,30 @@ HTML;
      */
     private function renderContactPage(array $config, array $page): string
     {
+        $lang = (string)($config['_station_lang'] ?? $this->stationLang);
         $siteKey = trim((string)($config['contact']['turnstile_site_key'] ?? ''));
         $turnstileHtml = $siteKey !== ''
             ? '<div class="cf-turnstile" data-sitekey="' . $this->e($siteKey) . '" style="margin-bottom:1rem;"></div>'
                 . '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'
             : '';
 
-        return '<section class="section"><div class="program-hero"><div><h1>' . $this->e((string)($page['title'] ?: 'Contato')) . '</h1>'
-            . '<p>' . $this->e((string)($page['excerpt'] ?: $this->t((string)($config['_station_lang'] ?? 'pt-BR'), 'contact_sub'))) . '</p></div></div>'
+        return '<section class="section"><div class="program-hero"><div><h1>' . $this->e((string)($page['title'] ?: $this->t($lang, 'contact_title'))) . '</h1>'
+            . '<p>' . $this->e((string)($page['excerpt'] ?: $this->t($lang, 'contact_sub'))) . '</p></div></div>'
             . '<div class="contact-grid">'
-            . '<div class="contact-info-card"><h3 style="margin:0">Fale com a ' . $this->e((string)$config['site_name']) . '</h3>'
-            . '<p style="margin:0;color:var(--muted)">Quer mandar um recado, sugerir músicas ou falar com a nossa equipe? Preencha o formulário ao lado ou participe ao vivo no nosso bate-papo.</p>'
-            . '<div><a class="btn-ghost" href="../chat/">💬 Ir para o Bate-Papo Ao Vivo</a></div></div>'
+            . '<div class="contact-info-card"><h3 style="margin:0">' . $this->e(sprintf($this->t($lang, 'contact_talk'), (string)$config['site_name'])) . '</h3>'
+            . '<p style="margin:0;color:var(--muted)">' . $this->e($this->t($lang, 'contact_intro')) . '</p>'
+            . '<div><a class="btn-ghost" href="../chat/">' . $this->e($this->t($lang, 'contact_chat_btn')) . '</a></div></div>'
             . '<div class="contact-form-card"><div id="mcast-contact-status" class="contact-status"></div>'
             . '<form id="mcast-contact-form">'
             . '<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">'
             . '<div class="contact-row">'
-            . '<div class="contact-field"><label for="c-name">Seu nome *</label><input id="c-name" name="name" type="text" required placeholder="Como podemos te chamar?"></div>'
-            . '<div class="contact-field"><label for="c-email">Seu e-mail *</label><input id="c-email" name="email" type="email" required placeholder="voce@exemplo.com"></div>'
+            . '<div class="contact-field"><label for="c-name">' . $this->e($this->t($lang, 'contact_name')) . '</label><input id="c-name" name="name" type="text" required placeholder="' . $this->e($this->t($lang, 'contact_name_ph')) . '"></div>'
+            . '<div class="contact-field"><label for="c-email">' . $this->e($this->t($lang, 'contact_email')) . '</label><input id="c-email" name="email" type="email" required placeholder="' . $this->e($this->t($lang, 'contact_email_ph')) . '"></div>'
             . '</div>'
-            . '<div class="contact-field"><label for="c-subject">Assunto</label><input id="c-subject" name="subject" type="text" placeholder="Sugestão, parceria, recado..."></div>'
-            . '<div class="contact-field"><label for="c-msg">Sua mensagem *</label><textarea id="c-msg" name="message" rows="5" required placeholder="Escreva sua mensagem aqui..."></textarea></div>'
+            . '<div class="contact-field"><label for="c-subject">' . $this->e($this->t($lang, 'contact_subject')) . '</label><input id="c-subject" name="subject" type="text" placeholder="' . $this->e($this->t($lang, 'contact_subject_ph')) . '"></div>'
+            . '<div class="contact-field"><label for="c-msg">' . $this->e($this->t($lang, 'contact_msg')) . '</label><textarea id="c-msg" name="message" rows="5" required placeholder="' . $this->e($this->t($lang, 'contact_msg_ph')) . '"></textarea></div>'
             . $turnstileHtml
-            . '<button type="submit" class="btn-primary">✉️ Enviar Mensagem</button>'
+            . '<button type="submit" class="btn-primary">' . $this->e($this->t($lang, 'contact_send')) . '</button>'
             . '</form></div></div></section>';
     }
 
@@ -1143,7 +1223,7 @@ HTML;
     private function renderBlogIndex(array $posts, array $blogPage = [], array $config = []): string
     {
         if ($posts === []) {
-            return '<section class="section"><h1>' . $this->e($this->t((string)($config['_station_lang'] ?? 'pt-BR'), 'blog_title')) . '</h1><p style="color:var(--muted)">' . $this->e($this->t((string)($config['_station_lang'] ?? 'pt-BR'), 'empty_blog')) . '</p></section>';
+            return '<section class="section"><h1>' . $this->e($this->t((string)($config['_station_lang'] ?? 'en'), 'blog_title')) . '</h1><p style="color:var(--muted)">' . $this->e($this->t((string)($config['_station_lang'] ?? 'en'), 'empty_blog')) . '</p></section>';
         }
 
         $heroMode = (string)($config['blog_hero_mode'] ?? 'auto');
@@ -1571,10 +1651,11 @@ HTML;
 
     private function t(string $lang, string $key): string
     {
-        $l = strtolower($lang);
-        $code = str_starts_with($l, 'en') ? 'en' : (str_starts_with($l, 'es') ? 'es' : 'pt');
+        $l = strtolower(trim($lang));
+        $code = str_starts_with($l, 'pt') ? 'pt' : (str_starts_with($l, 'es') ? 'es' : 'en');
         static $dict = [
             'pt' => [
+                'html_lang' => 'pt-BR',
                 'dawn' => 'Madrugada', 'morning' => 'Manhã', 'afternoon' => 'Tarde', 'night' => 'Noite',
                 'every_day' => 'Todos os dias', 'mon_fri' => 'Seg a Sex', 'sat_sun' => 'Sáb e Dom', 'special_rotation' => 'Rotação especial',
                 'tab_today' => 'Hoje', 'tab_sat' => 'Sábado', 'tab_sun' => 'Domingo',
@@ -1586,8 +1667,44 @@ HTML;
                 'blog_title' => 'Blog', 'empty_blog' => 'Nenhum artigo publicado ainda.', 'daily' => 'Diário',
                 'req_sub' => 'Peça sua música e interaja ao vivo.', 'req_sub_station' => 'Peça sua música e interaja ao vivo com a rádio.',
                 'contact_sub' => 'Fale com a nossa equipe, envie sugestões e participe da programação.',
+                'privacy' => 'Privacidade', 'priv_title' => 'Política de Privacidade',
+                'priv_sub' => 'Transparência sobre o uso de dados no site e nos aplicativos oficiais de %s.',
+                'priv_h1' => '1. Dados coletados',
+                'priv_p1' => 'O aplicativo e o site de <strong>%s</strong> podem ser utilizados para ouvir a programação ao vivo, consultar a grade e pedir músicas sem necessidade de cadastro. Caso o ouvinte opte por criar uma conta para participar do Chat ao Vivo, coletamos apenas o <strong>e-mail</strong>, o <strong>apelido</strong> e a <strong>senha criptografada</strong> necessários para autenticação.',
+                'priv_h2' => '2. Uso das informações',
+                'priv_p2' => 'Os dados informados são utilizados exclusivamente para identificar o usuário no Chat ao Vivo, personalizar o perfil (foto, cor e emoji) e garantir a moderação e segurança da comunidade. Não vendemos nem compartilhamos dados pessoais com terceiros para fins publicitários.',
+                'priv_h3' => '3. Áudio em segundo plano e permissões',
+                'priv_p3' => 'Nos aplicativos iOS e Android, a permissão de reprodução de áudio em segundo plano é usada unicamente para manter a transmissão da rádio tocando com a tela bloqueada ou ao alternar de aplicativo.',
+                'priv_h4' => '4. Exclusão de conta e contato',
+                'priv_p4' => 'O usuário pode solicitar a alteração ou exclusão definitiva da sua conta e dos seus dados a qualquer momento enviando uma mensagem pela página de <a href="../contato/">Contato</a> ou pelo e-mail <strong>%s</strong>.',
+                'contact_title' => 'Contato', 'contact_talk' => 'Fale com %s',
+                'contact_intro' => 'Quer mandar um recado, sugerir músicas ou falar com a nossa equipe? Preencha o formulário ao lado ou participe ao vivo no nosso bate-papo.',
+                'contact_chat_btn' => '💬 Ir para o Bate-Papo Ao Vivo',
+                'contact_name' => 'Seu nome *', 'contact_name_ph' => 'Como podemos te chamar?',
+                'contact_email' => 'Seu e-mail *', 'contact_email_ph' => 'voce@exemplo.com',
+                'contact_subject' => 'Assunto', 'contact_subject_ph' => 'Sugestão, parceria, recado...',
+                'contact_msg' => 'Sua mensagem *', 'contact_msg_ph' => 'Escreva sua mensagem aqui...',
+                'contact_send' => '✉️ Enviar Mensagem',
+                'blog_back' => '← Voltar ao Blog', 'blog_engage_title' => 'O que você achou desta matéria?',
+                'share_native' => '↗ Compartilhar', 'copy_link' => '🔗 Copiar link',
+                'vote_sending' => 'Registrando voto...', 'vote_saved' => '✅ Voto registrado!', 'vote_removed' => 'Voto removido.',
+                'vote_error' => 'Não foi possível registrar seu voto agora.', 'link_copied' => '✅ Link copiado!',
+                'approved_suffix' => '% aprovaram (', 'vote_one' => ' voto)', 'vote_many' => ' votos)',
+                'install_app' => '📲 Instalar App', 'install_app_title' => 'Instalar aplicativo da rádio',
+                'toggle_theme' => 'Alternar tema claro/escuro', 'open_menu' => 'Abrir menu',
+                'req_title' => 'Pedir Música', 'req_search_ph' => '🔍 Buscar música ou artista...',
+                'req_surprise' => '🎲 Me surpreenda — sortear uma música agora', 'req_suggestions' => 'Sugestões pra você', 'req_refresh' => '↻ Outras sugestões',
+                'chat_account' => '🔐 Conta do Chat', 'login' => 'Entrar', 'register' => 'Criar Conta',
+                'chat_nick_ph' => 'Seu apelido no chat', 'email_ph' => 'Seu e-mail', 'pass_ph' => 'Sua senha',
+                'forgot_pass' => 'Esqueci minha senha', 'forgot_hint' => 'Informe o e-mail cadastrado. Enviaremos um link válido por 1 hora.',
+                'send_reset' => 'Enviar link de redefinição', 'back_login' => '← Voltar para entrar',
+                'reset_hint' => 'Crie uma nova senha para sua conta.', 'new_pass_ph' => 'Nova senha (mínimo 6)',
+                'confirm_pass_ph' => 'Confirme a nova senha', 'save_new_pass' => 'Salvar nova senha',
+                'eq_title' => 'Equalizador', 'eq_drag' => 'arraste', 'eq_close' => 'Fechar equalizador',
+                'eq_bass' => 'Grave', 'eq_vocal' => 'Voz', 'eq_vshape' => 'Graves &amp; Agudos', 'eq_custom' => 'Personalizado', 'eq_save' => 'Salvar',
             ],
             'en' => [
+                'html_lang' => 'en',
                 'dawn' => 'Overnight', 'morning' => 'Morning', 'afternoon' => 'Afternoon', 'night' => 'Night',
                 'every_day' => 'Every day', 'mon_fri' => 'Mon–Fri', 'sat_sun' => 'Sat & Sun', 'special_rotation' => 'Special rotation',
                 'tab_today' => 'Today', 'tab_sat' => 'Saturday', 'tab_sun' => 'Sunday',
@@ -1599,8 +1716,44 @@ HTML;
                 'blog_title' => 'Blog', 'empty_blog' => 'No articles published yet.', 'daily' => 'Daily',
                 'req_sub' => 'Request your song and interact live.', 'req_sub_station' => 'Request your song and interact live with the station.',
                 'contact_sub' => 'Contact our team, send suggestions, and join the broadcast.',
+                'privacy' => 'Privacy', 'priv_title' => 'Privacy Policy',
+                'priv_sub' => 'Transparency about how data is used on the website and official apps of %s.',
+                'priv_h1' => '1. Data Collected',
+                'priv_p1' => 'The website and apps of <strong>%s</strong> can be used to listen live, check the schedule, and request songs without creating an account. If a listener chooses to create an account for Live Chat, we collect only the <strong>email</strong>, <strong>nickname</strong>, and <strong>encrypted password</strong> required for authentication.',
+                'priv_h2' => '2. Use of Information',
+                'priv_p2' => 'The information provided is used solely to identify the user in Live Chat, customize their profile (photo, color, and emoji), and ensure community moderation and safety. We never sell or share personal data with third parties for advertising.',
+                'priv_h3' => '3. Background Audio &amp; Permissions',
+                'priv_p3' => 'In the iOS and Android apps, background audio playback permission is used solely to keep the radio stream playing while the screen is locked or when switching apps.',
+                'priv_h4' => '4. Account Deletion &amp; Contact',
+                'priv_p4' => 'You can request modification or permanent deletion of your account and data at any time by sending a message through our <a href="../contato/">Contact</a> page or emailing <strong>%s</strong>.',
+                'contact_title' => 'Contact', 'contact_talk' => 'Contact %s',
+                'contact_intro' => 'Want to send a message, suggest songs, or reach our team? Fill out the form or join our live chat.',
+                'contact_chat_btn' => '💬 Go to Live Chat',
+                'contact_name' => 'Your name *', 'contact_name_ph' => 'What should we call you?',
+                'contact_email' => 'Your email *', 'contact_email_ph' => 'you@example.com',
+                'contact_subject' => 'Subject', 'contact_subject_ph' => 'Suggestion, partnership, message...',
+                'contact_msg' => 'Your message *', 'contact_msg_ph' => 'Write your message here...',
+                'contact_send' => '✉️ Send Message',
+                'blog_back' => '← Back to Blog', 'blog_engage_title' => 'What did you think of this article?',
+                'share_native' => '↗ Share', 'copy_link' => '🔗 Copy link',
+                'vote_sending' => 'Submitting vote...', 'vote_saved' => '✅ Vote recorded!', 'vote_removed' => 'Vote removed.',
+                'vote_error' => 'Could not record your vote right now.', 'link_copied' => '✅ Link copied!',
+                'approved_suffix' => '% approved (', 'vote_one' => ' vote)', 'vote_many' => ' votes)',
+                'install_app' => '📲 Install App', 'install_app_title' => 'Install station app',
+                'toggle_theme' => 'Toggle light/dark theme', 'open_menu' => 'Open menu',
+                'req_title' => 'Request a Song', 'req_search_ph' => '🔍 Search song or artist...',
+                'req_surprise' => '🎲 Surprise me — pick a random song now', 'req_suggestions' => 'Suggestions for you', 'req_refresh' => '↻ More suggestions',
+                'chat_account' => '🔐 Chat Account', 'login' => 'Sign In', 'register' => 'Create Account',
+                'chat_nick_ph' => 'Your chat nickname', 'email_ph' => 'Your email', 'pass_ph' => 'Your password',
+                'forgot_pass' => 'Forgot my password', 'forgot_hint' => 'Enter your registered email. We will send a reset link valid for 1 hour.',
+                'send_reset' => 'Send reset link', 'back_login' => '← Back to sign in',
+                'reset_hint' => 'Create a new password for your account.', 'new_pass_ph' => 'New password (min 6)',
+                'confirm_pass_ph' => 'Confirm new password', 'save_new_pass' => 'Save new password',
+                'eq_title' => 'Equalizer', 'eq_drag' => 'drag', 'eq_close' => 'Close equalizer',
+                'eq_bass' => 'Bass', 'eq_vocal' => 'Vocal', 'eq_vshape' => 'Bass &amp; Treble', 'eq_custom' => 'Custom', 'eq_save' => 'Save',
             ],
             'es' => [
+                'html_lang' => 'es',
                 'dawn' => 'Madrugada', 'morning' => 'Mañana', 'afternoon' => 'Tarde', 'night' => 'Noche',
                 'every_day' => 'Todos los días', 'mon_fri' => 'Lun–Vie', 'sat_sun' => 'Sáb y Dom', 'special_rotation' => 'Rotación especial',
                 'tab_today' => 'Hoy', 'tab_sat' => 'Sábado', 'tab_sun' => 'Domingo',
@@ -1612,8 +1765,43 @@ HTML;
                 'blog_title' => 'Blog', 'empty_blog' => 'Aún no hay artículos publicados.', 'daily' => 'Diario',
                 'req_sub' => 'Pide tu canción e interactúa en vivo.', 'req_sub_station' => 'Pide tu canción e interactúa en vivo con la emisora.',
                 'contact_sub' => 'Contacta a nuestro equipo, envía sugerencias y participa en la programación.',
+                'privacy' => 'Privacidad', 'priv_title' => 'Política de Privacidad',
+                'priv_sub' => 'Transparencia sobre el uso de datos en el sitio y las aplicaciones oficiales de %s.',
+                'priv_h1' => '1. Datos recopilados',
+                'priv_p1' => 'El sitio y las aplicaciones de <strong>%s</strong> se pueden usar para escuchar en vivo, consultar la programación y pedir canciones sin necesidad de registrarse. Si el oyente decide crear una cuenta para el Chat en Vivo, recopilamos solo el <strong>correo electrónico</strong>, el <strong>apodo</strong> y la <strong>contraseña cifrada</strong> necesarios para la autenticación.',
+                'priv_h2' => '2. Uso de la información',
+                'priv_p2' => 'Los datos proporcionados se utilizan exclusivamente para identificar al usuario en el Chat en Vivo, personalizar el perfil (foto, color y emoji) y garantizar la moderación y seguridad de la comunidad. Nunca vendemos ni compartimos datos personales con terceros con fines publicitarios.',
+                'priv_h3' => '3. Audio en segundo plano y permisos',
+                'priv_p3' => 'En las aplicaciones de iOS y Android, el permiso de reproducción de audio en segundo plano se utiliza únicamente para mantener la radio sonando con la pantalla bloqueada o al cambiar de aplicación.',
+                'priv_h4' => '4. Eliminación de cuenta y contacto',
+                'priv_p4' => 'Puedes solicitar la modificación o eliminación definitiva de tu cuenta y tus datos en cualquier momento enviando un mensaje desde la página de <a href="../contato/">Contacto</a> o al correo <strong>%s</strong>.',
+                'contact_title' => 'Contacto', 'contact_talk' => 'Habla con %s',
+                'contact_intro' => '¿Quieres enviar un mensaje, sugerir canciones o hablar con nuestro equipo? Completa el formulario o únete a nuestro chat en vivo.',
+                'contact_chat_btn' => '💬 Ir al Chat en Vivo',
+                'contact_name' => 'Tu nombre *', 'contact_name_ph' => '¿Cómo podemos llamarte?',
+                'contact_email' => 'Tu correo *', 'contact_email_ph' => 'tu@ejemplo.com',
+                'contact_subject' => 'Asunto', 'contact_subject_ph' => 'Sugerencia, alianza, mensaje...',
+                'contact_msg' => 'Tu mensaje *', 'contact_msg_ph' => 'Escribe tu mensaje aquí...',
+                'contact_send' => '✉️ Enviar Mensaje',
+                'blog_back' => '← Volver al Blog', 'blog_engage_title' => '¿Qué te pareció este artículo?',
+                'share_native' => '↗ Compartir', 'copy_link' => '🔗 Copiar enlace',
+                'vote_sending' => 'Registrando voto...', 'vote_saved' => '✅ ¡Voto registrado!', 'vote_removed' => 'Voto eliminado.',
+                'vote_error' => 'No se pudo registrar tu voto ahora.', 'link_copied' => '✅ ¡Enlace copiado!',
+                'approved_suffix' => '% aprobaron (', 'vote_one' => ' voto)', 'vote_many' => ' votos)',
+                'install_app' => '📲 Instalar App', 'install_app_title' => 'Instalar app de la emisora',
+                'toggle_theme' => 'Cambiar tema claro/oscuro', 'open_menu' => 'Abrir menú',
+                'req_title' => 'Pedir Canción', 'req_search_ph' => '🔍 Buscar canción o artista...',
+                'req_surprise' => '🎲 Sorpréndeme — elegir una canción ahora', 'req_suggestions' => 'Sugerencias para ti', 'req_refresh' => '↻ Más sugerencias',
+                'chat_account' => '🔐 Cuenta del Chat', 'login' => 'Iniciar sesión', 'register' => 'Crear cuenta',
+                'chat_nick_ph' => 'Tu apodo en el chat', 'email_ph' => 'Tu correo', 'pass_ph' => 'Tu contraseña',
+                'forgot_pass' => 'Olvidé mi contraseña', 'forgot_hint' => 'Ingresa tu correo registrado. Enviaremos un enlace válido por 1 hora.',
+                'send_reset' => 'Enviar enlace de restablecimiento', 'back_login' => '← Volver a iniciar sesión',
+                'reset_hint' => 'Crea una nueva contraseña para tu cuenta.', 'new_pass_ph' => 'Nueva contraseña (mín. 6)',
+                'confirm_pass_ph' => 'Confirma la nueva contraseña', 'save_new_pass' => 'Guardar nueva contraseña',
+                'eq_title' => 'Ecualizador', 'eq_drag' => 'arrastrar', 'eq_close' => 'Cerrar ecualizador',
+                'eq_bass' => 'Graves', 'eq_vocal' => 'Voz', 'eq_vshape' => 'Graves y Agudos', 'eq_custom' => 'Personalizado', 'eq_save' => 'Guardar',
             ],
         ];
-        return $dict[$code][$key] ?? $dict['pt'][$key] ?? $key;
+        return $dict[$code][$key] ?? $dict['en'][$key] ?? $key;
     }
 }

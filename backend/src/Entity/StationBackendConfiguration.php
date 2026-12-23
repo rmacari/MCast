@@ -477,8 +477,17 @@ final class StationBackendConfiguration extends AbstractArrayEntity
     }
 
     #[OA\Property(description: 'MCast: Public audience language for this station (site, chat, AI announcers, bulletins): pt-BR, en-US, es-ES.')]
-    public string $station_language = 'pt-BR' {
-        set (?string $value) => in_array($value, ['pt-BR', 'en-US', 'es-ES'], true) ? $value : 'pt-BR';
+    public string $station_language = 'en-US' {
+        set (?string $value) {
+            $v = strtolower(trim((string)$value));
+            if (str_starts_with($v, 'pt')) {
+                $this->station_language = 'pt-BR';
+            } elseif (str_starts_with($v, 'es')) {
+                $this->station_language = 'es-ES';
+            } else {
+                $this->station_language = 'en-US';
+            }
+        }
     }
 
     public function hasExternalProcessorConfigured(): bool
