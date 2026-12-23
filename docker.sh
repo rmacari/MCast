@@ -727,27 +727,55 @@ import sys
 out_path, http, https, stream_port = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 src = open('docker-compose.yml', encoding='utf-8').read().splitlines()
 out, in_web, in_ports = [], False, False
+web_indent = None
+ports_indent = ""
 for line in src:
-    if line.strip() == 'web:' and line.startswith('  '):
+    stripped = line.strip()
+    indent = len(line) - len(line.lstrip(' '))
+    if stripped == 'web:' and indent > 0:
         in_web = True
-    if in_web and line.strip() == 'ports:':
-        out.append('    ports:')
-        out.append(f"      - '{http}:80'")
-        out.append(f"      - '{https}:443'")
-        out.append(f"      - '{stream_port}:8000'")
+        web_indent = indent
+    elif in_web and stripped and not stripped.startswith('#') and indent <= (web_indent or 0):
+        in_web = False
+        in_ports = False
+
+    if in_ports:
+        if stripped == '' or stripped.startswith('#') or indent > len(ports_indent):
+            continue
+        in_ports = False
+
+    if in_web and stripped == 'ports:':
+        ports_indent = line[:indent]
+        item_indent = ports_indent + '    '
+        out.append(f"{ports_indent}ports:")
+        out.append(f"{item_indent}- '{http}:80'")
+        out.append(f"{item_indent}- '{https}:443'")
+        out.append(f"{item_indent}- '{stream_port}:8000'")
         in_ports = True
         continue
-    if in_ports and line.startswith('      - '):
-        continue
-    in_ports = False
+
     out.append(line)
 open(out_path, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 PY
+    if ! dc -f "$STAGING_COMPOSE" config -q; then
+      echo "[ERROR] Generated ${STAGING_COMPOSE} failed 'docker compose config' validation. Aborting before starting containers."
+      exit 1
+    fi
     echo "MCast running in staging mode: Web HTTP=${MCAST_HTTP}, HTTPS=${MCAST_HTTPS}, Stream=${MCAST_STREAM} (->8000)."
     echo "After validating the migration, run './docker.sh cutover' to take over the official ports (80/443/8000)."
-    dc -f "$STAGING_COMPOSE" up -d
+    local up_rc=0
+    dc -f "$STAGING_COMPOSE" up -d || up_rc=$?
+    if [[ "$up_rc" -ne 0 ]]; then
+      echo "[ERROR] Failed to start MCast in staging mode (exit code ${up_rc}). Aborting before Stereo Tool/migration."
+      exit "$up_rc"
+    fi
   else
-    dc up -d
+    local up_rc=0
+    dc up -d || up_rc=$?
+    if [[ "$up_rc" -ne 0 ]]; then
+      echo "[ERROR] Failed to start MCast containers (exit code ${up_rc}). Aborting before Stereo Tool/migration."
+      exit "$up_rc"
+    fi
   fi
 
   # Ensure the migration wizard has a local token and pass the actual MCast URL.
@@ -793,9 +821,13 @@ PY
 
   local did_migrate=0
   if [[ "$HAS_AZURACAST_RUNNING" -eq 1 && -x ./migrate-from-azuracast.sh ]]; then
-    if ask "$(mcast_msg migrate_prompt)" N; then
-      did_migrate=1
-      ./migrate-from-azuracast.sh
+    if [[ -t 0 ]]; then
+      if ask "$(mcast_msg migrate_prompt)" Y; then
+        did_migrate=1
+        ./migrate-from-azuracast.sh
+      fi
+    else
+      echo "[INFO] Non-interactive session detected; skipping automatic migration prompt. Run './docker.sh migrate-azuracast' interactively when ready."
     fi
   elif [[ "$HAS_AZURACAST" -eq 1 && "$HAS_AZURACAST_RUNNING" -eq 0 ]]; then
     echo "AzuraCast detected (stopped). MCast is already using the default ports; do NOT start AzuraCast to avoid port conflicts."
