@@ -610,10 +610,27 @@ install() {
     fi
   fi
 
-  # Isolate MCast Compose project name from any AzuraCast installation so Docker volumes
-  # (mcast_db_data, mcast_station_data, etc.) NEVER collide with azuracast_* volumes.
+  # Isolate MCast Compose project name from any AzuraCast installation while preserving
+  # any custom non-azuracast COMPOSE_PROJECT_NAME on an existing MCast setup.
   if [[ -f .env ]]; then
-    .env --file .env set COMPOSE_PROJECT_NAME=mcast
+    local cur_proj
+    cur_proj="$(grep -E '^COMPOSE_PROJECT_NAME=' .env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"'\'' ' || true)"
+    if [[ -z "$cur_proj" || "$cur_proj" == "azuracast" ]]; then
+      .env --file .env set COMPOSE_PROJECT_NAME=mcast
+    fi
+  fi
+
+  # Safety check: when an AzuraCast container exists, verify resolved db_data volume
+  # (including any compose override/external/name) does NOT match AzuraCast's /var/lib/mysql volume.
+  if [[ "$HAS_AZURACAST" -eq 1 ]]; then
+    local az_db_vol mcast_db_vol
+    az_db_vol="$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/var/lib/mysql"}}{{.Name}}{{end}}{{end}}' azuracast 2>/dev/null || true)"
+    mcast_db_vol="$(dc config --format json 2>/dev/null | python3 -c 'import sys,json; d=json.load(sys.stdin); print((d.get("volumes",{}).get("db_data") or {}).get("name",""))' 2>/dev/null || true)"
+    if [[ -n "$az_db_vol" && -n "$mcast_db_vol" && "$az_db_vol" == "$mcast_db_vol" ]]; then
+      echo "[ERROR] Refusing to initialize MCast DB: resolved db_data volume ('${mcast_db_vol}') matches active AzuraCast DB volume ('${az_db_vol}')."
+      echo "        Check COMPOSE_PROJECT_NAME in .env and any docker-compose.override.yml."
+      exit 1
+    fi
   fi
 
   # If this script is running as a non-root user, set the PUID/PGID in the environment vars appropriately.
