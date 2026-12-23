@@ -273,6 +273,9 @@ final class AzuraCastInspectCommand extends CommandAbstract
         $station->short_name = $shortName;
         $station->timezone = 'America/Sao_Paulo';
         $station->is_enabled = true;
+        $fc = $station->frontend_config;
+        $fc->ensurePasswordsAreSet();
+        $station->frontend_config = $fc;
         $station->ensureDirectoriesExist();
         foreach ([$station->media_storage_location, $station->recordings_storage_location, $station->podcasts_storage_location] as $storageLocation) {
             $this->em->persist($storageLocation);
@@ -305,6 +308,52 @@ final class AzuraCastInspectCommand extends CommandAbstract
         }
 
         $conn = $this->em->getConnection();
+
+        // Hydrate station metadata & frontend_config passwords/port from source station (preserving origin credentials).
+        $srcStationStmt = $source->prepare('SELECT name, description, timezone, frontend_config, backend_config FROM station WHERE id = ?');
+        $srcStationStmt->execute([$stationId]);
+        $srcStationRow = $srcStationStmt->fetch();
+        if (is_array($srcStationRow)) {
+            if (!empty($srcStationRow['name'])) {
+                $target->name = (string)$srcStationRow['name'];
+            }
+            if (isset($srcStationRow['description'])) {
+                $target->description = (string)$srcStationRow['description'];
+            }
+            if (!empty($srcStationRow['timezone'])) {
+                $target->timezone = (string)$srcStationRow['timezone'];
+            }
+            $srcFc = json_decode((string)($srcStationRow['frontend_config'] ?? ''), true);
+            $fc = $target->frontend_config;
+            if (is_array($srcFc)) {
+                foreach (['source_pw', 'admin_pw', 'relay_pw', 'streamer_pw', 'custom_config', 'allowed_ips', 'banned_ips', 'banned_user_agents', 'sc_license_id', 'sc_user_id'] as $k) {
+                    if (isset($srcFc[$k]) && $srcFc[$k] !== '') {
+                        $fc->$k = (string)$srcFc[$k];
+                    }
+                }
+                if (isset($srcFc['port']) && (int)$srcFc['port'] > 0) {
+                    $fc->port = (int)$srcFc['port'];
+                }
+                if (isset($srcFc['max_listeners']) && $srcFc['max_listeners'] !== null) {
+                    $fc->max_listeners = (int)$srcFc['max_listeners'];
+                }
+            }
+            $fc->ensurePasswordsAreSet();
+            $target->frontend_config = $fc;
+
+            $srcBc = json_decode((string)($srcStationRow['backend_config'] ?? ''), true);
+            if (is_array($srcBc)) {
+                $bc = $target->backend_config;
+                if (array_key_exists('duplicate_prevention_artist_time_range', $srcBc)) {
+                    $bc->duplicate_prevention_artist_time_range = (int)$srcBc['duplicate_prevention_artist_time_range'];
+                }
+                if (array_key_exists('duplicate_prevention_time_range', $srcBc)) {
+                    $bc->duplicate_prevention_time_range = (int)$srcBc['duplicate_prevention_time_range'];
+                }
+                $target->backend_config = $bc;
+            }
+            $this->em->persist($target);
+        }
         $fs = $this->stationFilesystems->getMediaFilesystem($target);
         $createdFiles = [];
         $mediaMap = [];
@@ -572,6 +621,52 @@ final class AzuraCastInspectCommand extends CommandAbstract
     private function importPodcasts(PDO $source, \App\Entity\Station $target, int $sourceStationId): array
     {
         $conn = $this->em->getConnection();
+
+        // Hydrate station metadata & frontend_config passwords/port from source station (preserving origin credentials).
+        $srcStationStmt = $source->prepare('SELECT name, description, timezone, frontend_config, backend_config FROM station WHERE id = ?');
+        $srcStationStmt->execute([$stationId]);
+        $srcStationRow = $srcStationStmt->fetch();
+        if (is_array($srcStationRow)) {
+            if (!empty($srcStationRow['name'])) {
+                $target->name = (string)$srcStationRow['name'];
+            }
+            if (isset($srcStationRow['description'])) {
+                $target->description = (string)$srcStationRow['description'];
+            }
+            if (!empty($srcStationRow['timezone'])) {
+                $target->timezone = (string)$srcStationRow['timezone'];
+            }
+            $srcFc = json_decode((string)($srcStationRow['frontend_config'] ?? ''), true);
+            $fc = $target->frontend_config;
+            if (is_array($srcFc)) {
+                foreach (['source_pw', 'admin_pw', 'relay_pw', 'streamer_pw', 'custom_config', 'allowed_ips', 'banned_ips', 'banned_user_agents', 'sc_license_id', 'sc_user_id'] as $k) {
+                    if (isset($srcFc[$k]) && $srcFc[$k] !== '') {
+                        $fc->$k = (string)$srcFc[$k];
+                    }
+                }
+                if (isset($srcFc['port']) && (int)$srcFc['port'] > 0) {
+                    $fc->port = (int)$srcFc['port'];
+                }
+                if (isset($srcFc['max_listeners']) && $srcFc['max_listeners'] !== null) {
+                    $fc->max_listeners = (int)$srcFc['max_listeners'];
+                }
+            }
+            $fc->ensurePasswordsAreSet();
+            $target->frontend_config = $fc;
+
+            $srcBc = json_decode((string)($srcStationRow['backend_config'] ?? ''), true);
+            if (is_array($srcBc)) {
+                $bc = $target->backend_config;
+                if (array_key_exists('duplicate_prevention_artist_time_range', $srcBc)) {
+                    $bc->duplicate_prevention_artist_time_range = (int)$srcBc['duplicate_prevention_artist_time_range'];
+                }
+                if (array_key_exists('duplicate_prevention_time_range', $srcBc)) {
+                    $bc->duplicate_prevention_time_range = (int)$srcBc['duplicate_prevention_time_range'];
+                }
+                $target->backend_config = $bc;
+            }
+            $this->em->persist($target);
+        }
         $podcastsImported = 0;
         $episodesImported = 0;
         $podcastStorageId = $target->podcasts_storage_location?->id;
