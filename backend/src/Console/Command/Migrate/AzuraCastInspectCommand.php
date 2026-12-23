@@ -9,12 +9,17 @@ use App\Container\EntityManagerAwareTrait;
 use App\Entity\Enums\PlaylistOrders;
 use App\Entity\Enums\PlaylistSources;
 use App\Entity\Enums\PlaylistTypes;
+use App\Entity\Station;
 use App\Entity\StationMedia;
 use App\Entity\StationPlaylist;
 use App\Entity\StationPlaylistFolder;
 use App\Entity\StationPlaylistMedia;
 use App\Entity\StationSchedule;
 use App\Flysystem\StationFilesystems;
+use App\Nginx\Nginx;
+use App\Radio\Adapters;
+use App\Radio\AutoDJ\Queue;
+use App\Radio\Configuration;
 use App\Sync\Task\CheckMediaTask;
 use App\Entity\Repository\StationRepository;
 use App\Utilities\Types;
@@ -39,7 +44,11 @@ final class AzuraCastInspectCommand extends CommandAbstract
     public function __construct(
         private readonly StationRepository $stationRepo,
         private readonly StationFilesystems $stationFilesystems,
-        private readonly CheckMediaTask $checkMediaTask
+        private readonly CheckMediaTask $checkMediaTask,
+        private readonly Queue $queue,
+        private readonly Configuration $configuration,
+        private readonly Nginx $nginx,
+        private readonly Adapters $adapters
     ) {
         parent::__construct();
     }
@@ -192,6 +201,15 @@ final class AzuraCastInspectCommand extends CommandAbstract
                 throw $e;
             }
             $report['import'] = $import;
+            $sourceEnabled = !array_key_exists('is_enabled', $station) || (bool)$station['is_enabled'];
+            if (!$testRollback && $sourceEnabled && $target->is_enabled) {
+                try {
+                    $report['import']['station_started'] = $this->startImportedStation($target);
+                } catch (\Throwable $e) {
+                    $report['import']['station_started'] = false;
+                    $report['warnings'][] = 'Auto-start after migration failed: ' . $e->getMessage();
+                }
+            }
         }
 
         $planPath = Types::stringOrNull($input->getOption('plan-json'), true);
@@ -909,6 +927,30 @@ final class AzuraCastInspectCommand extends CommandAbstract
             $plan['schedules'] = $stmt->fetchAll();
         }
         return $plan;
+    }
+
+    private function startImportedStation(Station $target): bool
+    {
+        $stationId = $target->id;
+        $target->has_started = true;
+        $this->em->persist($target);
+        $this->em->flush();
+
+        // Reload Station from DB so mounts, playlists, media and configs are fully hydrated before Queue/Liquidsoap.
+        $this->em->clear();
+        $fresh = $this->em->find(Station::class, $stationId);
+        if (!$fresh instanceof Station) {
+            throw new \RuntimeException('Failed to reload imported station before startup.');
+        }
+
+        $this->queue->buildQueue($fresh);
+        $this->configuration->writeConfiguration($fresh, true);
+        $this->nginx->writeConfiguration($fresh, true);
+
+        $this->adapters->getFrontendAdapter($fresh)->restart($fresh);
+        $this->adapters->getBackendAdapter($fresh)->restart($fresh);
+
+        return true;
     }
 
     private function selectSourceStation(PDO $db, ?string $shortName): array
