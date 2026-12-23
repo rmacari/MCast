@@ -212,12 +212,21 @@ for SRC_SHORT in "${STATIONS[@]}"; do
     ARGS+=(-F "execute=1")
   fi
 
+  # Ensure target migrations directory is writable by azuracast (PHP-FPM) so .admission.lock succeeds.
+  docker exec "$MCAST_CONTAINER" sh -c "mkdir -p /var/azuracast/migrations && chown -R azuracast:azuracast /var/azuracast/migrations && chmod 775 /var/azuracast/migrations" 2>/dev/null || true
+
   COOKIE_JAR="$TMP/cookies.txt"
   touch "$COOKIE_JAR"
   chmod 600 "$COOKIE_JAR"
 
-  LOCATION=$(curl -c "$COOKIE_JAR" "${ARGS[@]}" -D - -o /dev/null --max-time 7200 | tr -d '\r' | sed -n 's/^Location: //Ip' | head -1)
-  [[ -n "$LOCATION" ]] || die "o wizard não retornou um job para $SRC_SHORT"
+  RESP_HEADERS="$TMP/resp_headers.txt"
+  RESP_BODY="$TMP/resp_body.txt"
+  HTTP_CODE=$(curl -sS -c "$COOKIE_JAR" "${ARGS[@]}" -D "$RESP_HEADERS" -o "$RESP_BODY" -w '%{http_code}' --max-time 7200 || true)
+  LOCATION=$(tr -d '\r' < "$RESP_HEADERS" | sed -n 's/^Location: //Ip' | head -1)
+  if [[ -z "$LOCATION" ]]; then
+    BODY_PREVIEW=$(sed -E 's/<[^>]+>/ /g' "$RESP_BODY" 2>/dev/null | tr -s '[:space:]' ' ' | head -c 260)
+    die "o wizard não retornou um job para $SRC_SHORT (HTTP ${HTTP_CODE:-000}: ${BODY_PREVIEW:-sem corpo})"
+  fi
   JOB=$(printf '%s' "$LOCATION" | sed -E 's/.*job=([a-f0-9]+).*/\1/')
   echo "Job criado para $SRC_SHORT: $JOB"
 

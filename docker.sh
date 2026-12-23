@@ -783,7 +783,8 @@ PY
     fi
   fi
 
-  # Ensure the migration wizard has a local token and pass the actual MCast URL.
+  # Ensure the migration wizard has a local token, writable migrations dir, and pass the actual MCast URL.
+  docker exec mcast sh -c "mkdir -p /var/azuracast/migrations && chown -R azuracast:azuracast /var/azuracast/migrations && chmod 775 /var/azuracast/migrations" 2>/dev/null || true
   if ! docker exec mcast test -f /var/azuracast/migration_token 2>/dev/null; then
     TOKEN_GENERATED=$(openssl rand -hex 24 2>/dev/null || date +%s%N)
     docker exec mcast sh -c "printf '%s\n' '$TOKEN_GENERATED' > /var/azuracast/migration_token; chown azuracast:azuracast /var/azuracast/migration_token; chmod 600 /var/azuracast/migration_token" 2>/dev/null || true
@@ -829,7 +830,15 @@ PY
     if [[ -t 0 ]]; then
       if ask "$(mcast_msg migrate_prompt)" Y; then
         did_migrate=1
-        ./migrate-from-azuracast.sh
+        local mig_rc=0
+        ./migrate-from-azuracast.sh || mig_rc=$?
+        if [[ "$mig_rc" -ne 0 ]]; then
+          echo ""
+          echo "[ERROR] AzuraCast migration failed with exit code ${mig_rc}."
+          echo "        MCast staging is running at ${PUBLIC_URL}/, but migration did NOT complete."
+          echo "        AzuraCast origin was NOT stopped. Re-run './docker.sh migrate-azuracast' to retry."
+          exit "$mig_rc"
+        fi
       fi
     else
       echo "[INFO] Non-interactive session detected; skipping automatic migration prompt. Run './docker.sh migrate-azuracast' interactively when ready."
