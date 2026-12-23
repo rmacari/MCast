@@ -397,7 +397,7 @@ for SRC_SHORT in "${STATIONS[@]}"; do
 
   while true; do
     sleep 5
-    PAGE=$(curl -s -b "$COOKIE_JAR" "$MCAST_URL/migrate?job=$JOB" --max-time 30)
+    PAGE=$(curl -s -b "$COOKIE_JAR" "$MCAST_URL/migrate?job=$JOB" --max-time 30 || true)
     if printf '%s' "$PAGE" | grep -q 'Status: <strong>done'; then
       if [[ "$DRY_RUN" != "1" ]]; then
         write_station_done_marker "$SRC_SHORT" "$DST_SHORT" "$JOB"

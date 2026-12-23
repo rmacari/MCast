@@ -274,6 +274,8 @@ final class RunJobCommand extends CommandAbstract
                 '--skip-networking',
                 '--skip-local-infile',
                 '--secure-file-priv=/dev/null',
+                '--innodb-buffer-pool-size=32M',
+                '--performance-schema=OFF',
                 '--pid-file=' . $dir . '/db.pid',
             ];
             if (null !== $runAsUser) {
@@ -283,14 +285,40 @@ final class RunJobCommand extends CommandAbstract
             if (!is_resource($dbProcess)) {
                 throw new \RuntimeException('Falha ao iniciar o banco temporário.');
             }
-            for ($i = 0; $i < 30; $i++) {
+            $timeoutSec = max(2, min(300, (int)(getenv('MCAST_TEMP_DB_TIMEOUT_SECONDS') ?: 60)));
+            $maxLoops = $timeoutSec * 2;
+            $dbReady = false;
+            $exitedEarly = false;
+            for ($i = 0; $i < $maxLoops; $i++) {
                 usleep(500000);
                 if (file_exists($socket)) {
+                    $probe = new Process(['mariadb', '--socket=' . $socket, '-uroot', '-e', 'SELECT 1'], $dir);
+                    $probe->setTimeout(5);
+                    $probe->run();
+                    if ($probe->isSuccessful()) {
+                        $dbReady = true;
+                        break;
+                    }
+                }
+                $st = proc_get_status($dbProcess);
+                if (empty($st['running'])) {
+                    $exitedEarly = true;
                     break;
                 }
             }
-            if (!file_exists($socket)) {
-                throw new \RuntimeException('Banco temporário não iniciou.');
+            if (!$dbReady) {
+                $dbLogTail = '';
+                if (is_file($dir . '/db.log')) {
+                    $lines = @file($dir . '/db.log', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+                    $dbLogTail = trim(implode(' | ', array_slice($lines, -5)));
+                }
+                $reason = $exitedEarly
+                    ? 'processo encerrado prematuramente'
+                    : sprintf('timeout após %ds aguardando conexão', $timeoutSec);
+                throw new \RuntimeException(
+                    'Banco temporário não iniciou (' . $reason . ').'
+                    . ($dbLogTail !== '' ? ' db.log: ' . $dbLogTail : '')
+                );
             }
             $importPass = bin2hex(random_bytes(16));
             $setupSql = sprintf(
