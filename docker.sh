@@ -809,19 +809,72 @@ PY
   fi
   .env --file .env get AZURACAST_HTTP_PORT >/dev/null 2>&1 || true
   local PUBLIC_HOST="${MCAST_PUBLIC_HOST:-}"
+  if [[ -z "$PUBLIC_HOST" && "$HAS_AZURACAST_RUNNING" -eq 1 ]]; then
+    # Preserve valid public hostname configured on the AzuraCast origin (never reverse DNS).
+    local origin_base_url origin_host
+    origin_base_url="$(docker exec -u azuracast azuracast php -r 'require "/var/azuracast/www/vendor/autoload.php"; $app = App\AppFactory::createApp(); $s = $app->getContainer()->get(App\Entity\Repository\SettingsRepository::class)->readSettings(); echo (string)($s->base_url ?? "");' 2>/dev/null || true)"
+    origin_host="$(python3 - "$origin_base_url" <<'PY'
+import ipaddress, sys, urllib.parse
+raw = (sys.argv[1] or "").strip()
+if not raw:
+    sys.exit(0)
+if "://" not in raw:
+    raw = "http://" + raw
+p = urllib.parse.urlparse(raw)
+h = (p.hostname or "").strip().lower()
+if not h or h in ("localhost", "127.0.0.1", "::1"):
+    sys.exit(0)
+try:
+    ip = ipaddress.ip_address(h)
+    if ip.is_private or ip.is_loopback or ip.is_link_local:
+        sys.exit(0)
+except ValueError:
+    if "." not in h:
+        sys.exit(0)
+print(h)
+PY
+)"
+    if [[ -n "$origin_host" ]]; then
+      PUBLIC_HOST="$origin_host"
+    fi
+  fi
   if [[ -z "$PUBLIC_HOST" ]]; then
-    PUBLIC_HOST="$(curl -fsS --max-time 3 https://api.ipify.org 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || echo '127.0.0.1')"
+    local detected_ip
+    detected_ip="$(curl -fsS --max-time 3 https://api.ipify.org 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || echo '127.0.0.1')"
+    if [[ -t 0 ]]; then
+      local entered_host=""
+      read -r -p "Public domain or IP for MCast URLs [${detected_ip}]: " entered_host || true
+      entered_host="$(python3 - "$entered_host" <<'PY'
+import sys, urllib.parse
+raw = (sys.argv[1] or "").strip()
+if not raw:
+    sys.exit(0)
+if "://" in raw:
+    print((urllib.parse.urlparse(raw).hostname or "").strip())
+else:
+    print(raw.strip("/").strip("[]"))
+PY
+)"
+      PUBLIC_HOST="${entered_host:-$detected_ip}"
+    else
+      PUBLIC_HOST="$detected_ip"
+    fi
+  fi
+  # Format host safely for URLs (bracket IPv6 literals).
+  local URL_HOST="$PUBLIC_HOST"
+  if [[ "$URL_HOST" == *:* && "$URL_HOST" != \[*\] ]]; then
+    URL_HOST="[${URL_HOST}]"
   fi
   if [[ -n "${STAGING_COMPOSE:-}" ]]; then
     export MCAST_URL="http://127.0.0.1:${MCAST_HTTP}"
-    local PUBLIC_URL="http://${PUBLIC_HOST}:${MCAST_HTTP}"
+    local PUBLIC_URL="http://${URL_HOST}:${MCAST_HTTP}"
   else
     local WEB_PORT="${REPLY:-80}"
     export MCAST_URL="http://127.0.0.1:${WEB_PORT}"
     if [[ "$WEB_PORT" == "80" ]]; then
-      local PUBLIC_URL="http://${PUBLIC_HOST}"
+      local PUBLIC_URL="http://${URL_HOST}"
     else
-      local PUBLIC_URL="http://${PUBLIC_HOST}:${WEB_PORT}"
+      local PUBLIC_URL="http://${URL_HOST}:${WEB_PORT}"
     fi
   fi
 
@@ -906,7 +959,7 @@ PY
           echo "  Panel: ${PUBLIC_URL}/"
           echo "  Public listener page: ${PUBLIC_URL}/public/mcast_demo"
           echo "  Stream (web proxy): ${PUBLIC_URL}/listen/mcast_demo/radio.mp3"
-          echo "  Direct stream (Icecast): http://${PUBLIC_HOST}:${MCAST_STREAM:-8000}/radio.mp3"
+          echo "  Direct stream (Icecast): http://${URL_HOST}:${MCAST_STREAM:-8000}/radio.mp3"
         else
           mcast_msg demo_initializing "${PUBLIC_URL}/"
         fi
