@@ -214,10 +214,6 @@
         </div>
     </header>
 
-    <div class="container-fluid pt-3">
-        <staging-migration-banner />
-    </div>
-
     <slot/>
 
     <lightbox ref="$lightbox"/>
@@ -226,7 +222,6 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from "vue";
 import Lightbox from "~/components/Common/Lightbox.vue";
-import StagingMigrationBanner from "~/components/Common/StagingMigrationBanner.vue";
 import InlinePlayer from "~/components/InlinePlayer.vue";
 import IcecastVuMeter from "~/components/Common/IcecastVuMeter.vue";
 import { GlobalPermissions } from "~/entities/ApiInterfaces.ts";
