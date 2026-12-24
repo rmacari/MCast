@@ -100,7 +100,7 @@ final class UpdateCheck
                         ),
                         type: FlashLevels::Info,
                         actionLabel: __('About Release Channels'),
-                        actionUrl: '/docs/getting-started/updates/release-channels/'
+                        actionUrl: 'https://mcast.com.br/docs/getting-started/updates/release-channels/'
                     )
                 );
             }

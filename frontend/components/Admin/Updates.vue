@@ -58,7 +58,7 @@
                     <template #footer_actions>
                         <a
                             class="btn btn-info"
-                            href="/docs/getting-started/updates/release-channels/"
+                            href="https://mcast.com.br/docs/getting-started/updates/release-channels/"
                             target="_blank"
                         >
                             <icon-ic-info/>
@@ -141,7 +141,7 @@
 
                         <a
                             class="btn btn-info"
-                            href="/docs/getting-started/updates/"
+                            href="https://mcast.com.br/docs/getting-started/updates/"
                             target="_blank"
                         >
                             <icon-ic-info/>

@@ -16,7 +16,7 @@
                 >
                     <template #description>
                         <a
-                            href="/docs/getting-started/updates/release-channels/"
+                            href="https://mcast.com.br/docs/getting-started/updates/release-channels/"
                             target="_blank"
                         >
                             {{ $gettext('Learn more about release channels in the MCast docs.') }}
