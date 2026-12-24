@@ -222,9 +222,7 @@ const checkForUpdates = async () => {
 const { $gettext } = useTranslate();
 
 const langReleaseChannel = computed(() => {
-    return props.value?.releaseChannel === "stable"
-        ? $gettext("Stable")
-        : $gettext("Rolling Release");
+    return $gettext("Release");
 });
 
 const needsUpdates = computed(() => {

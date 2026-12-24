@@ -287,9 +287,7 @@ const tabClass = useFormTabClass(computed(() => r$.value.$groups.servicesTab));
 const { $gettext } = useTranslate();
 
 const langReleaseChannel = computed(() => {
-    return props.releaseChannel === "stable"
-        ? $gettext("Stable")
-        : $gettext("Rolling Release");
+    return $gettext("Release");
 });
 
 const avatarServiceOptions = computed(() => {
