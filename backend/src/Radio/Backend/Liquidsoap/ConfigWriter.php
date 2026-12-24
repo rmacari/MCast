@@ -1249,7 +1249,7 @@ final class ConfigWriter implements EventSubscriberInterface
             case AudioProcessingMethods::StereoTool:
                 // Stereo Tool processing
                 if (!StereoTool::isReady($station)) {
-                    return;
+                    break;
                 }
 
                 $stereoToolLibraryPath = StereoTool::getLibraryPath();
