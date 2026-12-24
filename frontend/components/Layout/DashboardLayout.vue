@@ -179,7 +179,7 @@
                 <li>
                     <a
                         class="dropdown-item"
-                        href="/docs/"
+                        href="https://mcast.com.br/docs/"
                         target="_blank"
                     >
                         <icon-ic-support/>
@@ -189,7 +189,7 @@
                 <li>
                     <a
                         class="dropdown-item"
-                        href="/docs/help/troubleshooting/"
+                        href="https://mcast.com.br/docs/help/troubleshooting/"
                         target="_blank"
                     >
                         <icon-ic-help/>

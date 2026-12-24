@@ -47,7 +47,7 @@
                     </p>
                     <p class="card-text">
                         <a
-                            href="/docs/help/troubleshooting/"
+                            href="https://mcast.com.br/docs/help/troubleshooting/"
                             target="_blank"
                         >
                             {{ $gettext('Support Documents') }}

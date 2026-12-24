@@ -81,7 +81,7 @@
                 {{ $gettext('Setup instructions for broadcasting software are available on the MCast wiki.') }}
                 <br>
                 <a
-                    href="/docs/user-guide/streaming-software/"
+                    href="https://mcast.com.br/docs/user-guide/streaming-software/"
                     target="_blank"
                 >
                     {{ $gettext('MCast Wiki') }}

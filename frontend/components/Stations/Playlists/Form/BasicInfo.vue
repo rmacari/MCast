@@ -124,7 +124,7 @@
                     >
                         <template #description>
                             <a
-                                href="/docs/user-guide/playlists/#advanced-playlists"
+                                href="https://mcast.com.br/docs/user-guide/playlists/#advanced-playlists"
                                 target="_blank"
                             >
                                 {{ $gettext('Learn about Advanced Playlists') }}
