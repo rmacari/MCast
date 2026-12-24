@@ -222,6 +222,13 @@ final class Settings implements Stringable
     public bool $check_for_updates = true;
 
     #[
+        OA\Property(description: "Enable Master Me (Internal Processing) tab in stations", example: "false"),
+        ORM\Column(options: ['default' => false]),
+        Serializer\Groups(self::GROUP_GENERAL)
+    ]
+    public bool $enable_master_me = false;
+
+    #[
         ORM\Column(name: 'update_results', type: 'json', nullable: true),
         Attributes\AuditIgnore
     ]

@@ -1835,6 +1835,7 @@ export interface VueDashboardGlobals {
     showAlbumArt: boolean;
     supportedLocales: Record<string, string>;
     analyticsLevel: AnalyticsLevel;
+    enableMasterMe?: boolean;
 }
 
 export interface VueStationFeatures {
@@ -2162,6 +2163,7 @@ export interface Settings {
      * @example "true"
      */
     check_for_updates?: boolean;
+    enable_master_me?: boolean;
     /**
      * Results of the latest update check.
      * @example ""

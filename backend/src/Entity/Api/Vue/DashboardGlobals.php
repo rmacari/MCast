@@ -41,6 +41,8 @@ final class DashboardGlobals
         public HashMap $supportedLocales,
         #[OA\Property]
         public AnalyticsLevel $analyticsLevel,
+        #[OA\Property]
+        public bool $enableMasterMe = false,
     ) {
     }
 }

@@ -59,7 +59,8 @@ final class DashboardAction implements SingleActionInterface
             showCharts: $settings->isAnalyticsEnabled(),
             showAlbumArt: !$settings->hide_album_art,
             supportedLocales: new HashMap($supportedLocales),
-            analyticsLevel: $settings->analytics ?? AnalyticsLevel::default()
+            analyticsLevel: $settings->analytics ?? AnalyticsLevel::default(),
+            enableMasterMe: $settings->enable_master_me
         );
 
         return $view->renderVuePage(

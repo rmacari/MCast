@@ -29,6 +29,7 @@ type Form = Required<
         | "enable_all_webhooks"
         | "filter_local_user_urls"
         | "check_for_updates"
+        | "enable_master_me"
         | "acme_email"
         | "acme_domains"
         | "mail_enabled"
@@ -67,6 +68,7 @@ export const useAdminSettingsForm = defineStore("form-admin-settings", () => {
         enable_all_webhooks: true,
         filter_local_user_urls: true,
         check_for_updates: true,
+        enable_master_me: false,
         acme_email: "",
         acme_domains: "",
         mail_enabled: false,
@@ -109,6 +111,7 @@ export const useAdminSettingsForm = defineStore("form-admin-settings", () => {
                 ],
                 servicesTab: [
                     fields.check_for_updates,
+                    fields.enable_master_me,
                     fields.acme_email,
                     fields.acme_domains,
                     fields.mail_enabled,

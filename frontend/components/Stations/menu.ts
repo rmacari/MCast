@@ -7,6 +7,7 @@ import {
 } from "~/functions/filterMenu.ts";
 import { useStationData } from "~/functions/useStationQuery.ts";
 import { useUserAllowedForStation } from "~/functions/useUserallowedForStation.ts";
+import { useAzuraCastDashboardGlobals } from "~/vendor/azuracast.ts";
 import { useTranslate } from "~/vendor/gettext.ts";
 import IconBiBroadcast from "~icons/bi/broadcast";
 import IconIcAssignment from "~icons/ic/baseline-assignment";
@@ -26,6 +27,7 @@ export function useStationsMenu() {
 
     const station = useStationData();
     const { userAllowedForStation } = useUserAllowedForStation();
+    const { enableMasterMe } = useAzuraCastDashboardGlobals();
 
     const buildFullMenu = (): RawMenuCategory[] => [
         {
@@ -89,10 +91,11 @@ export function useStationsMenu() {
                 },
                 {
                     key: "internal_processor",
-                    label: $gettext("Internal Processing"),
+                    label: $gettext("Master Me"),
                     url: {
                         name: "stations:internal_processor",
                     },
+                    visible: () => Boolean(enableMasterMe),
                 },
             ],
         },
