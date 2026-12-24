@@ -28,6 +28,9 @@ final class Version
     /** @var string The current latest stable version. */
     public const STABLE_VERSION = '0.24.1';
 
+    /** @var string The current MCast release version. */
+    public const MCAST_VERSION = '1.0.1';
+
     private string $repoDir;
 
     public function __construct(
@@ -175,7 +178,12 @@ final class Version
             return 'MCast Dev ' . $commitText;
         }
 
-        return 'MCast v1.0.0 (core ' . self::STABLE_VERSION . ')';
+        $commitShort = trim((string)($details['commit_short'] ?? ''));
+        if ('' !== $commitShort && 'unknown' !== strtolower($commitShort)) {
+            return sprintf('MCast v%s (build %s)', self::MCAST_VERSION, $commitShort);
+        }
+
+        return 'MCast v' . self::MCAST_VERSION;
     }
 
     /**
