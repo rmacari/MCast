@@ -193,17 +193,6 @@ services:
         max-size: "1m"
         max-file: "5"
 
-  updater:
-    container_name: mcast_updater
-    image: ghcr.io/azuracast/updater:latest
-    restart: unless-stopped
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    logging:
-      options:
-        max-size: "1m"
-        max-file: "5"
-
 volumes:
   db_data: { }
   acme: { }

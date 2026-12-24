@@ -455,12 +455,12 @@ run-installer() {
   curl -fsSL "https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/docker-compose.installer.yml" -o docker-compose.installer.yml || return $?
 
   local installer_rc=0
-  dc -p azuracast_installer -f docker-compose.installer.yml pull || installer_rc=$?
+  dc -p mcast_installer -f docker-compose.installer.yml pull || installer_rc=$?
   if [[ "$installer_rc" -ne 0 ]]; then
     rm -f docker-compose.installer.yml
     return "$installer_rc"
   fi
-  dc -p azuracast_installer -f docker-compose.installer.yml run --rm installer install "$@" || installer_rc=$?
+  dc -p mcast_installer -f docker-compose.installer.yml run --rm installer install "$@" || installer_rc=$?
 
   rm -f docker-compose.installer.yml
   return "$installer_rc"
