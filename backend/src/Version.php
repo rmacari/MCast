@@ -156,29 +156,8 @@ final class Version
     public function getVersionText(bool $asHtml = true): string
     {
         $details = $this->getDetails();
-        $releaseChannel = $this->getReleaseChannelEnum();
-
-        if (ReleaseChannel::RollingRelease === $releaseChannel) {
-            if ($asHtml) {
-                $commitLink = 'https://github.com/rmacari/MCast/commit/' . $details['commit'];
-                $commitText = sprintf(
-                    '#<a href="%s" target="_blank">%s</a> (%s)',
-                    $commitLink,
-                    $details['commit_short'],
-                    $details['commit_date']
-                );
-            } else {
-                $commitText = sprintf(
-                    '%s (%s)',
-                    $details['commit_short'],
-                    $details['commit_date']
-                );
-            }
-
-            return 'MCast Dev ' . $commitText;
-        }
-
         $commitShort = trim((string)($details['commit_short'] ?? ''));
+
         if ('' !== $commitShort && 'unknown' !== strtolower($commitShort)) {
             return sprintf('MCast v%s (build %s)', self::MCAST_VERSION, $commitShort);
         }
