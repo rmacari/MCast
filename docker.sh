@@ -151,11 +151,7 @@ get-release-channel() {
 }
 
 get-release-branch-name() {
-  if [[ $(get-release-channel) == "stable" ]]; then
-    echo "stable"
-  else
-    echo "main"
-  fi
+  echo "main"
 }
 
 # This is a general-purpose function to ask Yes/No questions in Bash, either
@@ -1131,14 +1127,19 @@ update-self() {
   local AZURACAST_RELEASE_BRANCH
   AZURACAST_RELEASE_BRANCH=$(get-release-branch-name)
 
-  curl -H 'Cache-Control: no-cache, no-store' -fsSL \
-    https://raw.githubusercontent.com/rmacari/MCast/$AZURACAST_RELEASE_BRANCH/docker.sh?$(date +%s) \
-    -o docker.sh
-  chmod a+x docker.sh
+  if ! curl -H 'Cache-Control: no-cache, no-store' -fsSL \
+    "https://raw.githubusercontent.com/rmacari/MCast/${AZURACAST_RELEASE_BRANCH}/docker.sh?$(date +%s)" \
+    -o docker.sh.tmp; then
+    rm -f docker.sh.tmp
+    echo "[ERROR] Failed to download updated docker.sh from branch '${AZURACAST_RELEASE_BRANCH}'." >&2
+    exit 1
+  fi
+  chmod a+x docker.sh.tmp
+  mv -f docker.sh.tmp docker.sh
 
   echo "New Docker utility script downloaded."
   echo "You can now re-run any previous command with the updated utility script."
-  exit
+  exit 0
 }
 
 #
