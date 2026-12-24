@@ -269,22 +269,30 @@
                         {{ $gettext('Update Metadata') }}
                     </span>
                 </button>
-                <button
-                    id="btn_talkover"
-                    type="button"
-                    class="btn mcast-action-btn"
-                    :class="{ 'is-active': showTalkOver }"
-                    :aria-expanded="showTalkOver"
-                    aria-controls="talkover-panel"
-                    :disabled="!isCliveOn"
+                <span
+                    class="mcast-talkover-wrap"
+                    :class="{ 'is-disabled-hint': !isCliveOn }"
                     :title="isCliveOn
                         ? $gettext('Open microphone controls')
-                        : $gettext('Enable Clive Audio Processor to use Talk on Air')"
-                    @click="showTalkOver = !showTalkOver"
+                        : $gettext('Available only when Clive is ON for this station')"
+                    :data-tooltip="!isCliveOn
+                        ? $gettext('Available only when Clive is ON for this station')
+                        : undefined"
                 >
-                    <icon-ic-mic aria-hidden="true" />
-                    <span>{{ $gettext('Talk on Air') }}</span>
-                </button>
+                    <button
+                        id="btn_talkover"
+                        type="button"
+                        class="btn mcast-action-btn w-100"
+                        :class="{ 'is-active': showTalkOver }"
+                        :aria-expanded="showTalkOver"
+                        aria-controls="talkover-panel"
+                        :disabled="!isCliveOn"
+                        @click="showTalkOver = !showTalkOver"
+                    >
+                        <icon-ic-mic aria-hidden="true" />
+                        <span>{{ $gettext('Talk on Air') }}</span>
+                    </button>
+                </span>
             </div>
         </template>
 
@@ -873,5 +881,32 @@ const onMetadataUpdated = (payload: { title: string; artist: string }) => {
         opacity: 0.65;
         transform: scale(0.88);
     }
+}
+.mcast-talkover-wrap {
+    position: relative;
+    display: flex;
+    flex: 1;
+}
+.mcast-talkover-wrap.is-disabled-hint {
+    cursor: not-allowed;
+}
+.mcast-talkover-wrap.is-disabled-hint:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    z-index: 30;
+    pointer-events: none;
 }
 </style>
