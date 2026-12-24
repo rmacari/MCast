@@ -146,37 +146,38 @@ final class SiteBuilder
         $chatPage = $pagesBySlug['chat'] ?? ['title' => 'Bate-Papo & Pedidos Ao Vivo', 'excerpt' => $this->t($stationLang, 'req_sub')];
         $cta = $this->e((string)($config['hero_cta_label'] ?? 'Ouvir Ao Vivo'));
         $publicPlayerUrl = ($apiBase !== '' ? $apiBase : '') . '/public/' . $stationId;
+        $publicPlayerLabel = $this->t($stationLang, 'web_player');
         $publicPlayerBtnDesktop = $station->enable_public_page
-            ? '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><a class="btn-ghost" href="' . $this->e($publicPlayerUrl) . '" target="_blank" rel="noopener">⛶ Player Web</a></div>'
+            ? '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><a class="btn-ghost" href="' . $this->e($publicPlayerUrl) . '" target="_blank" rel="noopener">⛶ ' . $this->e($publicPlayerLabel) . '</a></div>'
             : '';
         $publicPlayerBtnMobile = $station->enable_public_page
-            ? '<a class="btn-ghost mobile-webplayer-link" href="' . $this->e($publicPlayerUrl) . '" target="_blank" rel="noopener">⛶ Player Web</a>'
+            ? '<a class="btn-ghost mobile-webplayer-link" href="' . $this->e($publicPlayerUrl) . '" target="_blank" rel="noopener">⛶ ' . $this->e($publicPlayerLabel) . '</a>'
             : '';
         $chatBody = '<section class="section chat-page-section"><div class="program-hero chat-page-hero"><div><h1>' . $this->e((string)$chatPage['title']) . '</h1>'
             . '<p>' . $this->e((string)($chatPage['excerpt'] ?: $this->t($stationLang, 'req_sub_station'))) . '</p></div>'
             . $publicPlayerBtnDesktop . '</div>'
             . '<div class="chat-layout">'
-            . '<div class="player-card"><div class="np-row"><div class="np-art-wrap"><img id="mcast-np-art" class="np-art" src="" alt="Capa"><button id="mcast-share-btn" type="button" class="share-float-btn" aria-label="Compartilhar música" title="Compartilhar música">↗</button><button id="mcast-play-btn" type="button" class="btn-primary play-circle-btn" aria-label="' . $cta . '">▶</button></div>'
-            . '<div><div id="mcast-np-listeners" class="np-badge">● AO VIVO</div>'
-            . '<div id="mcast-np-title" class="np-title">Carregando...</div>'
+            . '<div class="player-card"><div class="np-row"><div class="np-art-wrap"><img id="mcast-np-art" class="np-art" src="" alt="Cover"><button id="mcast-share-btn" type="button" class="share-float-btn" aria-label="' . $this->e($this->t($stationLang, 'share_song')) . '" title="' . $this->e($this->t($stationLang, 'share_song')) . '">↗</button><button id="mcast-play-btn" type="button" class="btn-primary play-circle-btn" aria-label="' . $cta . '">▶</button></div>'
+            . '<div><div id="mcast-np-listeners" class="np-badge">● ' . $this->e($this->t($stationLang, 'live_badge')) . '</div>'
+            . '<div id="mcast-np-title" class="np-title">' . $this->e($this->t($stationLang, 'loading')) . '</div>'
             . '<div id="mcast-np-artist" class="np-artist"></div></div></div>'
             . '<div class="vote-row"><button id="mcast-like-btn" type="button" class="vote-btn">👍 <span id="mcast-like-count">0</span></button><button id="mcast-dislike-btn" type="button" class="vote-btn">👎 <span id="mcast-dislike-count">0</span></button></div>'
             . '<div class="player-controls">'
-            . '<button id="mcast-eq-btn" type="button" class="btn-ghost" title="Equalizador 10 bandas">🎛️ EQ</button>'
-            . '<button id="mcast-req-btn" type="button" class="btn-ghost">🎵 Pedir Música</button></div>'
-            . '<button id="mcast-open-chat-mobile" type="button" class="btn-primary mobile-open-chat-btn">💬 Ver Chat</button>'
-            . '<div class="mobile-bottom-links">' . $publicPlayerBtnMobile . '<button id="mcast-install-btn-mobile" type="button" class="btn-ghost mobile-webplayer-link" onclick="window.__mcastOpenInstall && window.__mcastOpenInstall()">📲 Instalar App</button></div>'
+            . '<button id="mcast-eq-btn" type="button" class="btn-ghost" title="' . $this->e($this->t($stationLang, 'eq_title')) . '">🎛️ EQ</button>'
+            . '<button id="mcast-req-btn" type="button" class="btn-ghost">🎵 ' . $this->e($this->t($stationLang, 'req_title')) . '</button></div>'
+            . '<button id="mcast-open-chat-mobile" type="button" class="btn-primary mobile-open-chat-btn">💬 ' . $this->e($this->t($stationLang, 'open_chat')) . '</button>'
+            . '<div class="mobile-bottom-links">' . $publicPlayerBtnMobile . '<button id="mcast-install-btn-mobile" type="button" class="btn-ghost mobile-webplayer-link" onclick="window.__mcastOpenInstall && window.__mcastOpenInstall()">' . $this->e($this->t($stationLang, 'install_app')) . '</button></div>'
             . '<div class="player-controls chat-vol-row"><label style="font-size:0.82rem;color:var(--muted)">Volume <input id="mcast-vol" type="range" min="0" max="1" step="0.05" value="0.9"></label></div>'
             . '<audio id="mcast-live-audio" crossorigin="anonymous" preload="none" playsinline></audio></div>'
-            . '<div id="mcast-chat-panel" class="chat-panel"><div class="chat-panel-head"><span>💬 Chat ao Vivo</span><div style="display:flex;align-items:center;gap:0.45rem;"><button id="mcast-chat-user-badge" type="button" class="mode-btn" style="margin:0;display:none;" title="Configurações do perfil"></button><button id="mcast-chat-auth-btn" type="button" class="mode-btn" style="margin:0;">🔐 Acessar Conta</button><button id="mcast-chat-mobile-close" type="button" class="mode-btn mobile-close-chat-btn" style="margin:0;" aria-label="Fechar chat">✕</button></div></div>'
-            . '<div id="mcast-chat-messages" class="chat-messages"><p style="color:var(--muted);text-align:center;margin:2rem 0">Carregando mensagens...</p></div>'
+            . '<div id="mcast-chat-panel" class="chat-panel"><div class="chat-panel-head"><span>💬 ' . $this->e($this->t($stationLang, 'live_chat')) . '</span><div style="display:flex;align-items:center;gap:0.45rem;"><button id="mcast-chat-user-badge" type="button" class="mode-btn" style="margin:0;display:none;" title="Profile"></button><button id="mcast-chat-auth-btn" type="button" class="mode-btn" style="margin:0;">🔐 ' . $this->e($this->t($stationLang, 'login')) . '</button><button id="mcast-chat-mobile-close" type="button" class="mode-btn mobile-close-chat-btn" style="margin:0;" aria-label="Close">✕</button></div></div>'
+            . '<div id="mcast-chat-messages" class="chat-messages"><p style="color:var(--muted);text-align:center;margin:2rem 0">' . $this->e($this->t($stationLang, 'loading_messages')) . '</p></div>'
             . '<form id="mcast-chat-form" class="chat-form">'
             . '<div id="mcast-chat-reply-bar" class="chat-reply-bar" style="display:none;"></div>'
-            . '<input id="mcast-chat-name" class="chat-input" type="text" maxlength="40" placeholder="Seu nome ou apelido">'
+            . '<input id="mcast-chat-name" class="chat-input" type="text" maxlength="40" placeholder="' . $this->e($this->t($stationLang, 'chat_nick_ph')) . '">'
             . '<div id="mcast-emoji-popover" style="display:none;flex-wrap:wrap;gap:0.3rem;padding:0.45rem;border-radius:10px;background:var(--surface);border:1px solid var(--border);">'
             . '<button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">😀</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">😂</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">😍</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">🔥</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">❤️</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">👏</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">🎵</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">🎶</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">🎸</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">🎧</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">📻</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">🙌</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">🎉</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">😎</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">👍</button><button type="button" class="mode-btn mcast-emoji-opt" style="margin:0;padding:0.25rem 0.45rem;">💯</button></div>'
-            . '<div class="chat-form-row"><button id="mcast-chat-emoji-btn" type="button" class="mode-btn" style="margin:0;" title="Inserir emoji">😊</button><input id="mcast-chat-input" class="chat-input" type="text" maxlength="300" placeholder="Escreva no chat ou peça uma música..." required>'
-            . '<button type="submit" class="btn-primary">Enviar</button></div></form></div>'
+            . '<div class="chat-form-row"><button id="mcast-chat-emoji-btn" type="button" class="mode-btn" style="margin:0;" title="Emoji">😊</button><input id="mcast-chat-input" class="chat-input" type="text" maxlength="300" placeholder="' . $this->e($this->t($stationLang, 'chat_input_ph')) . '" required>'
+            . '<button type="submit" class="btn-primary">' . $this->e($this->t($stationLang, 'send')) . '</button></div></form></div>'
             . '</div></section>';
         file_put_contents(
             $tmpDir . '/chat/index.html',
@@ -1702,6 +1703,9 @@ HTML;
                 'confirm_pass_ph' => 'Confirme a nova senha', 'save_new_pass' => 'Salvar nova senha',
                 'eq_title' => 'Equalizador', 'eq_drag' => 'arraste', 'eq_close' => 'Fechar equalizador',
                 'eq_bass' => 'Grave', 'eq_vocal' => 'Voz', 'eq_vshape' => 'Graves &amp; Agudos', 'eq_custom' => 'Personalizado', 'eq_save' => 'Salvar',
+                'web_player' => 'Player Web', 'share_song' => 'Compartilhar música', 'live_badge' => 'AO VIVO', 'loading' => 'Carregando...',
+                'open_chat' => 'Ver Chat', 'live_chat' => 'Chat ao Vivo', 'loading_messages' => 'Carregando mensagens...',
+                'chat_input_ph' => 'Escreva no chat ou peça uma música...', 'send' => 'Enviar',
             ],
             'en' => [
                 'html_lang' => 'en',
@@ -1751,6 +1755,9 @@ HTML;
                 'confirm_pass_ph' => 'Confirm new password', 'save_new_pass' => 'Save new password',
                 'eq_title' => 'Equalizer', 'eq_drag' => 'drag', 'eq_close' => 'Close equalizer',
                 'eq_bass' => 'Bass', 'eq_vocal' => 'Vocal', 'eq_vshape' => 'Bass &amp; Treble', 'eq_custom' => 'Custom', 'eq_save' => 'Save',
+                'web_player' => 'Web Player', 'share_song' => 'Share song', 'live_badge' => 'LIVE', 'loading' => 'Loading...',
+                'open_chat' => 'Open Chat', 'live_chat' => 'Live Chat', 'loading_messages' => 'Loading messages...',
+                'chat_input_ph' => 'Write in the chat or request a song...', 'send' => 'Send',
             ],
             'es' => [
                 'html_lang' => 'es',
@@ -1800,6 +1807,9 @@ HTML;
                 'confirm_pass_ph' => 'Confirma la nueva contraseña', 'save_new_pass' => 'Guardar nueva contraseña',
                 'eq_title' => 'Ecualizador', 'eq_drag' => 'arrastrar', 'eq_close' => 'Cerrar ecualizador',
                 'eq_bass' => 'Graves', 'eq_vocal' => 'Voz', 'eq_vshape' => 'Graves y Agudos', 'eq_custom' => 'Personalizado', 'eq_save' => 'Guardar',
+                'web_player' => 'Reproductor Web', 'share_song' => 'Compartir canción', 'live_badge' => 'EN VIVO', 'loading' => 'Cargando...',
+                'open_chat' => 'Ver Chat', 'live_chat' => 'Chat en Vivo', 'loading_messages' => 'Cargando mensajes...',
+                'chat_input_ph' => 'Escribe en el chat o pide una canción...', 'send' => 'Enviar',
             ],
         ];
         return $dict[$code][$key] ?? $dict['en'][$key] ?? $key;

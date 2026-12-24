@@ -1046,7 +1046,12 @@ CSS;
       : mode;
     html.setAttribute('data-color-mode', resolved);
     const btn = document.getElementById('mcast-mode-toggle');
-    if (btn) btn.textContent = resolved === 'light' ? '🌙 Noite' : '☀️ Dia';
+    const _hl = (document.documentElement.lang || 'en').toLowerCase();
+    const _isPt = _hl.startsWith('pt');
+    const _isEs = _hl.startsWith('es');
+    if (btn) btn.textContent = resolved === 'light'
+      ? (_isPt ? '🌙 Noite' : (_isEs ? '🌙 Noche' : '🌙 Dark'))
+      : (_isPt ? '☀️ Dia' : (_isEs ? '☀️ Día' : '☀️ Light'));
     const mbtn = document.getElementById('mcast-mode-toggle-mobile');
     if (mbtn) mbtn.textContent = resolved === 'light' ? '🌙' : '☀️';
   };
@@ -1584,7 +1589,10 @@ CSS;
       }
       if (listenersEl && typeof data?.listeners?.current === 'number') {
         const extra = Math.max(0, Number(cfg.extraListeners ?? 10) || 0);
-        listenersEl.textContent = `● AO VIVO · ${data.listeners.current + extra} ouvindo`;
+        const _l = (document.documentElement.lang || 'en').toLowerCase();
+        const _live = _l.startsWith('pt') ? 'AO VIVO' : (_l.startsWith('es') ? 'EN VIVO' : 'LIVE');
+        const _lst = _l.startsWith('pt') ? 'ouvindo' : (_l.startsWith('es') ? 'escuchando' : 'listening');
+        listenersEl.textContent = `● ${_live} · ${data.listeners.current + extra} ${_lst}`;
       }
       if (!cfg.streamUrl && data?.station?.listen_url) {
         cfg.streamUrl = data.station.listen_url;
@@ -1706,7 +1714,10 @@ CSS;
         loginCta = document.createElement('button');
         loginCta.type = 'button';
         loginCta.id = 'mcast-chat-login-cta';
-        loginCta.textContent = '✨ Entrar ou criar conta para enviar mensagens';
+        const _cl = (document.documentElement.lang || 'en').toLowerCase();
+        loginCta.textContent = _cl.startsWith('pt')
+          ? '✨ Entrar ou criar conta para enviar mensagens'
+          : (_cl.startsWith('es') ? '✨ Inicia sesión o crea una cuenta para enviar mensajes' : '✨ Sign in or create an account to send messages');
         loginCta.style.cssText = 'width:100%;margin:0 0 8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(249,115,22,.55);background:rgba(249,115,22,.16);color:#ffedd5;font-size:.8rem;font-weight:700;cursor:pointer;';
         loginCta.addEventListener('click', () => { if (authBackdrop) authBackdrop.classList.add('is-open'); });
         chatForm.insertBefore(loginCta, chatForm.firstChild);
@@ -1729,7 +1740,10 @@ CSS;
         if (chatInput) chatInput.disabled = false;
       } else {
         if (userBadge) { userBadge.textContent = ''; userBadge.style.display = 'none'; }
-        if (authBtn) authBtn.textContent = '🔐 Entrar ou criar conta para enviar';
+        const _cl2 = (document.documentElement.lang || 'en').toLowerCase();
+        if (authBtn) authBtn.textContent = _cl2.startsWith('pt')
+          ? '🔐 Entrar ou criar conta para enviar'
+          : (_cl2.startsWith('es') ? '🔐 Inicia sesión o crea una cuenta para enviar' : '🔐 Sign in or create an account to send');
         if (chatName) { chatName.style.display = 'none'; }
         if (chatInput) chatInput.disabled = false;
       }
