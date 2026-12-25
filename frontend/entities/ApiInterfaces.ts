@@ -1882,6 +1882,7 @@ export interface VueStationGlobals {
     useManualAutoDj: boolean;
     showStreamsPublicCards?: boolean;
     enablePlaylistGroups?: boolean;
+    enableMasterMe?: boolean;
 }
 
 export interface VueUserGlobals {
@@ -2155,6 +2156,7 @@ export interface Settings {
     enable_static_nowplaying?: boolean;
     enable_podcasts?: boolean;
     enable_playlist_groups?: boolean;
+    enable_master_me?: boolean;
     show_station_streams_public_cards?: boolean;
     /** Listener Analytics Collection */
     analytics?: AnalyticsLevel | null;
@@ -2442,6 +2444,7 @@ export type Station = HasAutoIncrementId & {
     enable_on_demand_download?: boolean;
     enable_podcasts?: boolean;
     enable_playlist_groups?: boolean;
+    enable_master_me?: boolean;
     /**
      * Whether HLS streaming is enabled.
      * @example true
