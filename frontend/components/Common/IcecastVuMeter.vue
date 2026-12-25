@@ -78,6 +78,7 @@ let analyserR: AnalyserNode | null = null;
 let dataL: Float32Array<ArrayBuffer> | null = null;
 let dataR: Float32Array<ArrayBuffer> | null = null;
 let rafId: number | null = null;
+let hbTimer: ReturnType<typeof setInterval> | null = null;
 let peakHoldL = 0;
 let peakHoldR = 0;
 let peakTickL = 0;
@@ -129,7 +130,20 @@ const renderFrame = () => {
     rafId = requestAnimationFrame(renderFrame);
 };
 
+const sendVuHeartbeat = (on: boolean) => {
+    const stId = resolveStationId();
+    void fetch(`/api/station/${stId}/external-processor?vu_heartbeat=${on ? "1" : "0"}`, {
+        credentials: "same-origin",
+        keepalive: !on,
+    }).catch(() => {});
+};
+
 const stopVu = () => {
+    if (hbTimer !== null) {
+        clearInterval(hbTimer);
+        hbTimer = null;
+    }
+    sendVuHeartbeat(false);
     if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;
@@ -205,6 +219,8 @@ const startVu = async () => {
         }
         await el.play();
         active.value = true;
+        sendVuHeartbeat(true);
+        hbTimer = setInterval(() => sendVuHeartbeat(true), 45000);
         rafId = requestAnimationFrame(renderFrame);
     } catch {
         // Browser autoplay policy may block until user clicks VU On

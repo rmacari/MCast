@@ -35,6 +35,35 @@ final class ExternalProcessorAction
         $station = $request->getStation();
         $backendConfig = $station->backend_config;
 
+        $vuHb = $request->getQueryParams()['vu_heartbeat'] ?? null;
+        if (null !== $vuHb) {
+            $clientIp = trim((string)($request->getServerParams()['HTTP_X_FORWARDED_FOR'] ?? $request->getServerParams()['REMOTE_ADDR'] ?? ''));
+            if (str_contains($clientIp, ',')) {
+                $clientIp = trim(explode(',', $clientIp)[0]);
+            }
+            $vuFile = $station->getRadioConfigDir() . '/mcast-vu-clients.json';
+            $now = time();
+            $clients = is_file($vuFile) ? (json_decode((string)@file_get_contents($vuFile), true) ?: []) : [];
+            if (!is_array($clients)) {
+                $clients = [];
+            }
+            foreach ($clients as $k => $exp) {
+                if ((int)$exp < $now) {
+                    unset($clients[$k]);
+                }
+            }
+            if ('' !== $clientIp) {
+                if ('1' === (string)$vuHb) {
+                    $clients[$clientIp] = $now + 90;
+                } else {
+                    unset($clients[$clientIp]);
+                }
+            }
+            @file_put_contents($vuFile, json_encode($clients));
+            return $response->withJson(['ok' => true])
+                ->withHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        }
+
         if ('1' === (string)($request->getQueryParams()['vu'] ?? '')) {
             $l = 0.0;
             $r = 0.0;

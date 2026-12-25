@@ -655,6 +655,24 @@ final class Queue
                 ? array_values(array_filter(array_map('trim', explode(',', $botIpsRaw))))
                 : [];
 
+            // Auto-ignore MCast server external IP and active dashboard VU Meter client IPs
+            $serverExtIp = trim((string)($this->em->getConnection()->fetchOne('SELECT external_ip FROM settings LIMIT 1') ?: ''));
+            if ('' !== $serverExtIp) {
+                $botIps[] = $serverExtIp;
+            }
+            $vuClientsFile = rtrim($dir, '/') . '/mcast-vu-clients.json';
+            if (is_file($vuClientsFile)) {
+                $vuClients = json_decode((string)@file_get_contents($vuClientsFile), true);
+                if (is_array($vuClients)) {
+                    $nowTs = time();
+                    foreach ($vuClients as $vIp => $exp) {
+                        if (is_string($vIp) && '' !== trim($vIp) && (int)$exp >= $nowTs) {
+                            $botIps[] = trim($vIp);
+                        }
+                    }
+                }
+            }
+
             $defaultBotPatterns = [
                 'bot', 'crawler', 'spider', 'curl', 'wget', 'python', 'ffmpeg', 'lavf',
                 'mcast-netdiag', 'monitor', 'uptime', 'probe', 'headless', 'scrapy',
@@ -688,6 +706,12 @@ final class Queue
                     $startTs = 0;
                 }
                 $isBot = ('' === $ua);
+                if (!$isBot && '' !== $ip) {
+                    // Auto-ignore private, loopback, Docker bridge, and reserved IPs
+                    if (false === filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                        $isBot = true;
+                    }
+                }
                 if (!$isBot && '' !== $ip) {
                     foreach ($botIps as $bIp) {
                         if ('' !== $bIp && ($ip === $bIp || str_starts_with($ip, $bIp))) {
