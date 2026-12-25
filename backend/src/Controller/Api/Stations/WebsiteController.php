@@ -508,11 +508,11 @@ final readonly class WebsiteController
             return $response->withStatus(400)->withJson(['error' => 'Configure a chave Google (Gemini) em Locutores IA para gerar capas com IA.']);
         }
 
-        $prompt = 'Create a clean, modern, high-resolution 16:9 widescreen editorial cover image for a radio station blog article. '
-            . 'Do NOT include any text, words, letters, watermarks, or logos in the image. '
+        $prompt = 'Create a clean, modern, high-resolution 16:9 widescreen editorial cover illustration inspired by the theme of a radio station blog article. '
+            . 'Do NOT include any text, words, letters, watermarks, logos, real celebrity likenesses, or copyrighted characters; use original symbolic, cinematic, or abstract visual metaphors instead. '
             . ($customPrompt !== '' ? ('Visual direction: ' . $customPrompt . '. ') : '')
-            . ($title !== '' ? ('Article title: ' . $title . '. ') : '')
-            . ($excerpt !== '' ? ('Summary: ' . $excerpt . '.') : '');
+            . ($title !== '' ? ('Article topic: ' . $title . '. ') : '')
+            . ($excerpt !== '' ? ('Context: ' . $excerpt . '.') : '');
 
         $payload = json_encode([
             'contents' => [['parts' => [['text' => $prompt]]]],
@@ -556,7 +556,25 @@ final readonly class WebsiteController
                     }
                 }
             }
-            $lastErr = $curlErr !== '' ? $curlErr : (string)($json['error']['message'] ?? ('HTTP ' . $code));
+            $finishReason = (string)($json['candidates'][0]['finishReason'] ?? $json['promptFeedback']['blockReason'] ?? '');
+            $textReply = '';
+            foreach (($json['candidates'][0]['content']['parts'] ?? []) as $p) {
+                if (!empty($p['text'])) {
+                    $textReply = trim((string)$p['text']);
+                    break;
+                }
+            }
+            if ($curlErr !== '') {
+                $lastErr = $curlErr;
+            } elseif (!empty($json['error']['message'])) {
+                $lastErr = (string)$json['error']['message'];
+            } elseif ($finishReason !== '' && $finishReason !== 'STOP') {
+                $lastErr = $finishReason;
+            } elseif ($textReply !== '') {
+                $lastErr = mb_substr($textReply, 0, 140);
+            } else {
+                $lastErr = 'HTTP ' . $code;
+            }
         }
 
         if ($imgBytes === null) {
