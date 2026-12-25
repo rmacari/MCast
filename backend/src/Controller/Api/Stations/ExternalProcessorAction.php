@@ -178,8 +178,9 @@ final class ExternalProcessorAction
         $host = (string)($parsedFeed['host'] ?? '');
         $ip = ('' !== $host) ? gethostbyname($host) : '';
         $stationPort = (int)($station->frontend_config->port ?? 8000);
+        $processorPort = ($stationPort >= 8500) ? $stationPort : ($stationPort + 500);
         $rawFeedIpUrl = ('' !== $ip && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4))
-            ? sprintf('http://%s:%d/_processor_in', $ip, $stationPort)
+            ? sprintf('http://%s:%d/_processor_in', $ip, $processorPort)
             : '';
 
         $inAutoBypass = false;
