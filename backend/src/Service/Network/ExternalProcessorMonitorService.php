@@ -319,7 +319,7 @@ final class ExternalProcessorMonitorService
             $state['consecutive_successes'] = (int)$state['consecutive_successes'] + 1;
 
             if ($state['auto_bypassed']) {
-                if ($state['consecutive_successes'] >= (int)$cfg['recovery_threshold']) {
+                if ($force || $state['consecutive_successes'] >= (int)$cfg['recovery_threshold']) {
                     if ($state['stereo_tool_active']) {
                         $sendCommand('mcast_ext.set_url ' . $returnUrl);
                     }
@@ -339,12 +339,17 @@ final class ExternalProcessorMonitorService
                             $state['events'],
                             $ts,
                             'recovered',
-                            sprintf(
-                                'Processador externo estabilizado (%d/%d testes OK, %dms). Retorno reativado automaticamente.',
-                                $state['consecutive_successes'],
-                                $cfg['recovery_threshold'],
-                                (int)($probe['ttfb_ms'] ?? 0)
-                            )
+                            $force
+                                ? sprintf(
+                                    'Teste manual OK (%dms). Retorno do processador reativado imediatamente.',
+                                    (int)($probe['ttfb_ms'] ?? 0)
+                                )
+                                : sprintf(
+                                    'Processador externo estabilizado (%d/%d testes OK, %dms). Retorno reativado automaticamente.',
+                                    $state['consecutive_successes'],
+                                    $cfg['recovery_threshold'],
+                                    (int)($probe['ttfb_ms'] ?? 0)
+                                )
                         );
                         $action = 'recovered';
                     }
