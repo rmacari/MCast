@@ -71,8 +71,13 @@ const litR = ref(0);
 const peakL = ref(0);
 const peakR = ref(0);
 
-let pollTimer: ReturnType<typeof setInterval> | null = null;
-let inFlight = false;
+let audioEl: HTMLAudioElement | null = null;
+let audioCtx: AudioContext | null = null;
+let analyserL: AnalyserNode | null = null;
+let analyserR: AnalyserNode | null = null;
+let dataL: Float32Array<ArrayBuffer> | null = null;
+let dataR: Float32Array<ArrayBuffer> | null = null;
+let rafId: number | null = null;
 let peakHoldL = 0;
 let peakHoldR = 0;
 let peakTickL = 0;
@@ -90,58 +95,59 @@ const rmsToSegments = (rms: number): number => {
     return Math.round(norm * SEGMENTS);
 };
 
+const computeRms = (analyser: AnalyserNode, buf: Float32Array<ArrayBuffer>): number => {
+    analyser.getFloatTimeDomainData(buf);
+    let sum = 0;
+    for (let i = 0; i < buf.length; i++) {
+        sum += buf[i] * buf[i];
+    }
+    return Math.sqrt(sum / buf.length);
+};
+
 const resolveStationId = (): string => {
     const m = window.location.pathname.match(/\/station\/(\d+)/);
     return m ? m[1] : "1";
 };
 
-const pollOnce = async () => {
-    if (!vuEnabled.value || inFlight) return;
-    inFlight = true;
-    try {
-        const stId = resolveStationId();
-        const res = await fetch(`/api/station/${stId}/external-processor?vu=1`, { credentials: "same-origin" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data?.ready) {
-            active.value = false;
-            return;
-        }
-        active.value = true;
-        const l = rmsToSegments(Number(data.l ?? 0));
-        const r = rmsToSegments(Number(data.r ?? 0));
-        litL.value = l;
-        litR.value = r;
-        if (l >= peakHoldL) { peakHoldL = l; peakTickL = 8; }
-        else if (peakTickL > 0) peakTickL--;
-        else peakHoldL = Math.max(0, peakHoldL - 1);
+const renderFrame = () => {
+    if (!vuEnabled.value || !analyserL || !analyserR || !dataL || !dataR) return;
+    const l = rmsToSegments(computeRms(analyserL, dataL));
+    const r = rmsToSegments(computeRms(analyserR, dataR));
+    litL.value = l;
+    litR.value = r;
 
-        if (r >= peakHoldR) { peakHoldR = r; peakTickR = 8; }
-        else if (peakTickR > 0) peakTickR--;
-        else peakHoldR = Math.max(0, peakHoldR - 1);
+    if (l >= peakHoldL) { peakHoldL = l; peakTickL = 22; }
+    else if (peakTickL > 0) peakTickL--;
+    else peakHoldL = Math.max(0, peakHoldL - 1);
 
-        peakL.value = peakHoldL;
-        peakR.value = peakHoldR;
-    } catch {
-        // silently ignore transient network errors
-    } finally {
-        inFlight = false;
-    }
+    if (r >= peakHoldR) { peakHoldR = r; peakTickR = 22; }
+    else if (peakTickR > 0) peakTickR--;
+    else peakHoldR = Math.max(0, peakHoldR - 1);
+
+    peakL.value = peakHoldL;
+    peakR.value = peakHoldR;
+    rafId = requestAnimationFrame(renderFrame);
 };
 
-const startPolling = () => {
-    if (!vuEnabled.value) return;
-    if (pollTimer === null) {
-        void pollOnce();
-        pollTimer = setInterval(() => void pollOnce(), 220);
+const stopVu = () => {
+    if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
     }
-};
-
-const stopPolling = () => {
-    if (pollTimer !== null) {
-        clearInterval(pollTimer);
-        pollTimer = null;
+    if (audioEl) {
+        audioEl.pause();
+        audioEl.src = "";
+        audioEl.load();
+        audioEl = null;
     }
+    if (audioCtx) {
+        void audioCtx.close().catch(() => {});
+        audioCtx = null;
+    }
+    analyserL = null;
+    analyserR = null;
+    dataL = null;
+    dataR = null;
     active.value = false;
     litL.value = 0;
     litR.value = 0;
@@ -149,6 +155,61 @@ const stopPolling = () => {
     peakR.value = 0;
     peakHoldL = 0;
     peakHoldR = 0;
+};
+
+const startVu = async () => {
+    if (!vuEnabled.value) return;
+    stopVu();
+    try {
+        const stId = resolveStationId();
+        const res = await fetch(`/api/nowplaying/${stId}`, { credentials: "same-origin" });
+        if (!res.ok || !vuEnabled.value) return;
+        const np = await res.json();
+        const listenUrl = np?.station?.listen_url;
+        if (!listenUrl || !vuEnabled.value) return;
+
+        const el = new Audio();
+        el.crossOrigin = "anonymous";
+        el.preload = "none";
+        el.src = listenUrl + (listenUrl.includes("?") ? "&" : "?") + "_vu=" + Date.now();
+
+        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const ctx = new Ctx();
+        const src = ctx.createMediaElementSource(el);
+        const splitter = ctx.createChannelSplitter(2);
+        const aL = ctx.createAnalyser();
+        const aR = ctx.createAnalyser();
+        aL.fftSize = 1024;
+        aR.fftSize = 1024;
+        aL.smoothingTimeConstant = 0.45;
+        aR.smoothingTimeConstant = 0.45;
+
+        const muteGain = ctx.createGain();
+        muteGain.gain.value = 0;
+
+        src.connect(splitter);
+        splitter.connect(aL, 0);
+        splitter.connect(aR, 1);
+        src.connect(muteGain);
+        muteGain.connect(ctx.destination);
+
+        audioEl = el;
+        audioCtx = ctx;
+        analyserL = aL;
+        analyserR = aR;
+        dataL = new Float32Array(new ArrayBuffer(aL.fftSize * 4));
+        dataR = new Float32Array(new ArrayBuffer(aR.fftSize * 4));
+
+        if (ctx.state === "suspended") {
+            await ctx.resume();
+        }
+        await el.play();
+        active.value = true;
+        rafId = requestAnimationFrame(renderFrame);
+    } catch {
+        // Browser autoplay policy may block until user clicks VU On
+        active.value = false;
+    }
 };
 
 const toggleVu = () => {
@@ -159,20 +220,20 @@ const toggleVu = () => {
         // ignore storage errors
     }
     if (vuEnabled.value) {
-        startPolling();
+        void startVu();
     } else {
-        stopPolling();
+        stopVu();
     }
 };
 
 onMounted(() => {
     if (vuEnabled.value) {
-        startPolling();
+        void startVu();
     }
 });
 
 onUnmounted(() => {
-    stopPolling();
+    stopVu();
 });
 </script>
 
