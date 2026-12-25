@@ -222,7 +222,7 @@ final readonly class UpdateMetadataAction implements SingleActionInterface
         \App\Entity\Station $station,
         SongHistory $sh
     ): ?\App\Entity\StationMedia {
-        $storageLocation = $station->getMediaStorageLocation();
+        $storageLocation = $station->media_storage_location;
         if ('' !== $sh->song_id) {
             $media = $this->em->createQuery(
                 <<<'DQL'

@@ -71,6 +71,33 @@ final class NetworkDiagnosticsAction
             return $response->withJson($res);
         }
 
-        return $response->withJson($this->monitor->runFullDiagnostics($station));
+        $diag = $this->monitor->runFullDiagnostics($station);
+        if (
+            !empty($diag['external_processor']['probe']['ok'])
+            && !empty($diag['failover']['state']['auto_bypassed'])
+            && (bool)$station->backend_config->external_processor_enabled
+        ) {
+            $backend = $this->adapters->getBackendAdapter($station);
+            $sendCmd = static function (string $cmd) use ($backend, $station): array {
+                if ($backend instanceof Liquidsoap) {
+                    return $backend->command($station, $cmd);
+                }
+                return [];
+            };
+            $res = $this->monitor->tick(
+                $configDir,
+                (bool)$station->backend_config->external_processor_enabled,
+                $station->backend_config->external_processor_return_url,
+                $sendCmd,
+                null,
+                null,
+                true
+            );
+            if (is_array($res['store'] ?? null)) {
+                $diag['failover'] = $res['store'];
+            }
+        }
+
+        return $response->withJson($diag);
     }
 }

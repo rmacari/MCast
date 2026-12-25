@@ -563,6 +563,11 @@ const refreshActiveProgram = async () => {
         const activePrograms = list.filter(
             (item) => item.is_now && programNames.has((item.name ?? item.title ?? "").toLowerCase().trim())
         );
+        activePrograms.sort((a, b) => {
+            const durA = (a.start && a.end) ? (new Date(a.end).getTime() - new Date(a.start).getTime()) : Number.MAX_SAFE_INTEGER;
+            const durB = (b.start && b.end) ? (new Date(b.end).getTime() - new Date(b.start).getTime()) : Number.MAX_SAFE_INTEGER;
+            return durA - durB;
+        });
         const preferred = activePrograms[0];
 
         if (preferred) {
