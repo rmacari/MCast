@@ -1430,10 +1430,12 @@ HTML;
             'p', 'br', 'strong', 'b', 'em', 'i', 'u', 's', 'blockquote', 'code', 'pre',
             'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a', 'img', 'figure',
             'figcaption', 'hr', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'div', 'span',
+            'iframe',
         ];
         $allowedAttrs = [
             'a' => ['href', 'title', 'target', 'rel'],
             'img' => ['src', 'alt', 'title', 'width', 'height', 'loading'],
+            'iframe' => ['src', 'title', 'width', 'height', 'loading', 'allow', 'allowfullscreen', 'frameborder'],
             '*' => ['class'],
         ];
 
@@ -1481,6 +1483,13 @@ HTML;
             }
             foreach ($attrsToRemove as $attrName) {
                 $node->removeAttribute($attrName);
+            }
+            if ($tag === 'iframe') {
+                $iframeSrc = trim($node->getAttribute('src'));
+                if (!preg_match('#^https://(?:www\.)?(?:youtube\.com/embed/|youtube-nocookie\.com/embed/|player\.vimeo\.com/video/)[A-Za-z0-9_\-/?=&.%]+$#i', $iframeSrc)) {
+                    $removeNodes[] = $node;
+                    continue;
+                }
             }
             if ($tag === 'a' && strtolower($node->getAttribute('target')) === '_blank') {
                 $node->setAttribute('rel', 'noopener noreferrer');
@@ -1650,9 +1659,9 @@ HTML;
         };
     }
 
-    private function t(string $lang, string $key): string
+    private function t(?string $lang, string $key): string
     {
-        $l = strtolower(trim($lang));
+        $l = strtolower(trim((string)($lang ?? 'pt-BR')));
         $code = str_starts_with($l, 'pt') ? 'pt' : (str_starts_with($l, 'es') ? 'es' : 'en');
         static $dict = [
             'pt' => [

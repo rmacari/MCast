@@ -75,6 +75,7 @@ final readonly class StationGlobals
         public bool $showStreamsPublicCards = false,
         #[OA\Property]
         public bool $enablePlaylistGroups = false,
+        public bool $enableMasterMe = false,
     ) {
     }
 }

@@ -368,6 +368,8 @@ html[data-color-mode="light"] .program-hero { background: linear-gradient(135deg
 .blog-card-title a:hover { color: var(--accent); text-decoration: none; }
 .blog-excerpt { margin: 0; color: var(--muted); font-size: 0.92rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .blog-card-foot { margin-top: auto; padding-top: 0.65rem; font-size: 0.85rem; font-weight: 700; }
+.mcast-video-embed { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin: 1.25rem 0; background: #000; }
+.mcast-video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 820px) { .blog-hero-card { grid-template-columns: 1fr; } .blog-grid-2 { grid-template-columns: 1fr; } }
 .pill { display: inline-block; padding: 0.14rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
 

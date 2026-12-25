@@ -470,9 +470,20 @@ final class Station implements Stringable, IdentifiableEntityInterface
             description: 'Whether to enable Playlist Groups for this station.',
             example: false
         ),
-        ORM\Column(options: ['default' => false])
+        ORM\Column(options: ['default' => false]),
+        Serializer\Groups([EntityGroupsInterface::GROUP_GENERAL, EntityGroupsInterface::GROUP_ALL])
     ]
     public bool $enable_playlist_groups = false;
+
+    #[
+        OA\Property(
+            description: 'Whether to enable Master Me Audio Processor for this station.',
+            example: false
+        ),
+        ORM\Column(options: ['default' => false]),
+        Serializer\Groups([EntityGroupsInterface::GROUP_GENERAL, EntityGroupsInterface::GROUP_ALL])
+    ]
+    public bool $enable_master_me = false;
 
     #[
         OA\Property(

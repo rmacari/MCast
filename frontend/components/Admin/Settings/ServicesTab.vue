@@ -35,14 +35,6 @@
                     :label="$gettext('Show Update Announcements')"
                     :description="$gettext('Show new releases within your update channel on the MCast homepage.')"
                 />
-
-                <form-group-checkbox
-                    id="edit_form_enable_master_me"
-                    class="col-md-6"
-                    :field="r$.enable_master_me"
-                    :label="$gettext('Enable Master Me Audio Processor')"
-                    :description="$gettext('When disabled, the Master Me tab is hidden from station Audio Processor settings (Stereo Tool remains the default when Clive is off).')"
-                />
             </div>
         </form-fieldset>
 

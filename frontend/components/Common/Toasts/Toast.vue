@@ -44,8 +44,35 @@
                 />
             </div>
         </template>
+        <div class="mcast-toast-progress" />
     </div>
 </template>
+
+<style scoped>
+.toast-notification {
+    position: relative;
+    overflow: hidden;
+    animation: mcastToastIn 0.2s ease-out;
+}
+.mcast-toast-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: currentColor;
+    opacity: 0.45;
+    animation: mcastToastShrink 3.5s linear forwards;
+}
+@keyframes mcastToastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mcastToastShrink {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+</style>
 
 <script setup lang="ts">
 import { Toast as BSToast } from "bootstrap";
@@ -68,7 +95,7 @@ const eventListeners = {
 };
 
 onMounted(() => {
-    const toast = new BSToast($toast.value!);
+    const toast = new BSToast($toast.value!, { delay: 3500 });
     toast.show();
 });
 </script>

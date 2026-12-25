@@ -186,6 +186,17 @@
                             />
                         </div>
                     </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 border h-100" style="background: var(--mc-surface); border-color: var(--mc-border) !important;">
+                            <form-group-checkbox
+                                id="edit_form_enable_master_me"
+                                :field="r$.enable_master_me"
+                                :label="$gettext('Habilitar Processador de Áudio Master Me nesta Estação')"
+                                :description="$gettext('Exibe a aba Master Me em Processador de Áudio desta estação (requer Master Me ativado em Administração › Configurações do Sistema).')"
+                            />
+                        </div>
+                    </div>
                 </div>
             </div>
 

@@ -53,6 +53,7 @@ final class GetDashboardAction implements SingleActionInterface
             enableOnDemand: $station->enable_on_demand,
             enablePodcasts: $settings->enable_podcasts && $station->enable_podcasts,
             enablePlaylistGroups: $settings->enable_playlist_groups && $station->enable_playlist_groups,
+            enableMasterMe: $settings->enable_master_me && $station->enable_master_me,
             onDemandUrl: $router->named(
                 routeName: 'public:ondemand',
                 routeParams: ['station_id' => $station->short_name],

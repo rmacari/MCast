@@ -56,6 +56,7 @@ const blankStationGlobals: VueStationGlobals = {
     canReload: false,
     useManualAutoDj: false,
     enablePlaylistGroups: false,
+    enableMasterMe: false,
 };
 
 export const useStationQuery = () => {

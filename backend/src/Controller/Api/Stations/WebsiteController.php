@@ -399,6 +399,29 @@ final readonly class WebsiteController
             || preg_match('#<time[^>]+datetime=["\']([^"\']+)["\']#i', $html, $dm)) {
             $origDate = trim($dm[1]);
         }
+        // Extract YouTube video/trailer IDs from the original article HTML before stripping tags
+        $videoScopeHtml = $html;
+        if (preg_match('#<article\b[^>]*>.*?</article>#is', $html, $artMatch)) {
+            $videoScopeHtml = $artMatch[0];
+        } elseif (preg_match('#<main\b[^>]*>.*?</main>#is', $html, $mainMatch)) {
+            $videoScopeHtml = $mainMatch[0];
+        }
+        $youtubeIds = [];
+        if (preg_match_all(
+            '#(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?(?:[^"\'\s&]*&amp;|[^"\'\s&]*&)*v=|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})#i',
+            $videoScopeHtml,
+            $ytMatches
+        )) {
+            foreach ($ytMatches[1] as $ytId) {
+                if (!in_array($ytId, $youtubeIds, true)) {
+                    $youtubeIds[] = $ytId;
+                    if (count($youtubeIds) >= 2) {
+                        break;
+                    }
+                }
+            }
+        }
+
         $cleanHtml = preg_replace('#<(script|style|noscript|svg|nav|footer|header|aside)[^>]*>.*?</\1>#is', ' ', $html) ?? $html;
         $plainText = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($cleanHtml), ENT_QUOTES, 'UTF-8')) ?? '');
         $plainText = mb_substr($plainText, 0, 9000, 'UTF-8');
@@ -477,13 +500,29 @@ final readonly class WebsiteController
         }
         $localNow = (new \DateTimeImmutable('now', $tz))->format('Y-m-d\TH:i:s');
 
+        $generatedContent = trim((string)$parsed['content']);
+        if (!empty($youtubeIds)) {
+            $embedBlocks = '';
+            foreach ($youtubeIds as $ytId) {
+                if (!str_contains($generatedContent, $ytId)) {
+                    $safeId = htmlspecialchars($ytId, ENT_QUOTES, 'UTF-8');
+                    $embedBlocks .= "\n<div class=\"mcast-video-embed\" style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:20px 0;\">"
+                        . "<iframe src=\"https://www.youtube.com/embed/{$safeId}\" title=\"Vídeo\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen style=\"position:absolute;top:0;left:0;width:100%;height:100%;border:0;\"></iframe>"
+                        . "</div>";
+                }
+            }
+            if ($embedBlocks !== '') {
+                $generatedContent .= $embedBlocks;
+            }
+        }
+
         return $response->withJson([
             'ok' => true,
             'draft' => [
                 'title' => trim((string)$parsed['title']),
                 'excerpt' => trim((string)($parsed['excerpt'] ?? '')),
                 'categories' => is_array($parsed['categories'] ?? null) ? array_values(array_filter(array_map('strval', $parsed['categories']))) : ['Blog'],
-                'content' => trim((string)$parsed['content']),
+                'content' => $generatedContent,
                 'cover_image' => $ogImage,
                 'published_at' => $localNow,
             ],

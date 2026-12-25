@@ -95,7 +95,7 @@ export function useStationsMenu() {
                     url: {
                         name: "stations:internal_processor",
                     },
-                    visible: () => Boolean(enableMasterMe),
+                    visible: () => Boolean(enableMasterMe && station.value.enableMasterMe),
                 },
             ],
         },
