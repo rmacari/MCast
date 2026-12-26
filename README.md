@@ -2,7 +2,7 @@
 
 > **Language:** English | [Português (BR)](README.pt-BR.md) | [Español](README.es.md)
 
-**MCast** is an open-source, self-hosted web radio management suite built on top of [AzuraCast](https://www.azuracast.com/) (Apache-2.0). It preserves 100% AzuraCast compatibility while adding a modern broadcast studio interface, pre-installed FM audio processing, AI Announcers, Live Chat, Station Website Builder, External Audio Processor Auto-Failover, Audience-Weighted Rotation, and Zero-Downtime Parallel Staging Migration.
+**MCast** is an open-source, self-hosted web radio management suite built on top of [AzuraCast](https://www.azuracast.com/) (GNU AGPL-3.0). It preserves 100% AzuraCast compatibility while adding a modern broadcast studio interface, pre-installed FM audio processing, AI Announcers, Live Chat, Station Website Builder, External Audio Processor Auto-Failover, Audience-Weighted Rotation, and Zero-Downtime Parallel Staging Migration.
 
 ---
 
@@ -90,11 +90,11 @@ See the full guide in [docs/MIGRATION.md](docs/MIGRATION.md).
 
 ## Credits & License
 
-MCast is proudly based on **[AzuraCast](https://github.com/AzuraCast/AzuraCast)** and distributed under the **Apache License 2.0** (see [LICENSE.md](LICENSE.md)).
+MCast is proudly based on **[AzuraCast](https://github.com/AzuraCast/AzuraCast)** and distributed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** (see [LICENSE.md](LICENSE.md)).
 
 ### Third-Party Audio Processing Notice (Thimeo Stereo Tool)
 
-- **[Stereo Tool](https://www.thimeo.com/stereo-tool/)** is proprietary software owned by **Thimeo Audio Technology** and is **not** covered by the Apache-2.0 license.
+- **[Stereo Tool](https://www.thimeo.com/stereo-tool/)** is proprietary software owned by **Thimeo Audio Technology** and is **not** covered by the GNU AGPL-3.0 license.
 - The Stereo Tool shared library (`libStereoTool_intel64.so`) is **not** bundled in this repository or Docker image; it is downloaded at setup/update time from the MCast mirror **hosted with explicit permission from Thimeo** (SHA-256 verified, with fallback to Thimeo's official package).
 - Free Stereo Tool features work without a key; **commercial or licensed features require an official license from Thimeo**.
 

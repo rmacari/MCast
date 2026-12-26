@@ -2,7 +2,7 @@
 
 > **Idioma:** [English](README.md) | Português (BR) | [Español](README.es.md)
 
-O **MCast** é uma suíte open-source e auto-hospedada de gerenciamento de web rádio construída sobre o [AzuraCast](https://www.azuracast.com/) (Apache-2.0). Mantém 100% de compatibilidade com o AzuraCast, adicionando interface moderna de estúdio, processamento FM pronto no primeiro boot, Locutores IA, Chat ao Vivo, Construtor de Site da Estação, Auto-Failover para processador externo, Rotação Ponderada pela Audiência e Migração em Staging Paralelo Zero-Downtime.
+O **MCast** é uma suíte open-source e auto-hospedada de gerenciamento de web rádio construída sobre o [AzuraCast](https://www.azuracast.com/) (GNU AGPL-3.0). Mantém 100% de compatibilidade com o AzuraCast, adicionando interface moderna de estúdio, processamento FM pronto no primeiro boot, Locutores IA, Chat ao Vivo, Construtor de Site da Estação, Auto-Failover para processador externo, Rotação Ponderada pela Audiência e Migração em Staging Paralelo Zero-Downtime.
 
 ---
 
@@ -90,11 +90,11 @@ Veja o guia completo em [docs/MIGRATION.md](docs/MIGRATION.md).
 
 ## Créditos & Licença
 
-O MCast é orgulhosamente baseado no **[AzuraCast](https://github.com/AzuraCast/AzuraCast)** e distribuído sob a licença **Apache 2.0** (ver [LICENSE.md](LICENSE.md)).
+O MCast é orgulhosamente baseado no **[AzuraCast](https://github.com/AzuraCast/AzuraCast)** e distribuído sob a licença **GNU Affero General Public License v3.0 (AGPL-3.0)** (ver [LICENSE.md](LICENSE.md)).
 
 ### Aviso de Licença de Terceiros (Thimeo Stereo Tool)
 
-- O **[Stereo Tool](https://www.thimeo.com/stereo-tool/)** é um software proprietário da **Thimeo Audio Technology** e **não** é regido pela licença Apache-2.0.
+- O **[Stereo Tool](https://www.thimeo.com/stereo-tool/)** é um software proprietário da **Thimeo Audio Technology** e **não** é regido pela licença GNU AGPL-3.0.
 - A biblioteca compartilhada (`libStereoTool_intel64.so`) **não** está embutida neste repositório nem na imagem Docker; ela é baixada durante a instalação/atualização a partir do mirror oficial do MCast, **hospedado com autorização expressa da Thimeo** (com verificação SHA-256 e fallback para o pacote oficial da Thimeo).
 - Os recursos gratuitos do Stereo Tool funcionam sem chave; **o uso comercial ou de recursos avançados exige uma licença oficial da Thimeo**.
 
