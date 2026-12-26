@@ -19,11 +19,11 @@
                 </div>
                 <h3
                     :id="id"
-                    class="flex-shrink card-title my-0"
+                    class="flex-shrink-0 card-title my-0 text-nowrap"
                 >
                     {{ $gettext('On the Air') }}
                 </h3>
-                <div class="flex-fill d-flex align-items-center justify-content-end gap-2 flex-wrap">
+                <div class="flex-fill d-flex align-items-center justify-content-end gap-1 flex-nowrap overflow-x-auto">
                     <router-link
                         v-if="isLiquidsoap"
                         :to="{ name: 'stations:external_processor' }"
@@ -52,28 +52,28 @@
                         v-if="userAllowedForStation(StationPermissions.Reports)"
                         :to="{name: 'stations:reports:listeners'}"
                         :title="$gettext('Listener Report')"
-                        class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill text-decoration-none border"
-                        style="background: var(--mc-surface-2); border-color: var(--mc-border) !important; color: var(--mc-text);"
+                        class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill text-decoration-none border flex-shrink-0 text-nowrap"
+                        style="background: var(--mc-surface-2); border-color: var(--mc-border) !important; color: var(--mc-text); font-size: 0.75rem;"
                     >
                         <icon-ic-headphones class="align-middle" style="color: var(--mc-primary);"/>
-                        <span class="fw-semibold small">
+                        <span class="fw-semibold">
                             {{ langListeners }}
                         </span>
-                        <span class="small" style="color: var(--mc-muted);">
+                        <span style="color: var(--mc-muted);">
                             · {{ np.listeners?.unique ?? 0 }} {{ $gettext('Unique') }}
                         </span>
                         <icon-ic-assignment class="sm" style="color: var(--mc-primary);"/>
                     </router-link>
                     <div
                         v-else
-                        class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill border"
-                        style="background: var(--mc-surface-2); border-color: var(--mc-border) !important; color: var(--mc-text);"
+                        class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill border flex-shrink-0 text-nowrap"
+                        style="background: var(--mc-surface-2); border-color: var(--mc-border) !important; color: var(--mc-text); font-size: 0.75rem;"
                     >
                         <icon-ic-headphones class="align-middle" style="color: var(--mc-primary);"/>
-                        <span class="fw-semibold small">
+                        <span class="fw-semibold">
                             {{ langListeners }}
                         </span>
-                        <span class="small" style="color: var(--mc-muted);">
+                        <span style="color: var(--mc-muted);">
                             · {{ np.listeners?.unique ?? 0 }} {{ $gettext('Unique') }}
                         </span>
                     </div>
@@ -831,15 +831,16 @@ const onMetadataUpdated = (payload: { title: string; artist: string }) => {
 .mcast-clive-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 4px 12px;
+    gap: 5px;
+    padding: 3px 9px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 700;
     line-height: 1.25;
     border: 1px solid transparent;
     transition: transform 0.15s ease, filter 0.15s ease;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 .mcast-clive-pill:hover {
     filter: brightness(1.08);
@@ -856,8 +857,8 @@ const onMetadataUpdated = (payload: { title: string; artist: string }) => {
     color: #ef4444;
 }
 .mcast-clive-led {
-    width: 9px;
-    height: 9px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     flex-shrink: 0;
     display: inline-block;

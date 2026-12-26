@@ -247,10 +247,8 @@ final class ExternalProcessorAction
             $stLoadedInLiquidsoap = str_contains($liqContents, 'stereotool(')
                 || str_contains($liqContents, 'stereo_tool --silent');
         }
-        $stNeedsRestart = $stEnabled && $stInstalled && $stPresetApplied
-            && ($station->needs_restart || !$stLoadedInLiquidsoap);
-        $stActive = $stEnabled && $stInstalled && $stPresetApplied
-            && $stLoadedInLiquidsoap && !$station->needs_restart;
+        $stNeedsRestart = $stEnabled && $stInstalled && $stPresetApplied && !$stLoadedInLiquidsoap;
+        $stActive = $stEnabled && $stInstalled && $stPresetApplied && $stLoadedInLiquidsoap;
 
         return $response->withJson([
             'enabled' => $backendConfig->external_processor_enabled,
