@@ -145,11 +145,56 @@ final class Scheduler
         DateTimeImmutable $expectedPlayTime
     ): CarbonImmutable {
         $expectedPlayTime = CarbonImmutable::instance($expectedPlayTime);
-        $toleratedPlayTime = $expectedPlayTime->addSeconds(self::SCHEDULE_START_TOLERANCE_SECONDS);
+        $toleranceSeconds = self::SCHEDULE_START_TOLERANCE_SECONDS;
 
-        return $this->isScheduleStartingBetween($station, $expectedPlayTime, $toleratedPlayTime)
-            ? $toleratedPlayTime
-            : $expectedPlayTime;
+        $backendConfig = $station->backend_config;
+        if ($backendConfig->enable_schedule_end_tolerance) {
+            $minutes = max(1, min(5, $backendConfig->schedule_end_tolerance_minutes));
+            $toleranceSeconds = max($toleranceSeconds, $minutes * 60);
+        }
+
+        $toleratedPlayTime = $expectedPlayTime->addSeconds($toleranceSeconds);
+
+        if ($this->isScheduleStartingBetween($station, $expectedPlayTime, $toleratedPlayTime)) {
+            return $toleratedPlayTime;
+        }
+
+        if (
+            $backendConfig->enable_schedule_end_tolerance
+            && $this->isScheduleEndingBetween($station, $expectedPlayTime, $toleratedPlayTime)
+        ) {
+            return $toleratedPlayTime;
+        }
+
+        return $expectedPlayTime;
+    }
+
+    /**
+     * MCast: Check if any enabled scheduled playlist is active at $start but no longer active at $end
+     * (covers programs ending into unscheduled general rotation).
+     */
+    private function isScheduleEndingBetween(
+        Station $station,
+        DateTimeImmutable $start,
+        DateTimeImmutable $end
+    ): bool {
+        foreach ($station->playlists as $playlist) {
+            if (
+                !$playlist->is_enabled
+                || $playlist->is_jingle
+                || PlaylistTypes::Advanced === $playlist->type
+                || 0 === $playlist->schedule_items->count()
+            ) {
+                continue;
+            }
+            if (
+                $this->isPlaylistScheduledToPlayNow($playlist, $start)
+                && !$this->isPlaylistScheduledToPlayNow($playlist, $end)
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

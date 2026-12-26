@@ -476,6 +476,19 @@ final class StationBackendConfiguration extends AbstractArrayEntity
         set (bool|int|string|null $value) => Types::bool($value, false);
     }
 
+    #[OA\Property(description: 'MCast: Enable schedule transition tolerance so AutoDJ avoids queueing a long track right before the next scheduled program.')]
+    public bool $enable_schedule_end_tolerance = false {
+        set (bool|int|string|null $value) => Types::bool($value, false);
+    }
+
+    #[OA\Property(description: 'MCast: Schedule transition margin in minutes (1-5) when enable_schedule_end_tolerance is enabled.')]
+    public int $schedule_end_tolerance_minutes = 2 {
+        set (int|string|float|null $value) {
+            $v = Types::int($value, 2);
+            $this->schedule_end_tolerance_minutes = max(1, min(5, $v));
+        }
+    }
+
     #[OA\Property(description: 'MCast: Public audience language for this station (site, chat, AI announcers, bulletins): pt-BR, en-US, es-ES.')]
     public string $station_language = 'en-US' {
         set (?string $value) {

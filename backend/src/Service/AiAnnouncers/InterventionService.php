@@ -1555,6 +1555,17 @@ final readonly class InterventionService
                     $data['announcers'],
                 );
                 $matchesExpected = ($resolvedExpected['announcer']['id'] ?? null) === $pending['announcer_id'];
+                if (!$matchesExpected && [] !== $activePrograms) {
+                    $resolvedExpectedByTime = ScheduleResolver::resolve(
+                        $timezone,
+                        $effectiveMoment,
+                        [],
+                        $data['schedules'],
+                        $data['program_assignments'],
+                        $data['announcers'],
+                    );
+                    $matchesExpected = ($resolvedExpectedByTime['announcer']['id'] ?? null) === $pending['announcer_id'];
+                }
             }
             if (!$matchesNow && !$matchesExpected) {
                 $discardSource = 'announcer_changed';

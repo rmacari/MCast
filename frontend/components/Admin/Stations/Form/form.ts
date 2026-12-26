@@ -70,6 +70,8 @@ export const useAdminStationsForm = defineStore("form-admin-stations", () => {
         backend_type: BackendAdapters.Liquidsoap,
         backend_config: {
             crossfade_type: CrossfadeModes.Normal,
+            enable_schedule_end_tolerance: false,
+            schedule_end_tolerance_minutes: 2,
             crossfade: 2,
             crossfade_smart_high: -15,
             crossfade_smart_medium: -32,
@@ -239,6 +241,8 @@ export const useAdminStationsForm = defineStore("form-admin-stations", () => {
                 backendTab: [
                     fields.backend_type,
                     fields.backend_config.crossfade_type,
+                    fields.backend_config.enable_schedule_end_tolerance,
+                    fields.backend_config.schedule_end_tolerance_minutes,
                     fields.backend_config.crossfade,
                     fields.backend_config.crossfade_smart_high,
                     fields.backend_config.crossfade_smart_medium,

@@ -171,6 +171,25 @@
                         :description="$gettext('By default, all playlists are written to Liquidsoap as a backup in case the normal AutoDJ fails. This can affect CPU load, especially on startup. Disable to only write essential playlists to Liquidsoap.')"
                     />
 
+                    <form-group-checkbox
+                        id="edit_form_backend_config_enable_schedule_end_tolerance"
+                        class="col-md-6"
+                        :field="r$.backend_config.enable_schedule_end_tolerance"
+                        :label="$gettext('Enable Schedule Transition Tolerance')"
+                        :description="$gettext('Prevents AutoDJ from queueing a new long track in the final minutes before the next scheduled program starts. Disabled by default.')"
+                    />
+
+                    <form-group-field
+                        v-if="r$.backend_config.enable_schedule_end_tolerance.$value"
+                        id="edit_form_backend_config_schedule_end_tolerance_minutes"
+                        class="col-md-6"
+                        :field="r$.backend_config.schedule_end_tolerance_minutes"
+                        input-type="number"
+                        :input-attrs="{ min: '1', max: '5' }"
+                        :label="$gettext('Transition Margin (minutes)')"
+                        :description="$gettext('How many minutes (1 to 5) before the next scheduled program starts AutoDJ should switch to the upcoming program instead of starting a new song from the ending one.')"
+                    />
+
                     <form-group-field
                         id="edit_form_backend_telnet_port"
                         class="col-md-6"

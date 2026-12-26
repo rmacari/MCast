@@ -2574,6 +2574,8 @@ export interface StationBackendConfiguration {
     master_me_loudness_target?: number;
     enable_replaygain_metadata?: boolean;
     crossfade_type?: string;
+    enable_schedule_end_tolerance?: boolean;
+    schedule_end_tolerance_minutes?: number;
     /** @format float */
     crossfade?: number;
     /**

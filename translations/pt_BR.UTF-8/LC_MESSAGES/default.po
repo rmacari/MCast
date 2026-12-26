@@ -15529,3 +15529,81 @@ msgstr "Exibir Próxima Música na Página Pública"
 
 msgid "Displays the upcoming track on the Public Player and Station Website. Note: in some countries (e.g. US/DMCA), pre-announcing upcoming tracks may have legal restrictions. Disabled by default."
 msgstr "Mostra ao ouvinte a próxima música no Player Público e no Site da Rádio. Atenção: em alguns países (ex.: EUA/DMCA), anunciar a próxima faixa pode ter restrições legais. Desativado por padrão."
+
+msgid "Enable Schedule Transition Tolerance"
+msgstr "Ativar Tolerância de Virada de Programa"
+
+msgid "Prevents AutoDJ from queueing a new long track in the final minutes before the next scheduled program starts. Disabled by default."
+msgstr "Evita que o AutoDJ puxe uma nova música longa nos minutos finais antes do início do próximo programa agendado. Desativado por padrão."
+
+msgid "Transition Margin (minutes)"
+msgstr "Margem antes da virada (minutos)"
+
+msgid "How many minutes (1 to 5) before the next scheduled program starts AutoDJ should switch to the upcoming program instead of starting a new song from the ending one."
+msgstr "Quantos minutos (1 a 5) antes do início do próximo programa agendado o AutoDJ deve virar para o novo programa em vez de puxar outra música do programa que está encerrando."
+
+msgid "On-Air Silence Detector"
+msgstr "Detector de Silêncio no Ar"
+
+msgid "Test Now"
+msgstr "Testar Agora"
+
+msgid "Enable On-Air Silence & Stream Offline Detection"
+msgstr "Ativar Detecção de Silêncio no Ar e Queda de Stream"
+
+msgid "Monitors real broadcast audio via Liquidsoap RMS (zero extra CPU) and sends email alerts if silence or stream outage is detected. Disabled by default."
+msgstr "Monitora o áudio real transmitido via Liquidsoap RMS (zero CPU extra) e envia alertas por e-mail em caso de silêncio ou queda do stream. Desativado por padrão."
+
+msgid "Silence Threshold (dB)"
+msgstr "Limiar de Silêncio (dB)"
+
+msgid "Minimum Silence Duration (seconds)"
+msgstr "Duração Mínima de Silêncio (segundos)"
+
+msgid "Action on Silence"
+msgstr "Ação ao Detectar Silêncio"
+
+msgid "Alert Only"
+msgstr "Apenas Alertar"
+
+msgid "Alert + Auto Recovery (Skip / Disconnect Silent DJ)"
+msgstr "Alertar + Recuperação Automática (Pular / Desconectar DJ Silencioso)"
+
+msgid "Alert Email Address"
+msgstr "E-mail para Alertas"
+
+msgid "SMTP email delivery is currently disabled in Administration › System Settings › E-mail."
+msgstr "O envio de e-mail SMTP está desativado em Administração › Configurações do Sistema › E-mail."
+
+msgid "Send Test Email"
+msgstr "Enviar E-mail de Teste"
+
+msgid "Recent Silence Monitor Events"
+msgstr "Eventos Recentes do Detector de Silêncio"
+
+msgid "Stream Offline"
+msgstr "Stream Offline"
+
+msgid "Silence Detected"
+msgstr "Silêncio Detectado"
+
+msgid "Audio Normal"
+msgstr "Áudio Normal"
+
+msgid "Silence monitor settings saved."
+msgstr "Configurações do detector de silêncio salvas."
+
+msgid "Failed to save silence monitor settings."
+msgstr "Falha ao salvar configurações do detector de silêncio."
+
+msgid "Silence monitor check completed."
+msgstr "Verificação do detector de silêncio concluída."
+
+msgid "Failed to run silence monitor check."
+msgstr "Falha ao executar verificação do detector de silêncio."
+
+msgid "Test email sent successfully."
+msgstr "E-mail de teste enviado com sucesso."
+
+msgid "Failed to send test email."
+msgstr "Falha ao enviar e-mail de teste."

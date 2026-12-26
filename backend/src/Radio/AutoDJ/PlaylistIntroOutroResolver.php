@@ -12,6 +12,7 @@ use App\Entity\Station;
 use App\Entity\StationMedia;
 use App\Entity\StationPlaylist;
 use App\Entity\StationQueue;
+use Carbon\CarbonImmutable;
 use Psr\SimpleCache\CacheInterface;
 
 /**
@@ -23,7 +24,8 @@ final class PlaylistIntroOutroResolver
     use LoggerAwareTrait;
 
     public function __construct(
-        private readonly CacheInterface $cache
+        private readonly CacheInterface $cache,
+        private readonly Scheduler $scheduler,
     ) {
     }
 
@@ -52,12 +54,30 @@ final class PlaylistIntroOutroResolver
             $isTemporaryInsert = $this->isTemporaryInsertRow($row);
 
             // 1. Check if we are EXITING the previous main playlist (on_playlist_exit Outro).
-            // Do NOT fire exit Outro when a temporary insert (jingle/spot/request/aux) interrupts a main program,
-            // or when switching to an extra source belonging to the same composed program.
+            // Fire when moving to another main program OR when the previous scheduled program's window
+            // has already ended by the cued time of the next track (even if a jingle/transition plays first).
+            $prevWindowEnded = false;
             if (
-                !$isTemporaryInsert
-                && $currentPrevPlaylist instanceof StationPlaylist
-                && !$this->isSameProgramScope($currentPrevPlaylist, $playlist)
+                $currentPrevPlaylist instanceof StationPlaylist
+                && $currentPrevPlaylist->schedule_items->count() > 0
+                && null !== $row->timestamp_cued
+            ) {
+                $tz = $station->getTimezoneObject();
+                $cuedAt = $row->timestamp_cued instanceof \DateTimeInterface
+                    ? CarbonImmutable::instance($row->timestamp_cued)->setTimezone($tz)
+                    : ((int)$row->timestamp_cued > 0 ? CarbonImmutable::createFromTimestamp((int)$row->timestamp_cued, $tz) : null);
+                if (null !== $cuedAt) {
+                    $effectiveTime = $this->scheduler->applyScheduleStartTolerance($station, $cuedAt);
+                    $prevWindowEnded = !$this->scheduler->isPlaylistScheduledToPlayNow($currentPrevPlaylist, $effectiveTime);
+                }
+            }
+
+            if (
+                $currentPrevPlaylist instanceof StationPlaylist
+                && (
+                    (!$isTemporaryInsert && !$this->isSameProgramScope($currentPrevPlaylist, $playlist))
+                    || ($prevWindowEnded && !$this->isSameProgramScope($currentPrevPlaylist, $playlist))
+                )
             ) {
                 $prevCfg = $currentPrevPlaylist->getNormalizedIntroOutroConfig()['outro'];
                 if ('on_playlist_exit' === $prevCfg['mode']) {
@@ -69,6 +89,9 @@ final class PlaylistIntroOutroResolver
                     if (null !== $exitOutro) {
                         $result[] = $exitOutro;
                     }
+                }
+                if ($isTemporaryInsert) {
+                    $currentPrevPlaylist = null;
                 }
             }
 

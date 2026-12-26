@@ -140,8 +140,17 @@ final class FeedbackCommand extends AbstractCommand
             $voiceId = preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($match['id'] ?? ''))
                 ?: substr(hash('sha256', $path . '|' . time()), 0, 16);
             $extraDelay = (int)round(max(0.0, (float)($match['mix_delay_seconds'] ?? 0.0)));
+            $cliveDelay = 0;
+            if ($cfg->external_processor_enabled) {
+                $aiFile = $dir . '/mcast-ai-announcers.json';
+                $aiRaw = is_file($aiFile) ? @file_get_contents($aiFile) : false;
+                $aiData = is_string($aiRaw) ? json_decode($aiRaw, true) : null;
+                if (is_array($aiData)) {
+                    $cliveDelay = max(0, min(60, (int)($aiData['automation']['clive_delay_seconds'] ?? 0)));
+                }
+            }
             $configuredDelay = (int)$cfg->public_chat_broadcast_ai_delay_seconds;
-            $delay = max(15, min(120, $configuredDelay > 0 ? $configuredDelay : 15)) + $extraDelay;
+            $delay = max(15, min(120, $configuredDelay > 0 ? $configuredDelay : 15)) + $extraDelay + $cliveDelay;
             $author = trim((string)($match['announcer_name'] ?? '')) ?: 'Locutor IA';
             $now = time();
             $publishAt = $now + $delay;

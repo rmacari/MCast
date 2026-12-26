@@ -205,14 +205,22 @@ final class Annotations implements EventSubscriberInterface
 
         // Run chat broadcast outside the Station DB lock and only after annotation succeeds.
         if ($asAutoDj && null !== $chatBroadcastPayload) {
-            $this->broadcastAiInterventionToChat($station, $chatBroadcastPayload, $this->estimateChatPlaybackDelay($station));
+            $this->broadcastAiInterventionToChat(
+                $station,
+                $chatBroadcastPayload,
+                $this->estimateChatPlaybackDelay($station, $prevTimestampCued)
+            );
         }
 
         return $result;
     }
 
-    private function estimateChatPlaybackDelay(Station $station): float
+    private function estimateChatPlaybackDelay(Station $station, ?\DateTimeInterface $prevTimestampCued = null): float
     {
+        $queueDelay = ($prevTimestampCued instanceof \DateTimeInterface)
+            ? max(0.0, (float)($prevTimestampCued->getTimestamp() - time()))
+            : 0.0;
+
         try {
             /** @var SongHistory|null $current */
             $current = $this->em->createQuery(
@@ -222,13 +230,13 @@ final class Annotations implements EventSubscriberInterface
                 ->getOneOrNullResult();
 
             if (!$current instanceof SongHistory || null === $current->duration || $current->duration <= 0) {
-                return 0.0;
+                return $queueDelay;
             }
 
             $endTs = $current->timestamp_start->getTimestamp() + (int)round((float)$current->duration);
-            return max(0.0, (float)($endTs - time()));
+            return max($queueDelay, max(0.0, (float)($endTs - time())));
         } catch (\Throwable) {
-            return 0.0;
+            return $queueDelay;
         }
     }
 
@@ -251,9 +259,18 @@ final class Annotations implements EventSubscriberInterface
             $configuredDelay = (int)$cfg->public_chat_broadcast_ai_delay_seconds;
             $postAirDelay = max(15, min(120, $configuredDelay > 0 ? $configuredDelay : 15));
             $waitUntilAir = (int)round(max(0.0, $extraDelay));
+            $cliveDelay = 0;
+            if ($cfg->external_processor_enabled) {
+                $aiFile = $station->getRadioConfigDir() . '/mcast-ai-announcers.json';
+                $aiRaw = is_file($aiFile) ? @file_get_contents($aiFile) : false;
+                $aiData = is_string($aiRaw) ? json_decode($aiRaw, true) : null;
+                if (is_array($aiData)) {
+                    $cliveDelay = max(0, min(60, (int)($aiData['automation']['clive_delay_seconds'] ?? 0)));
+                }
+            }
             $author = trim((string)($entry['announcer_name'] ?? '')) ?: 'Locutor IA';
             $now = time();
-            $publishAt = $now + $waitUntilAir + $postAirDelay;
+            $publishAt = $now + $waitUntilAir + $cliveDelay + $postAirDelay;
 
             $chatStore = new \App\Service\PublicChat\PublicChatStore();
             $chatStore->appendMessage($station->getRadioConfigDir(), [
