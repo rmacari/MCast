@@ -1,6 +1,6 @@
 # MCast Demo Audio Credits (CC BY 4.0)
 
-> **Licença separada do código-fonte:** Os arquivos de áudio em `resources/demo_audio/` **não** são licenciados sob a licença Apache-2.0 do código-fonte do MCast (`LICENSE.md`). Cada faixa abaixo é distribuída sob **Creative Commons Attribution 4.0 International (CC BY 4.0)** — <https://creativecommons.org/licenses/by/4.0/>.
+> **Licença separada do código-fonte:** Os arquivos de áudio em `resources/demo_audio/` **não** são licenciados sob a licença GNU AGPL-3.0 do código-fonte do MCast (`LICENSE.md`). Cada faixa abaixo é distribuída sob **Creative Commons Attribution 4.0 International (CC BY 4.0)** — <https://creativecommons.org/licenses/by/4.0/>.
 
 ## Faixas incluídas na estação "MCast Demo" (em ordem)
 
