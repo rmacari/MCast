@@ -8,6 +8,8 @@ use App\Container\EntityManagerAwareTrait;
 use App\Container\EnvironmentAwareTrait;
 use App\Container\SettingsAwareTrait;
 use App\Entity\Repository\StorageLocationRepository;
+use App\Radio\StereoTool;
+use App\Radio\StereoToolInstaller;
 use App\Service\AzuraCastCentral;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputInterface;
@@ -103,6 +105,22 @@ final class SetupCommand extends CommandAbstract
             $io->newLine();
         }
 
+        $io->section(__('Ensuring Stereo Tool Audio Processor'));
+
+        if (!StereoTool::isInstalled()) {
+            try {
+                $installedPath = StereoToolInstaller::installOfficialBinary();
+                $io->writeln(sprintf('Stereo Tool installed successfully: %s', $installedPath));
+            } catch (\Throwable $e) {
+                $io->warning(
+                    'Could not auto-install Stereo Tool binary during setup: ' . $e->getMessage()
+                );
+            }
+        } else {
+            $io->writeln(sprintf('Stereo Tool already installed (%s).', StereoTool::getVersion() ?? 'OK'));
+        }
+
+        $io->newLine();
         $io->section(__('Refreshing All Stations'));
 
         $this->runCommand($output, 'azuracast:station-queues:clear');

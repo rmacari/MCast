@@ -36,7 +36,12 @@ final class StereoTool
         }
 
         $backendConfig = $station->backend_config;
-        return !empty($backendConfig->stereo_tool_configuration_path);
+        $stsPath = trim((string)($backendConfig->stereo_tool_configuration_path ?? ''));
+        if ('' === $stsPath) {
+            return false;
+        }
+
+        return is_file($station->getRadioConfigDir() . '/' . $stsPath);
     }
 
     public static function getVersion(): ?string

@@ -15607,3 +15607,21 @@ msgstr "E-mail de teste enviado com sucesso."
 
 msgid "Failed to send test email."
 msgstr "Falha ao enviar e-mail de teste."
+
+msgid "Stereo Tool On"
+msgstr "Stereo Tool On"
+
+msgid "Stereo Tool Off"
+msgstr "Stereo Tool Off"
+
+msgid "Stereo Tool (Restart)"
+msgstr "Stereo Tool (Reiniciar)"
+
+msgid "Stereo Tool active — audio processed with calibrated FM preset"
+msgstr "Stereo Tool ativo — áudio processado com preset FM calibrado"
+
+msgid "Stereo Tool configured — restart station to apply in Liquidsoap"
+msgstr "Stereo Tool configurado — reinicie a estação para aplicar no Liquidsoap"
+
+msgid "Stereo Tool inactive — click to install or enable"
+msgstr "Stereo Tool inativo — clique para instalar ou ativar"

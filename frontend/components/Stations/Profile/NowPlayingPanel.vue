@@ -28,6 +28,16 @@
                         v-if="isLiquidsoap"
                         :to="{ name: 'stations:external_processor' }"
                         class="mcast-clive-pill text-decoration-none"
+                        :class="stereoToolPillClass"
+                        :title="stereoToolTooltip"
+                    >
+                        <span class="mcast-clive-led" aria-hidden="true" />
+                        <span>{{ stereoToolBadgeLabel }}</span>
+                    </router-link>
+                    <router-link
+                        v-if="isLiquidsoap"
+                        :to="{ name: 'stations:external_processor' }"
+                        class="mcast-clive-pill text-decoration-none"
                         :class="isCliveBypass ? 'is-bypass' : (isCliveOn ? 'is-on' : 'is-off')"
                         :title="isCliveBypass
                             ? $gettext('Clive in Auto-Bypass — audio on internal processing (Stereo Tool)')
@@ -517,6 +527,9 @@ const isLiquidsoap = computed(() => {
 const isCliveOn = ref(false);
 const isCliveBypass = ref(false);
 const cliveBypassProgress = ref("");
+const isStereoToolActive = ref(false);
+const isStereoToolNeedsRestart = ref(false);
+const stereoToolVersion = ref<string | null>(null);
 const aiAlert = ref<{
     active: boolean;
     count?: number;
@@ -606,6 +619,9 @@ const refreshCliveStatus = async () => {
         isCliveOn.value = false;
         isCliveBypass.value = false;
         cliveBypassProgress.value = "";
+        isStereoToolActive.value = false;
+        isStereoToolNeedsRestart.value = false;
+        stereoToolVersion.value = null;
         return;
     }
     try {
@@ -619,6 +635,11 @@ const refreshCliveStatus = async () => {
             cliveBypassProgress.value = "";
         }
         isCliveOn.value = !inBypass && data?.live_status === "active_processed";
+        isStereoToolActive.value = Boolean(data?.stereo_tool?.active);
+        isStereoToolNeedsRestart.value = Boolean(data?.stereo_tool?.needs_restart);
+        stereoToolVersion.value = typeof data?.stereo_tool?.version === "string"
+            ? data.stereo_tool.version
+            : null;
         aiAlert.value = data?.ai_alert?.active ? data.ai_alert : null;
     } catch {
         // silently ignore if user lacks permission or endpoint unavailable
@@ -671,6 +692,37 @@ onBeforeUnmount(() => {
 });
 
 const { $gettext, $ngettext } = useTranslate();
+
+const stereoToolPillClass = computed(() => {
+    if (isStereoToolActive.value) {
+        return "is-on";
+    }
+    if (isStereoToolNeedsRestart.value) {
+        return "is-bypass";
+    }
+    return "is-off";
+});
+
+const stereoToolBadgeLabel = computed(() => {
+    if (isStereoToolActive.value) {
+        return $gettext("Stereo Tool On");
+    }
+    if (isStereoToolNeedsRestart.value) {
+        return $gettext("Stereo Tool (Restart)");
+    }
+    return $gettext("Stereo Tool Off");
+});
+
+const stereoToolTooltip = computed(() => {
+    if (isStereoToolActive.value) {
+        const base = $gettext("Stereo Tool active — audio processed with calibrated FM preset");
+        return stereoToolVersion.value ? `${base} (${stereoToolVersion.value})` : base;
+    }
+    if (isStereoToolNeedsRestart.value) {
+        return $gettext("Stereo Tool configured — restart station to apply in Liquidsoap");
+    }
+    return $gettext("Stereo Tool inactive — click to install or enable");
+});
 
 const langListeners = computed(() => {
     return $ngettext(

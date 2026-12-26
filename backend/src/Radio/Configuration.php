@@ -57,15 +57,43 @@ final class Configuration
         // Ensure all directories exist.
         $station->ensureDirectoriesExist();
 
-        // Auto-apply MCast default Stereo Tool preset when binary is installed.
+        // Ensure Stereo Tool binary and MCast default preset are always ready before writing Liquidsoap config.
+        if (!StereoTool::isInstalled()) {
+            try {
+                StereoToolInstaller::installOfficialBinary();
+            } catch (\Throwable) {
+                // Non-fatal: station can still start if offline; SetupCommand logs details.
+            }
+        }
+
         $backendConfig = $station->backend_config;
-        if (StereoTool::isInstalled() && empty($backendConfig->stereo_tool_configuration_path)) {
-            $defaultSts = \App\Environment::getInstance()->getBaseDirectory()
-                . '/resources/stereo_tool/mcast-default.sts';
-            $targetSts = $station->getRadioConfigDir() . '/stereo-tool.sts';
-            if (is_file($defaultSts) && @copy($defaultSts, $targetSts)) {
-                $backendConfig->stereo_tool_configuration_path = 'stereo-tool.sts';
+        if (StereoTool::isInstalled()) {
+            $currentSts = trim((string)($backendConfig->stereo_tool_configuration_path ?? ''));
+            $currentStsFull = ('' !== $currentSts)
+                ? ($station->getRadioConfigDir() . '/' . $currentSts)
+                : '';
+
+            $changed = false;
+            if ('' === $currentSts || !is_file($currentStsFull)) {
+                $defaultSts = \App\Environment::getInstance()->getBaseDirectory()
+                    . '/resources/stereo_tool/mcast-default.sts';
+                $targetSts = $station->getRadioConfigDir() . '/stereo-tool.sts';
+                if (is_file($defaultSts) && @copy($defaultSts, $targetSts)) {
+                    $backendConfig->stereo_tool_configuration_path = 'stereo-tool.sts';
+                    $changed = true;
+                }
+            }
+
+            $currentMethod = trim((string)($backendConfig->audio_processing_method ?? ''));
+            if (
+                '' === $currentMethod
+                || \App\Radio\Enums\AudioProcessingMethods::None->value === $currentMethod
+            ) {
                 $backendConfig->audio_processing_method = \App\Radio\Enums\AudioProcessingMethods::StereoTool->value;
+                $changed = true;
+            }
+
+            if ($changed) {
                 $station->backend_config = $backendConfig;
             }
         }

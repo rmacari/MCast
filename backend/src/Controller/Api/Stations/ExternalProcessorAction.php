@@ -13,6 +13,7 @@ use App\Radio\Adapters;
 use App\Radio\Configuration;
 use App\Radio\Backend\Liquidsoap;
 use App\Radio\Enums\AudioProcessingMethods;
+use App\Radio\StereoTool;
 use Psr\Http\Message\ResponseInterface;
 use Throwable;
 
@@ -234,6 +235,23 @@ final class ExternalProcessorAction
             }
         }
 
+        $stInstalled = StereoTool::isInstalled();
+        $stStsPath = trim((string)($backendConfig->stereo_tool_configuration_path ?? ''));
+        $stPresetApplied = ('' !== $stStsPath)
+            && is_file($station->getRadioConfigDir() . '/' . $stStsPath);
+        $stEnabled = AudioProcessingMethods::StereoTool === $backendConfig->getAudioProcessingMethodEnum();
+        $liqConfigPath = $station->getRadioConfigDir() . '/liquidsoap.liq';
+        $stLoadedInLiquidsoap = false;
+        if (is_file($liqConfigPath)) {
+            $liqContents = (string)@file_get_contents($liqConfigPath);
+            $stLoadedInLiquidsoap = str_contains($liqContents, 'stereotool(')
+                || str_contains($liqContents, 'stereo_tool --silent');
+        }
+        $stNeedsRestart = $stEnabled && $stInstalled && $stPresetApplied
+            && ($station->needs_restart || !$stLoadedInLiquidsoap);
+        $stActive = $stEnabled && $stInstalled && $stPresetApplied
+            && $stLoadedInLiquidsoap && !$station->needs_restart;
+
         return $response->withJson([
             'enabled' => $backendConfig->external_processor_enabled,
             'return_url' => $backendConfig->external_processor_return_url ?? '',
@@ -249,6 +267,15 @@ final class ExternalProcessorAction
             'failover_ok_count' => $failoverOkCount,
             'failover_ok_target' => $failoverOkTarget,
             'ai_alert' => $aiAlert,
+            'stereo_tool' => [
+                'installed' => $stInstalled,
+                'preset_applied' => $stPresetApplied,
+                'enabled' => $stEnabled,
+                'loaded_in_liquidsoap' => $stLoadedInLiquidsoap,
+                'needs_restart' => $stNeedsRestart,
+                'active' => $stActive,
+                'version' => StereoTool::getVersion(),
+            ],
         ]);
     }
 
