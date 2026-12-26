@@ -487,6 +487,16 @@ final class Station implements Stringable, IdentifiableEntityInterface
 
     #[
         OA\Property(
+            description: 'Whether to display the upcoming song on public player and station website.',
+            example: false
+        ),
+        ORM\Column(options: ['default' => false]),
+        Serializer\Groups([EntityGroupsInterface::GROUP_GENERAL, EntityGroupsInterface::GROUP_ALL])
+    ]
+    public bool $enable_public_next_song = false;
+
+    #[
+        OA\Property(
             description: "Whether HLS streaming is enabled.",
             example: true
         ),

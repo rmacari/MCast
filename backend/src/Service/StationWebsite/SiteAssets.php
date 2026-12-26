@@ -1599,6 +1599,36 @@ CSS;
       if (!cfg.streamUrl && data?.station?.listen_url) {
         cfg.streamUrl = data.station.listen_url;
       }
+      if (cfg.showNextSong) {
+        const nextSong = data?.playing_next?.song;
+        const nTitle = String(nextSong?.title || '').trim();
+        const nArtist = String(nextSong?.artist || '').trim();
+        const sameAsCurrent = song && String(song.title || '').trim() === nTitle && String(song.artist || '').trim() === nArtist;
+        let nextBox = document.getElementById('mcast-np-next');
+        if (nTitle && nArtist && !sameAsCurrent) {
+          if (!nextBox) {
+            const anchor = document.querySelector('.np-row') || artistEl?.parentElement;
+            if (anchor && anchor.parentElement) {
+              nextBox = document.createElement('div');
+              nextBox.id = 'mcast-np-next';
+              nextBox.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:10px;padding:6px 10px;border-radius:8px;border:1px solid var(--border,rgba(148,163,184,0.25));background:rgba(148,163,184,0.08);font-size:0.8rem;';
+              anchor.insertAdjacentElement('afterend', nextBox);
+            }
+          }
+          if (nextBox) {
+            const _l = (document.documentElement.lang || 'pt').toLowerCase();
+            const _lbl = _l.startsWith('pt') ? 'A seguir' : (_l.startsWith('es') ? 'A continuación' : 'Up next');
+            const artHtml = nextSong?.art ? `<img src="${String(nextSong.art).replace(/"/g, '&quot;')}" alt="" style="width:28px;height:28px;border-radius:6px;object-fit:cover;flex-shrink:0;">` : '';
+            nextBox.innerHTML = `<span style="font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.04em;color:var(--primary,#ff5a1f);flex-shrink:0;">${_lbl}</span>${artHtml}<div style="min-width:0;flex:1;line-height:1.2;"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div><div style="opacity:0.75;font-size:0.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div></div>`;
+            const divs = nextBox.querySelectorAll('div > div');
+            if (divs[0]) divs[0].textContent = nTitle;
+            if (divs[1]) divs[1].textContent = nArtist;
+            nextBox.style.display = 'flex';
+          }
+        } else if (nextBox) {
+          nextBox.style.display = 'none';
+        }
+      }
     } catch {}
   };
 

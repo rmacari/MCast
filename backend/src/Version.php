@@ -29,7 +29,7 @@ final class Version
     public const STABLE_VERSION = '0.24.1';
 
     /** @var string The current MCast release version. */
-    public const MCAST_VERSION = '1.0.9';
+    public const MCAST_VERSION = '1.1.0';
 
     private string $repoDir;
 

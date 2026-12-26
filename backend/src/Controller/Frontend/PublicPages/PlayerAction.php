@@ -45,6 +45,7 @@ final class PlayerAction implements SingleActionInterface
         $siteCfg = (new SiteStore())->readConfig($station);
         $playerProps = $this->nowPlayingComponent->getProps($request);
         $playerProps['extraListeners'] = max(0, (int)($siteCfg['extra_listeners'] ?? 10));
+        $playerProps['enablePublicNextSong'] = $station->enable_public_next_song;
 
         // Render embedded player.
         if ($embed) {
@@ -83,6 +84,7 @@ final class PlayerAction implements SingleActionInterface
             'stationName' => $station->name,
             'stationDescription' => $station->getLocalizedDescription() ?? '',
             'extraListeners' => $playerProps['extraListeners'],
+            'enablePublicNextSong' => $station->enable_public_next_song,
             'enableRequests' => $station->enable_requests,
             'enableOnDemand' => $station->enable_on_demand,
             'onDemandUri' => $station->enable_on_demand

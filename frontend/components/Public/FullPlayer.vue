@@ -366,6 +366,7 @@ const props = defineProps<{
     eqShowButton?: boolean;
     eqEnabled?: boolean;
     extraListeners?: number;
+    enablePublicNextSong?: boolean;
     eqPreset?: "flat" | "bass" | "vocal" | "rock" | "dance" | "podcast" | "vshape";
     eqTheme?: "a" | "b" | "c";
     playButtonSize?: "small" | "medium" | "large";

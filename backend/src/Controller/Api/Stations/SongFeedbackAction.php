@@ -8,6 +8,7 @@ use App\Http\Response;
 use App\Http\ServerRequest;
 use App\Service\PublicChat\PublicChatStore;
 use App\Service\SongFeedback\SongFeedbackStore;
+use App\Service\StationWebsite\SiteStore;
 use Psr\Http\Message\ResponseInterface;
 
 /** Public & Admin endpoints for Song Like/Dislike and Repertoire Suggestions. */
@@ -209,6 +210,34 @@ final class SongFeedbackAction
             $reqOrigin = $reqScheme . '://' . $reqHost . (null !== $reqPort ? ':' . $reqPort : '');
             if (null !== ($n = $norm($reqOrigin))) {
                 $allowed[] = $n;
+            }
+        }
+
+        // Also allow the station's configured website URL and Station Website public_url (with/without www).
+        $extraUrls = [];
+        try {
+            $station = $request->getStation();
+            $stUrl = trim((string)($station->url ?? ''));
+            if ('' !== $stUrl) {
+                $extraUrls[] = $stUrl;
+            }
+            $siteCfg = (new SiteStore())->readConfig($station);
+            $pubUrl = trim((string)($siteCfg['hosting']['public_url'] ?? ''));
+            if ('' !== $pubUrl) {
+                $extraUrls[] = $pubUrl;
+            }
+        } catch (\Throwable) {
+        }
+        foreach ($extraUrls as $eu) {
+            if (null !== ($n = $norm($eu))) {
+                $allowed[] = $n;
+                $p = @parse_url($n);
+                if (is_array($p) && !empty($p['scheme']) && !empty($p['host'])) {
+                    $h = (string)$p['host'];
+                    $altHost = str_starts_with($h, 'www.') ? substr($h, 4) : ('www.' . $h);
+                    $portPart = isset($p['port']) ? (':' . (int)$p['port']) : '';
+                    $allowed[] = $p['scheme'] . '://' . $altHost . $portPart;
+                }
             }
         }
 

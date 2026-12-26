@@ -75,6 +75,27 @@
             </div>
         </div>
 
+        <div
+            v-if="props.enablePublicNextSong && upcomingSong"
+            class="mcast-public-next-song d-flex align-items-center gap-2 mt-2 px-2 py-1 rounded-2 border"
+            style="background: rgba(128, 128, 128, 0.08); border-color: rgba(128, 128, 128, 0.2) !important;"
+        >
+            <span class="small fw-bold text-uppercase flex-shrink-0" style="color: var(--mc-primary, #ff5a1f); font-size: 0.7rem; letter-spacing: 0.04em;">
+                {{ $gettext('Up Next') }}
+            </span>
+            <img
+                v-if="computedShowAlbumArt && upcomingSong.art"
+                :src="upcomingSong.art"
+                alt=""
+                class="rounded flex-shrink-0"
+                style="width: 28px; height: 28px; object-fit: cover;"
+            >
+            <div class="min-w-0 flex-grow-1" style="line-height: 1.2;">
+                <div class="small fw-semibold text-truncate">{{ upcomingSong.title }}</div>
+                <div class="text-body-secondary text-truncate" style="font-size: 0.75rem;">{{ upcomingSong.artist }}</div>
+            </div>
+        </div>
+
         <slot name="after-song-info" />
 
         <hr class="my-2">
@@ -312,12 +333,14 @@ export interface PlayerProps {
     playButtonSize?: "small" | "medium" | "large";
     playButtonColor?: "white" | "primary";
     widgetCustomization?: ApiWidgetCustomization;
+    enablePublicNextSong?: boolean;
 }
 
 const props = withDefaults(defineProps<PlayerProps>(), {
     showHls: true,
     showAlbumArt: true,
     showProgram: true,
+    enablePublicNextSong: false,
     showEqButton: true,
     playButtonSize: "large",
     playButtonColor: "white",
@@ -325,6 +348,18 @@ const props = withDefaults(defineProps<PlayerProps>(), {
 });
 
 const emit = defineEmits<(e: "np_updated", np: ApiNowPlaying) => void>();
+
+const upcomingSong = computed(() => {
+    const next = np.value?.playing_next?.song;
+    const title = String(next?.title ?? "").trim();
+    const artist = String(next?.artist ?? "").trim();
+    if (!title || !artist) return null;
+    const cur = np.value?.now_playing?.song;
+    if (cur && String(cur.title ?? "").trim() === title && String(cur.artist ?? "").trim() === artist) {
+        return null;
+    }
+    return { title, artist, art: String(next?.art ?? "") };
+});
 
 const playButtonCssVars = computed<Record<string, string>>(() => {
     const sizes = {

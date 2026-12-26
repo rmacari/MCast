@@ -65,6 +65,7 @@ final class SiteBuilder
             $apiBase = rtrim($defaultApiOrigin, '/');
         }
         $stationId = (int)$station->id;
+        $config['enable_public_next_song'] = $station->enable_public_next_song;
         $publicUrl = rtrim((string)($config['hosting']['public_url'] ?? ''), '/');
 
         // 1. Home
@@ -534,6 +535,7 @@ final class SiteBuilder
             'publicPlayerUrl' => ($apiBase !== '' ? $apiBase : '') . '/public/' . $stationId,
             'scheduleUrl' => ($apiBase !== '' ? $apiBase : '') . '/api/station/' . $stationId . '/schedule?rows=12',
             'extraListeners' => max(0, (int)($config['extra_listeners'] ?? 10)),
+            'showNextSong' => (bool)($config['enable_public_next_song'] ?? false),
             'streamUrl' => '',
         ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 

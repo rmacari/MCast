@@ -120,7 +120,7 @@
 
         <form-fieldset>
             <template #label>
-                {{ $gettext('Processamento de Áudio') }}
+                {{ $gettext('Audio Processing') }}
             </template>
 
             <div class="row g-3">
@@ -128,8 +128,8 @@
                     id="edit_form_enable_master_me"
                     class="col-md-6"
                     :field="r$.enable_master_me"
-                    :label="$gettext('Ativar Processador de Áudio Master Me')"
-                    :description="$gettext('Quando desativado, a aba Master Me fica oculta em Processador de Áudio das estações (Stereo Tool continua como padrão quando o Clive estiver desligado).')"
+                    :label="$gettext('Enable Master Me Audio Processor')"
+                    :description="$gettext('When disabled, the Master Me tab is hidden from station Audio Processor settings (Stereo Tool remains the default when Clive is off).')"
                 />
             </div>
         </form-fieldset>

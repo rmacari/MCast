@@ -192,8 +192,19 @@
                             <form-group-checkbox
                                 id="edit_form_enable_master_me"
                                 :field="r$.enable_master_me"
-                                :label="$gettext('Habilitar Processador de Áudio Master Me nesta Estação')"
-                                :description="$gettext('Exibe a aba Master Me em Processador de Áudio desta estação (requer Master Me ativado em Administração › Configurações do Sistema).')"
+                                :label="$gettext('Enable Master Me Audio Processor on this Station')"
+                                :description="$gettext('Shows the Master Me tab in Audio Processor for this station (requires Master Me enabled in Administration › System Settings).')"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 border h-100" style="background: var(--mc-surface); border-color: var(--mc-border) !important;">
+                            <form-group-checkbox
+                                id="edit_form_enable_public_next_song"
+                                :field="r$.enable_public_next_song"
+                                :label="$gettext('Show Next Song on Public Page')"
+                                :description="$gettext('Displays the upcoming track on the Public Player and Station Website. Note: in some countries (e.g. US/DMCA), pre-announcing upcoming tracks may have legal restrictions. Disabled by default.')"
                             />
                         </div>
                     </div>

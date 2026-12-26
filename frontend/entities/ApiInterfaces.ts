@@ -2157,6 +2157,7 @@ export interface Settings {
     enable_podcasts?: boolean;
     enable_playlist_groups?: boolean;
     enable_master_me?: boolean;
+    enable_public_next_song?: boolean;
     show_station_streams_public_cards?: boolean;
     /** Listener Analytics Collection */
     analytics?: AnalyticsLevel | null;
@@ -2166,6 +2167,7 @@ export interface Settings {
      */
     check_for_updates?: boolean;
     enable_master_me?: boolean;
+    enable_public_next_song?: boolean;
     /**
      * Results of the latest update check.
      * @example ""
@@ -2445,6 +2447,7 @@ export type Station = HasAutoIncrementId & {
     enable_podcasts?: boolean;
     enable_playlist_groups?: boolean;
     enable_master_me?: boolean;
+    enable_public_next_song?: boolean;
     /**
      * Whether HLS streaming is enabled.
      * @example true

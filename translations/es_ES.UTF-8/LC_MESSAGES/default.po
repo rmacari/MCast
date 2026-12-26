@@ -12866,3 +12866,21 @@ msgstr "No hay puntos de montaje configurados en las emisoras migradas."
 
 msgid "AutoDJ or song queue is not active yet."
 msgstr "El AutoDJ o la cola de canciones aún no está activa."
+
+msgid "Enable Master Me Audio Processor"
+msgstr "Activar Procesador de Audio Master Me"
+
+msgid "When disabled, the Master Me tab is hidden from station Audio Processor settings (Stereo Tool remains the default when Clive is off)."
+msgstr "Cuando está desactivado, la pestaña Master Me se oculta en Procesador de Audio de las estaciones (Stereo Tool sigue siendo el predeterminado cuando Clive está apagado)."
+
+msgid "Enable Master Me Audio Processor on this Station"
+msgstr "Habilitar Procesador de Audio Master Me en esta Estación"
+
+msgid "Shows the Master Me tab in Audio Processor for this station (requires Master Me enabled in Administration › System Settings)."
+msgstr "Muestra la pestaña Master Me en Procesador de Audio de esta estación (requiere Master Me activado en Administración › Configuración del Sistema)."
+
+msgid "Show Next Song on Public Page"
+msgstr "Mostrar Próxima Canción en la Página Pública"
+
+msgid "Displays the upcoming track on the Public Player and Station Website. Note: in some countries (e.g. US/DMCA), pre-announcing upcoming tracks may have legal restrictions. Disabled by default."
+msgstr "Muestra al oyente la próxima canción en el Reproductor Público y el Sitio de la Radio. Atención: en algunos países (ej.: EE. UU./DMCA), anunciar la próxima pista puede tener restricciones legales. Desactivado por defecto."
