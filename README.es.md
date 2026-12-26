@@ -90,6 +90,13 @@ Consulta la guía completa en [docs/MIGRATION.md](docs/MIGRATION.md).
 ## Créditos y Licencia
 
 MCast está orgullosamente basado en **[AzuraCast](https://github.com/AzuraCast/AzuraCast)** y distribuido bajo la licencia **Apache 2.0** (ver [LICENSE.md](LICENSE.md)).
+
+### Aviso de Licencia de Terceros (Thimeo Stereo Tool)
+
+- **[Stereo Tool](https://www.thimeo.com/stereo-tool/)** es software propietario de **Thimeo Audio Technology** y **no** está cubierto por la licencia Apache-2.0.
+- La librería compartida (`libStereoTool_intel64.so`) **no** está incluida en este repositorio ni en la imagen Docker; se descarga durante la instalación/actualización desde el mirror oficial de MCast, **alojado con autorización expresa de Thimeo** (verificación SHA-256 y respaldo al paquete oficial de Thimeo).
+- Las funciones gratuitas de Stereo Tool funcionan sin clave; **el uso comercial o funciones avanzadas requieren una licencia oficial de Thimeo**.
+
 - Sitio oficial y documentación: `https://mcast.com.br`
 - Repositorio oficial: `https://github.com/rmacari/MCast`
 - Imagen Docker oficial (GHCR): `ghcr.io/rmacari/mcast-release:latest`
