@@ -1,6 +1,6 @@
 #
 # MCast Docker Compose Configuration File
-# (Based on AzuraCast — Apache 2.0)
+# (Based on AzuraCast — GNU AGPL-3.0)
 #
 # If you need to customize this file, you can create a new file named:
 #   docker-compose.override.yml
